@@ -1,1 +1,53 @@
-# aidma-uk
+# AIDMA UK website
+
+React 19 + TypeScript + Vite 8 + Tailwind CSS 4. Motion: GSAP + ScrollTrigger, Lenis smooth scrolling.
+
+```bash
+npm install
+npm run dev      # http://localhost:5173
+npm run build    # production build in dist/
+npm run map      # redraw the world map after editing src/data/locations.json
+```
+
+## Pages
+
+| Route | Page |
+| --- | --- |
+| `/` | Home |
+| `/about` | About Us |
+| `/products` | Products (category overview, materials & finishes, customisation) |
+| `/products/:slug` | One template for all 8 product categories |
+| `/creative-solutions` | Creative Solutions |
+| `/global-network` | Global Network |
+| `/sustainability` | Sustainability |
+| `/quality-compliance` | Quality & Compliance |
+| `/certificates` | Certificates & Compliance |
+| `/contact` | Contact Us (`?type=product`, `?type=samples`, `&product=<slug>` pre-fill the form) |
+| `/privacy-policy`, `/cookie-policy`, `/terms`, `/sitemap` | Footer pages |
+
+## Where things live
+
+- `src/index.css`: design tokens (palette from the approved homepage concept, Cormorant Garamond + Jost) and shared classes (`.btn`, `.eyebrow`, `.title`, …).
+- `src/data/`: all editable content: `site.ts` (contact details, navigation), `products.ts`, `certificates.ts`, `locations.json`.
+- `src/motion/usePageMotion.ts`: scroll animations, switched on with data attributes (`data-reveal`, `data-wipe`, `data-count`, `data-draw`, …).
+- `src/components/ui/`: Rail (self-moving card strip), Marquee, PageHero, Ledger, Steps, Faq, WorldMap, CtaBand, Media (photo or "image to come" placeholder).
+
+When a real photo arrives, put it in `src/assets/images/`, import it in the data file and set `src` on the picture.
+
+## Content to confirm (all shown in [square brackets] on the site)
+
+- Email, phone, address, company number, opening hours, social links: `src/data/site.ts`
+- Google Maps address: `company.mapQuery` in `src/data/site.ts`
+- Production countries on the map are examples: `src/data/locations.json`
+- Home stats (8 production countries, 24h reply), founding year and history chapters (About)
+- Certificate issuers, holders, numbers and validity dates; PDF files for download: `src/data/certificates.ts`
+- Minimum order quantities and sampling times in product FAQs
+- Retailer logos ("Trusted by"), hang tag collection names, departmental email addresses
+- Product photography for printed, care & size, price tickets, trims and RFID categories
+- Legal pages are drafts and need review
+
+## Not wired up yet
+
+- Contact and product enquiry forms validate and show a thank-you message, but do not send anywhere: connect them in `onSubmit` in `src/pages/Contact.tsx`.
+- Cookie banner stores the choice; no analytics is installed yet.
+- For deployment, configure the host to serve `index.html` for all routes (single-page app).

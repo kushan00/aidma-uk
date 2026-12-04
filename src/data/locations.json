@@ -1,0 +1,14 @@
+{
+  "_note": "Edit this list, then run `npm run map` to redraw the world map. Production countries are placeholders: confirm them with AIDMA before launch.",
+  "locations": [
+    { "id": "uk", "name": "United Kingdom", "role": "office", "label": "AIDMA UK office", "lat": 52.4, "lng": -1.5, "detail": "Client service, development, sampling and quality management." },
+    { "id": "cn", "name": "China", "role": "production", "label": "Production partner", "lat": 30.6, "lng": 114.3, "detail": "Woven labels, printed labels and packaging." },
+    { "id": "hk", "name": "Hong Kong", "role": "production", "label": "Coordination hub", "lat": 22.3, "lng": 114.2, "detail": "Sourcing and shipment coordination." },
+    { "id": "bd", "name": "Bangladesh", "role": "production", "label": "Production partner", "lat": 23.8, "lng": 90.4, "detail": "Care labels, hang tags and price tickets." },
+    { "id": "in", "name": "India", "role": "production", "label": "Production partner", "lat": 19.1, "lng": 72.9, "detail": "Woven and printed labels, trims." },
+    { "id": "lk", "name": "Sri Lanka", "role": "production", "label": "Production partner", "lat": 6.9, "lng": 79.9, "detail": "Labels and RFID converting." },
+    { "id": "vn", "name": "Vietnam", "role": "production", "label": "Production partner", "lat": 10.8, "lng": 106.7, "detail": "Labels, tags and packaging." },
+    { "id": "tr", "name": "Turkey", "role": "production", "label": "Production partner", "lat": 41.0, "lng": 28.9, "detail": "Near-shore labels and trims for Europe." },
+    { "id": "pk", "name": "Pakistan", "role": "production", "label": "Production partner", "lat": 24.9, "lng": 67.0, "detail": "Woven labels and packaging." }
+  ]
+}
