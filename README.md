@@ -50,4 +50,12 @@ When a real photo arrives, put it in `src/assets/images/`, import it in the data
 
 - Contact and product enquiry forms validate and show a thank-you message, but do not send anywhere: connect them in `onSubmit` in `src/pages/Contact.tsx`.
 - Cookie banner stores the choice; no analytics is installed yet.
-- For deployment, configure the host to serve `index.html` for all routes (single-page app).
+
+## Deployment (GitHub Pages)
+
+`.github/workflows/deploy.yml` builds and publishes the site on every push to `main`, to https://kushan00.github.io/aidma-uk/.
+
+- The workflow builds with `BASE_PATH=/aidma-uk/`; the router reads it, so links and assets keep the prefix. Local `npm run dev` / `npm run build` still use `/`.
+- GitHub Pages has no rewrites, so the workflow copies `index.html` to `404.html` and deep links such as `/aidma-uk/products/hang-tags` still load.
+- Import files (images, PDFs) from `src/assets/` rather than linking to `/something` in `public/`, so the base path is added for you.
+- Moving to a custom domain later (e.g. aidma.co.uk at the root): change `BASE_PATH` in the workflow to `/` and add the domain under Settings → Pages.

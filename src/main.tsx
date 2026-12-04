@@ -17,7 +17,7 @@ import { SmoothScroll } from './motion/SmoothScroll'
 
 createRoot(document.getElementById('root')!).render(
   <StrictMode>
-    <BrowserRouter>
+    <BrowserRouter basename={import.meta.env.BASE_URL}>
       <SmoothScroll>
         <IntroProvider>
           <App />
