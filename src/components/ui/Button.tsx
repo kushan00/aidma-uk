@@ -2,7 +2,7 @@ import { ArrowRight } from 'lucide-react'
 import type { ReactNode } from 'react'
 import { Link } from 'react-router'
 
-type Variant = 'primary' | 'outline' | 'light' | 'ghost-light' | 'line'
+type Variant = 'primary' | 'outline' | 'light' | 'ghost-light' | 'red' | 'line'
 
 type Props = {
   to: string

@@ -1,0 +1,219 @@
+import hangTag from '../assets/images/hang-tag.jpg'
+import collar from '../assets/images/label-collar.jpg'
+import jacket from '../assets/images/label-jacket.jpg'
+import boxes from '../assets/images/packaging-boxes.jpg'
+import type { Picture } from './products'
+
+/**
+ * Dropdown menus for "Products" and "Solutions" (on the Creative Solutions nav item).
+ * Each link has its own preview: the picture, title and line shown on the right while it is hovered.
+ *
+ * Several links share a page for now (e.g. the printing methods all open Printed Labels,
+ * every Solutions link opens RFID & Smart Labels). Change `to` once dedicated pages exist.
+ */
+export type MenuLink = { label: string; to: string; text: string; picture: Picture }
+export type MenuColumn = { title: string; links: MenuLink[] }
+export type Menu = {
+  key: 'products' | 'solutions'
+  eyebrow: string
+  intro: string
+  viewAll: string
+  /** Shown before anything is hovered. */
+  feature: { title: string; text: string; to: string; picture: Picture }
+  columns: MenuColumn[]
+}
+
+const rfid = '/products/rfid-smart-labels'
+
+export const productsMenu: Menu = {
+  key: 'products',
+  eyebrow: 'Products',
+  intro: 'Labels, tags, patches and packaging, developed with you and produced across our global network.',
+  viewAll: '/products',
+  feature: {
+    title: 'Products',
+    text: 'Everything your garment carries, from the label in the collar to the box it arrives in.',
+    to: '/products',
+    picture: { src: boxes, alt: 'Stack of AIDMA branded mailer boxes', position: '30% 40%' },
+  },
+  columns: [
+    {
+      title: 'Labels',
+      links: [
+        {
+          label: 'Woven Labels',
+          to: '/products/woven-labels',
+          text: 'Damask, satin and taffeta labels woven in fine detail.',
+          picture: { src: jacket, alt: 'Ivory woven AIDMA label in a wool jacket', position: '50% 40%' },
+        },
+        {
+          label: 'Care Labels',
+          to: '/products/care-and-size-labels',
+          text: 'Care, content and size details that stay readable wash after wash.',
+          picture: { alt: 'Care labels with washing symbols', tone: 'oat' },
+        },
+        {
+          label: 'Rotary Printed',
+          to: '/products/printed-labels',
+          text: 'Fast, sharp printing on satin and nylon tapes for large runs.',
+          picture: { alt: 'Rotary printed satin labels', tone: 'stone' },
+        },
+        {
+          label: 'Screen Printed',
+          to: '/products/printed-labels',
+          text: 'Rich, opaque colour on cotton and canvas tapes.',
+          picture: { alt: 'Screen printed cotton tape labels', tone: 'sand' },
+        },
+        {
+          label: 'Thermal Transfer',
+          to: '/products/printed-labels',
+          text: 'Sizes, codes and batch numbers printed on demand.',
+          picture: { alt: 'Thermal transfer printed care labels', tone: 'oat' },
+        },
+        {
+          label: 'Heat Transfer',
+          to: '/products/printed-labels',
+          text: 'Tagless labels pressed straight onto the fabric.',
+          picture: { alt: 'Heat transfer neck label', tone: 'taupe' },
+        },
+        {
+          label: 'Self-Adhesive',
+          to: '/products/price-tickets',
+          text: 'Barcode, size and price stickers supplied on the roll.',
+          picture: { alt: 'Self-adhesive barcode stickers on a roll', tone: 'stone' },
+        },
+      ],
+    },
+    {
+      title: 'Tags & tickets',
+      links: [
+        {
+          label: 'Hang Tags',
+          to: '/products/hang-tags',
+          text: 'Embossed, foiled and textured tags on premium boards.',
+          picture: { src: hangTag, alt: 'AIDMA hang tag with gold foil logo', position: '50% 55%' },
+        },
+        {
+          label: 'Price Tickets',
+          to: '/products/price-tickets',
+          text: 'Accurate variable data, printed to retailer templates.',
+          picture: { alt: 'Price tickets with barcodes', tone: 'sand' },
+        },
+      ],
+    },
+    {
+      title: 'Patches',
+      links: [
+        {
+          label: 'Leather, Jacron & PU',
+          to: '/products/trims-and-accessories',
+          text: 'Debossed and printed patches for denim and outerwear.',
+          picture: { alt: 'Debossed leather and PU patches', tone: 'taupe' },
+        },
+        {
+          label: 'Silicone Patches',
+          to: '/products/trims-and-accessories',
+          text: 'Soft, raised badges in colours matched to your brand.',
+          picture: { alt: 'Silicone badges', tone: 'navy' },
+        },
+      ],
+    },
+    {
+      title: 'Packaging & more',
+      links: [
+        {
+          label: 'Packaging & Shopping Bags',
+          to: '/products/packaging',
+          text: 'Boxes, mailers, carrier bags and dust bags.',
+          picture: { src: boxes, alt: 'AIDMA branded mailer boxes', position: '30% 40%' },
+        },
+        {
+          label: 'Complete Your Product',
+          to: '/products/trims-and-accessories',
+          text: 'Drawcords, tapes, seals and the finishing trims.',
+          picture: { src: collar, alt: 'AIDMA satin label in a shirt collar' },
+        },
+      ],
+    },
+  ],
+}
+
+export const solutionsMenu: Menu = {
+  key: 'solutions',
+  eyebrow: 'Solutions',
+  intro: 'Digital Product Passports, RFID and NFC: labels that link every product to its information.',
+  viewAll: '/creative-solutions',
+  feature: {
+    title: 'Solutions',
+    text: 'Smart labels and creative development that connect your products to the people who buy them.',
+    to: '/creative-solutions',
+    picture: { src: collar, alt: 'AIDMA satin label in a shirt collar' },
+  },
+  columns: [
+    {
+      title: 'Digital Product Passport',
+      links: [
+        {
+          label: 'Passport Overview',
+          to: rfid,
+          text: 'What a Digital Product Passport is and how to prepare for it.',
+          picture: { alt: 'Care label with a QR code for a Digital Product Passport', tone: 'sand' },
+        },
+        {
+          label: 'Labels & Specifications',
+          to: rfid,
+          text: 'QR, NFC and RFID carriers that link each item to its passport.',
+          picture: { alt: 'Woven label with a printed QR code', tone: 'oat' },
+        },
+      ],
+    },
+    {
+      title: 'RFID',
+      links: [
+        {
+          label: 'RFID Overview',
+          to: rfid,
+          text: 'Faster stock counts and dispatch with RFID source tagging.',
+          picture: { alt: 'RFID inlay inside a care label', tone: 'navy' },
+        },
+        {
+          label: 'RFID Labels & Tags',
+          to: rfid,
+          text: 'Encoded tickets, care labels and hang tags to retailer standards.',
+          picture: { alt: 'RFID inlay on a hang tag', tone: 'stone' },
+        },
+        {
+          label: 'RFID Hardware',
+          to: rfid,
+          text: 'Printers, encoders and readers for your warehouse and stores.',
+          picture: { alt: 'Handheld RFID reader', tone: 'taupe' },
+        },
+        {
+          label: 'RFID Software',
+          to: rfid,
+          text: 'Encoding, verification and stock visibility tools.',
+          picture: { alt: 'Stock visibility dashboard', tone: 'navy' },
+        },
+      ],
+    },
+    {
+      title: 'NFC & Guides',
+      links: [
+        {
+          label: 'NFC Labels & Patches',
+          to: rfid,
+          text: 'Tap-to-read labels for authenticity and product stories.',
+          picture: { alt: 'NFC label being scanned by a phone', tone: 'oat' },
+        },
+        {
+          label: 'Guides',
+          to: rfid,
+          text: 'Answers on RFID, NFC and passport requirements.',
+          picture: { alt: 'Smart label guide', tone: 'sand' },
+        },
+      ],
+    },
+  ],
+}
+
+export const menus = { products: productsMenu, solutions: solutionsMenu }

@@ -28,6 +28,14 @@
   --color-gold-soft: #d9be86; /* eyebrows on navy, soft borders */
   --color-red: #c60504; /* the logo dot: small accents only */
 
+  /* Header and page heroes (from the approved hero mockup) */
+  --color-blush: #faefe3; /* brand row, hero paper */
+  --color-peach: #f3e2cf; /* hero gradient, top left */
+  --color-satin: #e8cfae; /* silk waves */
+  --color-midnight: #081d4b; /* navigation bar, hero headings */
+  --color-crimson: #b90c10; /* enquiry button, accent underline */
+  --color-gold-light: #f2c77e; /* active nav underline */
+
   /* Light text on navy */
   --color-mist: #e4e0ee;
   --color-haze: #ddd9e8;
@@ -288,6 +296,16 @@ html.lenis body {
   .btn-ghost-light:hover {
     color: var(--color-navy);
   }
+  .btn-red {
+    background: var(--color-crimson);
+    color: #fff;
+  }
+  .btn-red::before {
+    background: var(--color-midnight);
+  }
+  .btn-red:hover {
+    color: #fff;
+  }
   .btn-sm {
     min-height: 44px;
     padding: 10px 20px;
@@ -326,6 +344,36 @@ html.lenis body {
   }
   .link-line:hover svg {
     transform: translateX(4px);
+  }
+
+  /* Thicker crimson underline, as on "Request samples" in the header. */
+  .link-accent::after {
+    height: 2px;
+    background: var(--color-crimson);
+  }
+
+  /* Hero paper: warm peach to blush, as in the mockup. */
+  .hero-paper {
+    background: linear-gradient(160deg, var(--color-peach) 0%, #f7e8d8 40%, #fbf0e4 100%);
+  }
+  /* In a hero, buttons follow the header: crimson fill, crimson underline. */
+  .hero-paper .btn-primary {
+    background: var(--color-crimson);
+    color: #fff;
+  }
+  .hero-paper .btn-primary::before {
+    background: var(--color-midnight);
+  }
+  .hero-paper .link-line {
+    color: var(--color-midnight);
+  }
+  .hero-paper .link-line::after {
+    height: 2px;
+    background: var(--color-crimson);
+  }
+  /* Metallic gold edge along the diagonal photo cut. */
+  .gold-foil {
+    background: linear-gradient(165deg, #fde3ab 0%, #f7cb7d 28%, #e3ac52 55%, #c98d2f 78%, #b8771f 100%);
   }
 
   /* Placeholder for pictures still to come: a soft woven texture. */

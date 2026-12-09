@@ -21,14 +21,15 @@ export const company = {
   ],
 }
 
-export type NavItem = { label: string; to: string; mega?: 'products' }
+/** `mega` names the dropdown (see data/menus.ts) that opens from this item. */
+export type NavItem = { label: string; to: string; mega?: 'products' | 'solutions' }
 
 /** Final main navigation, as agreed in the page brief. */
 export const mainNav: NavItem[] = [
   { label: 'Home', to: '/' },
   { label: 'About Us', to: '/about' },
   { label: 'Products', to: '/products', mega: 'products' },
-  { label: 'Creative Solutions', to: '/creative-solutions' },
+  { label: 'Creative Solutions', to: '/creative-solutions', mega: 'solutions' },
   { label: 'Global Network', to: '/global-network' },
   { label: 'Sustainability', to: '/sustainability' },
   { label: 'Quality & Compliance', to: '/quality-compliance' },
