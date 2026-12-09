@@ -15,9 +15,9 @@ export function Footer() {
           <Link to="/" aria-label="AIDMA UK home" className="self-start">
             <img src={logoLight} alt="AIDMA UK Ltd" className="h-14 w-auto" />
           </Link>
-          <p className="text-[11px] uppercase tracking-[0.22em] text-gold-soft">{company.tagline}</p>
+          <p className="text-[11px] uppercase tracking-[0.22em] text-gold-soft">{company.strapline}</p>
           <p className="max-w-[340px] text-[15px] leading-relaxed text-dusk">
-            Garment labels, trims and packaging for fashion brands and retailers, produced across our global network and managed from the UK.
+            A UK-based global manufacturer of garment labelling, packaging, trims and intelligent product identification solutions for the fashion and apparel industry.
           </p>
           <ul className="flex gap-3">
             {company.social.map((s) => (
@@ -36,7 +36,7 @@ export function Footer() {
         </div>
 
         <div data-reveal>
-          <h2 className="mb-5 text-[12px] font-normal uppercase tracking-[0.2em] text-gold-soft">Products</h2>
+          <h2 className="mb-5 text-[12px] font-normal uppercase tracking-[0.2em] text-gold-soft">Products & Solutions</h2>
           <ul className="space-y-2.5 text-[15px]">
             {products.map((p) => (
               <li key={p.slug}>

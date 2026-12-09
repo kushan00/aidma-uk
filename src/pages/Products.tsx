@@ -44,26 +44,35 @@ const customisation = [
   ['Sustainable options', 'Recycled, certified and plastic-free alternatives for every product.'],
 ]
 
+const devAreas = [
+  ['Material selection', 'The right yarns, boards, films and trims for the look, feel and performance you need.'],
+  ['Sampling', 'Samples developed for review and approval before bulk production.'],
+  ['Technical specifications', 'Clear specifications so every order is made the same way.'],
+  ['Cost optimisation', 'The right balance of design, quality, functionality and cost.'],
+]
+
+const requirementsLink = '/contact?type=product#enquiry'
+
 export default function Products() {
-  useTitle('Products')
+  useTitle('Products & Solutions')
   const [tab, setTab] = useState<Tab>('Materials')
 
   return (
     <>
       <PageHero
-        eyebrow="Products"
+        eyebrow="Products & solutions"
         title={
           <>
-            Labels, tags <em>&amp; packaging.</em>
+            Bringing your brand <em>to life.</em>
           </>
         }
-        intro="Everything your garment carries, from the woven label inside the collar to the box it arrives in. Developed with you, produced across our global network."
-        trail={[{ label: 'Products' }]}
-        picture={{ src: boxes, alt: 'Stack of AIDMA branded mailer boxes', position: '30% 40%' }}
+        intro="We develop and manufacture customised solutions that combine creativity, functionality, quality and commercial performance. Each product is tailored to the brand’s identity, technical requirements and intended application."
+        trail={[{ label: 'Products & Solutions' }]}
+        picture={{ src: boxes, alt: 'Stack of AIDMA branded boxes', position: '30% 40%' }}
         actions={
           <>
-            <ButtonLink to="/contact?type=product#enquiry" arrow>
-              Product enquiry
+            <ButtonLink to={requirementsLink} arrow>
+              Discuss your requirements
             </ButtonLink>
             <ButtonLink to="#categories" variant="line">
               Browse categories
@@ -78,10 +87,10 @@ export default function Products() {
           eyebrow="Product categories"
           title={
             <>
-              Eight categories, <em>one partner.</em>
+              Labelling, packaging <em>and trims.</em>
             </>
           }
-          intro="Choose a category to see materials, finishes and customisation options, or send us a brief and we will recommend the right mix."
+          intro="Choose a category to see materials, finishes and options, or share your brief and we will recommend the right mix."
         />
         {productGroups.map((group) => {
           const items = products.filter((p) => p.group === group)
@@ -90,7 +99,7 @@ export default function Products() {
               <div className="border-t border-gold pt-5" data-reveal>
                 <h3 className="font-serif text-[30px] font-normal leading-tight text-navy">{group}</h3>
                 <p className="mt-1 text-[13px] uppercase tracking-[0.14em] text-muted">
-                  {items.length} {items.length === 1 ? 'category' : 'categories'}
+                  {items.length} {items.length === 1 ? 'product' : 'products'}
                 </p>
               </div>
               <ul className="grid gap-x-6 gap-y-12 sm:grid-cols-2 xl:grid-cols-3" data-reveal-group>
@@ -104,6 +113,37 @@ export default function Products() {
             </div>
           )
         })}
+      </section>
+
+      {/* Product development & consultancy */}
+      <section id="development" className="scroll-mt-24 bg-sand">
+        <div className="wrap section grid gap-14 lg:grid-cols-[minmax(0,1fr)_minmax(0,1.4fr)] lg:gap-20">
+          <div className="flex flex-col gap-8">
+            <SectionHead
+              eyebrow="Product development & consultancy"
+              title={
+                <>
+                  From concept <em>to production.</em>
+                </>
+              }
+              intro="We work with customers from concept to production, supporting material selection, sampling, technical specifications and cost optimisation to achieve the right balance of design, quality and functionality."
+            />
+            <div data-reveal>
+              <ButtonLink to={requirementsLink} arrow>
+                Discuss your product requirements
+              </ButtonLink>
+            </div>
+          </div>
+          <ol className="grid gap-px self-start border border-gold-soft bg-gold-soft sm:grid-cols-2" data-reveal-group>
+            {devAreas.map(([title, text], i) => (
+              <li key={title} className="flex flex-col gap-3 bg-cream p-8">
+                <span className="font-serif text-[18px] italic text-gold">{String(i + 1).padStart(2, '0')}</span>
+                <p className="font-serif text-[26px] leading-tight text-navy">{title}</p>
+                <p className="text-[15px] text-body">{text}</p>
+              </li>
+            ))}
+          </ol>
+        </div>
       </section>
 
       {/* Materials and finishes */}
@@ -163,8 +203,8 @@ export default function Products() {
             intro="Every product is made to order. These are the details you can make your own."
           />
           <div data-reveal>
-            <ButtonLink to="/creative-solutions" variant="line" arrow>
-              Creative solutions
+            <ButtonLink to="/inspiration" variant="line" arrow>
+              Find inspiration
             </ButtonLink>
           </div>
         </div>
@@ -195,7 +235,7 @@ export default function Products() {
           </>
         }
         text="Send us your brief, artwork or an existing label and we will recommend materials, finishes and quantities."
-        primary={{ label: 'Product enquiry', to: '/contact?type=product#enquiry' }}
+        primary={{ label: 'Discuss your product requirements', to: requirementsLink }}
         secondary={{ label: 'Request samples', to: '/contact?type=samples#enquiry' }}
       />
     </>

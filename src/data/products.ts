@@ -3,14 +3,23 @@ import collar from '../assets/images/label-collar.jpg'
 import jacket from '../assets/images/label-jacket.jpg'
 import boxes from '../assets/images/packaging-boxes.jpg'
 
+/*
+ * Product categories, following "Products & Solutions" in the approved website copy
+ * (Aidma_Website_Content_With_Inspiration.docx). Each one has its own page at /products/<slug>.
+ * The one-line descriptions (`summary`) are the approved copy; the detail lists are drafts to confirm with AIDMA.
+ */
+
 export type Tone = 'sand' | 'oat' | 'stone' | 'taupe' | 'navy'
 
 export type Picture = { src?: string; alt: string; tone?: Tone; position?: string }
 
+export const productGroups = ['Garment Labelling', 'Hangtags & Packaging', 'Trims & Accessories'] as const
+export type ProductGroup = (typeof productGroups)[number]
+
 export type Product = {
   slug: string
   name: string
-  group: 'Labels' | 'Tags & tickets' | 'Packaging & trims' | 'Smart labels'
+  group: ProductGroup
   tagline: string
   summary: string
   cover: Picture
@@ -25,14 +34,17 @@ export type Product = {
   note?: string
 }
 
+const moq = { q: 'What is your minimum order quantity?', a: '[Minimum order quantity to be confirmed]. Tell us about your programme and we will advise on economical quantities.' }
+const sampling = { q: 'Can we see samples before bulk production?', a: 'Yes. We develop samples for approval before bulk production, so you can check materials, colours and finishes.' }
+
 export const products: Product[] = [
+  /* ---------------- Garment Labelling ---------------- */
   {
     slug: 'woven-labels',
     name: 'Woven Labels',
-    group: 'Labels',
-    tagline: 'The signature woven into every garment',
-    summary:
-      'Damask, satin and taffeta labels woven in fine detail, finished to sit softly against the skin and last as long as the garment.',
+    group: 'Garment Labelling',
+    tagline: 'Brand, size and decorative labels',
+    summary: 'Brand, size and decorative labels in a range of yarns, textures, colours and finishes.',
     cover: { src: jacket, alt: 'Ivory woven AIDMA label stitched into a wool jacket', position: '50% 40%' },
     gallery: [
       { src: jacket, alt: 'Woven label on a wool jacket' },
@@ -42,245 +54,300 @@ export const products: Product[] = [
       { alt: 'Woven size tabs', tone: 'taupe' },
     ],
     whatIs: {
-      title: 'What is a woven label?',
+      title: 'Your identity, woven into the garment',
       body: [
-        'A woven label is made on a jacquard loom: your logo and text are built from the threads themselves rather than printed on top. The result is crisp, durable and unmistakably premium.',
-        'We help you choose the right weave for the job, from high-definition damask for fine lettering to soft satin for next-to-skin comfort, then finish and fold each label to suit how it will be sewn.',
+        'A woven label is made on a loom: your logo and text are built from the threads themselves rather than printed on top, giving a crisp, durable and premium result.',
+        'We help you choose the yarn, texture and fold for each application, from fine-detail brand labels to soft labels for next-to-skin wear.',
       ],
     },
-    materials: ['High-definition damask', 'Satin', 'Taffeta', 'Cotton', 'Recycled polyester yarn', 'Metallic and lurex yarns'],
-    finishes: ['Heat-cut or ultrasonic edges', 'Centre fold, end fold, loop fold, mitre fold', 'Iron-on or adhesive backing', 'Soft-wash finishing', 'Laser cut shapes'],
-    customisation: ['Up to 12 thread colours', 'Any size and shape', 'Pantone thread matching', 'Woven RFID option', 'Brand, size and composition labels as a set'],
-    uses: ['Main brand labels', 'Neck and side-seam labels', 'Size tabs', 'Flag labels and loops'],
+    materials: ['Damask', 'Satin', 'Taffeta', 'Cotton', 'Recycled polyester yarns', 'Metallic yarns'],
+    finishes: ['Heat-cut or ultrasonic edges', 'Centre, end, loop and mitre folds', 'Iron-on or adhesive backing', 'Soft finishing', 'Laser-cut shapes'],
+    customisation: ['Thread colours matched to your references', 'Any size and shape', 'Brand, size and decorative labels as a set', 'Textures and weave structures'],
+    uses: ['Main brand labels', 'Size labels', 'Decorative labels', 'Loops and flag labels'],
     faqs: [
-      { q: 'What is the difference between damask and satin?', a: 'Damask uses a dense, fine thread for sharp detail and a durable label. Satin uses a smoother thread with a natural sheen, softer against the skin but slightly less detailed.' },
-      { q: 'What is your minimum order quantity?', a: '[Minimum order quantity to be confirmed]. We can advise on economical runs when you are trialling a new range.' },
-      { q: 'How long does sampling take?', a: 'Typically [5 to 7] working days from artwork approval, depending on weave and finish. We will confirm the timing with your quote.' },
-      { q: 'Can you match our brand colours?', a: 'Yes. We match thread colours to your Pantone references and send physical samples for approval before production.' },
+      { q: 'What is the difference between damask and satin?', a: 'Damask uses a fine, dense thread for sharp detail and durability. Satin has a smoother feel and a natural sheen, with slightly less fine detail.' },
+      { q: 'Can you match our brand colours?', a: 'Yes. Thread colours are matched to your references and confirmed on samples before production.' },
+      moq,
     ],
     closing: 'Small in size. Powerful in identity.',
   },
   {
     slug: 'printed-labels',
     name: 'Printed Labels',
-    group: 'Labels',
-    tagline: 'Bold colour, lasting print',
-    summary:
-      'Screen, rotary and digitally printed labels on satin, cotton and nylon tapes, for detailed artwork, gradients and clean, wash-fast colour.',
-    cover: { alt: 'Printed satin labels in a range of colours', tone: 'stone' },
+    group: 'Garment Labelling',
+    tagline: 'Branding, care, composition and size',
+    summary: 'Custom printed branding, care, composition and size labels, tailored to customer specifications.',
+    cover: { alt: 'Printed satin care and brand labels', tone: 'stone' },
     gallery: [
-      { alt: 'Screen printed cotton tape labels', tone: 'stone' },
-      { alt: 'Rotary printed satin care labels', tone: 'oat' },
-      { alt: 'Digitally printed label with gradient artwork', tone: 'navy' },
-      { alt: 'Heat transfer printed neck label', tone: 'taupe' },
+      { alt: 'Printed satin brand labels', tone: 'stone' },
+      { alt: 'Care labels with washing symbols', tone: 'oat' },
+      { alt: 'Composition and size labels on a roll', tone: 'sand' },
+      { alt: 'Multi-language care label', tone: 'taupe' },
     ],
     whatIs: {
-      title: 'Why choose a printed label?',
+      title: 'Clear information, printed to your specification',
       body: [
-        'Printing lets you reproduce fine artwork, gradients and photographic detail that weaving cannot, on tapes that stay soft and flexible.',
-        'From tagless heat-transfer neck prints to screen-printed cotton tapes, we match the method to your fabric, artwork and wash requirements.',
+        'Printed labels carry your branding and the information your garments need: care instructions, fibre composition, size and origin.',
+        'We set up layouts, symbols and languages from your specifications and buyer requirements, then print on tapes chosen for comfort and durability.',
       ],
     },
-    materials: ['Satin tapes', 'Cotton tapes', 'Nylon taffeta', 'Polyester', 'Recycled polyester tapes', 'Heat-transfer film'],
-    finishes: ['Rotary and flexo print', 'Screen print', 'Digital print', 'Heat transfer (tagless)', 'Wash-resistant inks'],
-    customisation: ['Pantone colour matching', 'Single or double-sided', 'Cut and fold to suit', 'Variable data and numbering', 'Water-based and eco inks'],
-    uses: ['Brand and neck labels', 'Tagless prints', 'Sportswear and lingerie', 'Promotional labels'],
+    materials: ['Satin tapes', 'Nylon taffeta', 'Cotton tapes', 'Polyester', 'Recycled polyester tapes', 'Non-woven tapes'],
+    finishes: ['Rotary print', 'Screen print', 'Thermal transfer print', 'Multi-page care labels', 'Ultrasonic cut'],
+    customisation: ['Multi-language care content', 'Care symbols and composition', 'Sizes, style codes and variable data', 'Single or double-sided', 'Cut and fold to suit'],
+    uses: ['Brand labels', 'Care and composition labels', 'Size labels', 'Country of origin labels'],
     faqs: [
-      { q: 'Will printed labels survive washing?', a: 'Yes. We select ink systems and tapes for the wash and care conditions of your garment, and test samples before bulk production.' },
-      { q: 'What is a tagless label?', a: 'A heat-transfer print applied directly to the fabric, so there is no label to scratch. It is common on T-shirts, sportswear and baby wear.' },
-    ],
-    closing: 'Every colour, exactly as you imagined it.',
-  },
-  {
-    slug: 'care-and-size-labels',
-    name: 'Care & Size Labels',
-    group: 'Labels',
-    tagline: 'Clear information. Built to last.',
-    summary:
-      'Compliant care, composition and size labels in every language your markets need, printed to stay legible wash after wash.',
-    cover: { alt: 'Care labels with washing symbols and composition text', tone: 'oat' },
-    gallery: [
-      { alt: 'Multi-language care label booklet', tone: 'oat' },
-      { alt: 'Satin care label with washing symbols', tone: 'sand' },
-      { alt: 'Woven size tabs', tone: 'stone' },
-      { alt: 'Printed composition labels on a roll', tone: 'taupe' },
-    ],
-    whatIs: {
-      title: 'Compliance, handled for you',
-      body: [
-        'Care labels carry legal information: fibre composition, care symbols, origin and the details your buyers require. Getting them right protects your brand.',
-        'We work from your buyer manuals and market rules to set up correct symbols, translations and layouts, then print on tapes chosen for comfort and durability.',
-      ],
-    },
-    materials: ['Satin', 'Nylon taffeta', 'Cotton', 'Tyvek and non-woven tapes', 'Recycled polyester'],
-    finishes: ['Thermal transfer print', 'Rotary print', 'Multi-page booklets', 'Ultrasonic cut', 'Soft-touch coating'],
-    customisation: ['Multi-language layouts', 'ISO 3758 care symbols', 'Barcodes and variable data', 'Size and style coding', 'Buyer-specific templates'],
-    uses: ['Care and composition labels', 'Size labels', 'Country of origin labels', 'Traceability and batch labels'],
-    faqs: [
-      { q: 'Can you check our care label content?', a: 'We review layouts against your buyer requirements and the destination market, and flag anything that needs your attention before printing.' },
-      { q: 'Can you print variable data such as style numbers?', a: 'Yes. We print sizes, style codes, batch numbers and barcodes from your order data.' },
+      { q: 'Can you print variable data such as sizes and style codes?', a: 'Yes. Sizes, style codes, batch numbers and barcodes can be printed from your order data.' },
+      { q: 'Will printed labels last through washing?', a: 'We select tapes and inks for the care conditions of the garment and confirm them on samples before bulk.' },
+      moq,
     ],
     closing: 'The information your customers rely on, made to last.',
   },
   {
-    slug: 'hang-tags',
-    name: 'Hang Tags',
-    group: 'Tags & tickets',
-    tagline: 'A signature detail that speaks first',
+    slug: 'heat-transfers',
+    name: 'Heat Transfers',
+    group: 'Garment Labelling',
+    tagline: 'Low-profile garment branding',
+    summary: 'Functional, low-profile garment branding for activewear, childrenswear, underwear and other apparel categories.',
+    cover: { alt: 'Heat transfer logo applied inside a garment neckline', tone: 'taupe' },
+    gallery: [
+      { alt: 'Tagless heat transfer neck label', tone: 'taupe' },
+      { alt: 'Heat transfer logo on activewear', tone: 'navy' },
+      { alt: 'Heat transfer sheets ready for application', tone: 'stone' },
+    ],
+    whatIs: {
+      title: 'Branding without a label to feel',
+      body: [
+        'A heat transfer is applied directly to the fabric with heat and pressure, so there is no sewn label against the skin.',
+        'It suits garments where comfort matters most, such as activewear, childrenswear and underwear, and can carry logos, sizes and care details.',
+      ],
+    },
+    materials: ['Transfer films', 'Stretch transfers for performance fabrics', 'Matt and gloss finishes'],
+    finishes: ['Single and multi-colour transfers', 'Tagless neck labels', 'Logos and decorative details'],
+    customisation: ['Size and placement to suit the garment', 'Colours matched to your references', 'Care and size information', 'Developed for the fabric and application'],
+    uses: ['Activewear', 'Childrenswear', 'Underwear', 'Other apparel categories'],
+    faqs: [
+      { q: 'Which fabrics are heat transfers suitable for?', a: 'Transfers are developed to suit the fabric and the garment. Share the fabric details and we will recommend the right option and test it on samples.' },
+      sampling,
+    ],
+    closing: 'Comfortable branding, carefully applied.',
+  },
+  {
+    slug: 'leather-and-rubber-labels',
+    name: 'Leather & Rubber Labels',
+    group: 'Garment Labelling',
+    tagline: 'Distinctive patches and branding',
+    summary: 'Distinctive patches and decorative branding in a variety of textures, shapes and finishes.',
+    cover: { alt: 'Debossed leather patch on denim', tone: 'taupe' },
+    gallery: [
+      { alt: 'Debossed leather patch', tone: 'taupe' },
+      { alt: 'Rubber badge with raised logo', tone: 'navy' },
+      { alt: 'PU patch with printed details', tone: 'stone' },
+    ],
+    whatIs: {
+      title: 'Branding with texture and depth',
+      body: [
+        'Leather and rubber labels add a tactile, three-dimensional detail to denim, outerwear, bags and accessories.',
+        'We develop each patch around your artwork and the garment, choosing material, shape and finish for the look you want.',
+      ],
+    },
+    materials: ['Leather', 'Jacron', 'PU', 'Rubber', 'Silicone'],
+    finishes: ['Deboss and emboss', 'Printed details', 'Laser engraving', 'Custom shapes'],
+    customisation: ['Shapes and sizes to your design', 'Colours matched to your references', 'Sew-on or heat-applied options'],
+    uses: ['Denim and trousers', 'Outerwear', 'Bags and accessories', 'Decorative branding'],
+    faqs: [sampling, moq],
+    closing: 'A detail you can feel.',
+  },
+  {
+    slug: 'sublimation-and-dtf-printing',
+    name: 'Sublimation & DTF Printing',
+    group: 'Garment Labelling',
+    tagline: 'Custom decorative printing',
+    summary: 'Custom decorative printing and transfers developed to suit the garment and application.',
+    cover: { alt: 'Full-colour printed transfer on fabric', tone: 'navy' },
+    gallery: [
+      { alt: 'Sublimation printed fabric detail', tone: 'navy' },
+      { alt: 'DTF transfer with full-colour artwork', tone: 'stone' },
+      { alt: 'Decorative print on sportswear', tone: 'oat' },
+    ],
+    whatIs: {
+      title: 'Full-colour artwork, developed for the garment',
+      body: [
+        'Sublimation and DTF (direct-to-film) printing reproduce detailed, full-colour artwork for decorative branding and transfers.',
+        'We develop the method and materials around your garment, fabric and application, and confirm results on samples.',
+      ],
+    },
+    materials: ['Polyester fabrics (sublimation)', 'Transfer films (DTF)', 'Labels and tapes'],
+    finishes: ['Full-colour and photographic artwork', 'Gradients and fine detail', 'Decorative transfers'],
+    customisation: ['Artwork, size and placement', 'Developed for the fabric and use', 'Short and bulk runs on request'],
+    uses: ['Decorative branding', 'Sportswear', 'Printed labels and tapes', 'Promotional garments'],
+    faqs: [
+      { q: 'Should we choose sublimation or DTF?', a: 'It depends on the fabric, artwork and how the garment will be used. Share your brief and we will recommend the right method.' },
+      sampling,
+    ],
+    closing: 'Every colour, exactly as you imagined it.',
+  },
+
+  /* ---------------- Hangtags & Packaging ---------------- */
+  {
+    slug: 'hangtags-and-swing-tickets',
+    name: 'Hangtags & Swing Tickets',
+    group: 'Hangtags & Packaging',
+    tagline: 'Paperboards, printing and finishes',
     summary:
-      'Embossed, foiled and textured hang tags on premium boards, with strings, seals and pins chosen to feel as considered as the garment.',
+      'Custom paperboards, printing and finishes, including embossing, foil stamping and die-cutting. Barcode, QR and variable data options are available according to requirements.',
     cover: { src: hangTag, alt: 'AIDMA hang tag with gold foil logo on a rust jumper', position: '50% 55%' },
     gallery: [
       { src: hangTag, alt: 'Gold foil hang tag on a rust jumper' },
       { alt: 'Blind embossed hang tag on textured board', tone: 'oat' },
-      { alt: 'Navy duplex board tag with champagne foil', tone: 'navy' },
-      { alt: 'Recycled kraft hang tags with cotton strings', tone: 'taupe' },
+      { alt: 'Navy board tag with foil logo', tone: 'navy' },
+      { alt: 'Swing tickets with barcodes', tone: 'sand' },
       { alt: 'Die-cut tag shapes', tone: 'stone' },
     ],
     whatIs: {
       title: 'The first thing a customer touches',
       body: [
-        'A hang tag introduces your brand before the garment is even tried on. Board weight, texture and finish all say something about quality.',
-        'We develop tags with you from first idea to approved sample: shape, board, print, finishing, string and seal, all matched to your brand guidelines.',
+        'A hangtag introduces your brand before the garment is tried on. Board, texture and finish all say something about quality.',
+        'We develop tags and swing tickets with you, from board and print to finishing, strings and fasteners, with barcode, QR and variable data where required.',
       ],
     },
-    materials: ['FSC-certified boards', 'Recycled and kraft boards', 'Cotton paper', 'Textured and laid papers', 'Duplex and triplex boards'],
-    finishes: ['Hot foil stamping', 'Blind emboss and deboss', 'Spot UV and soft-touch lamination', 'Painted and gilded edges', 'Die-cut shapes'],
-    customisation: ['Strings, ribbons and safety pins', 'Seals and toggles', 'Eyelets and reinforced holes', 'QR codes and barcodes', 'NFC or RFID inlays'],
-    uses: ['Brand tags', 'Collection and story tags', 'Swing tickets', 'Gift and accessory tags'],
+    materials: ['Custom paperboards', 'Recycled and kraft boards', 'Textured papers', 'Duplex and triplex boards'],
+    finishes: ['Embossing and debossing', 'Foil stamping', 'Die-cutting', 'Spot UV and lamination'],
+    customisation: ['Barcodes and QR codes', 'Variable data', 'Strings, seals and fasteners', 'Shapes and sizes to your design'],
+    uses: ['Brand hangtags', 'Swing tickets', 'Price tickets', 'Story and collection tags'],
     faqs: [
-      { q: 'Can you make tags from recycled board?', a: 'Yes. We offer FSC-certified, recycled and alternative fibre boards, and can advise on finishes that keep tags recyclable.' },
-      { q: 'Do you supply the strings and fasteners?', a: 'Yes. We supply tags with strings, pins, seals or loops attached, ready for your factory to apply.' },
+      { q: 'Can you print barcodes and variable data on swing tickets?', a: 'Yes. Barcode, QR and variable data options are available according to your requirements.' },
+      { q: 'Do you supply strings and fasteners?', a: 'Yes. Tags can be supplied with strings, seals or fasteners to suit your garments.' },
+      moq,
     ],
     closing: 'A first impression worth holding on to.',
   },
   {
-    slug: 'price-tickets',
-    name: 'Price Tickets',
-    group: 'Tags & tickets',
-    tagline: 'Accurate data, every ticket',
-    summary:
-      'Variable data price tickets, stickers and barcode labels, printed from your order files and checked for accuracy before they ship.',
-    cover: { alt: 'Price tickets with barcodes and size data', tone: 'sand' },
+    slug: 'paper-and-cardboard-packaging',
+    name: 'Paper & Cardboard Packaging',
+    group: 'Hangtags & Packaging',
+    tagline: 'Boxes, sleeves, bags and cartons',
+    summary: 'Retail boxes, gift boxes, sleeves, inserts, hosiery and underwear packaging, paper bags and garment cartons.',
+    cover: { src: boxes, alt: 'Stack of AIDMA branded boxes', position: '30% 40%' },
     gallery: [
-      { alt: 'Variable data price tickets', tone: 'sand' },
-      { alt: 'Barcode stickers on a roll', tone: 'stone' },
-      { alt: 'Multi-currency price ticket', tone: 'oat' },
-      { alt: 'Retailer ticket templates', tone: 'taupe' },
+      { src: boxes, alt: 'Branded boxes' },
+      { alt: 'Gift box with foil logo', tone: 'navy' },
+      { alt: 'Paper carrier bags', tone: 'oat' },
+      { alt: 'Hosiery packaging with insert', tone: 'sand' },
+      { alt: 'Garment cartons', tone: 'stone' },
     ],
     whatIs: {
-      title: 'Variable data, without the errors',
+      title: 'Packaging that carries your brand',
       body: [
-        'Price tickets carry the details your stores and systems depend on: prices, sizes, colours, barcodes and article numbers.',
-        'We print directly from your order data or retailer portals, run barcode verification, and pack tickets by order so they are easy to apply.',
+        'Packaging needs to present the product well, protect it and suit how it is handled and sold.',
+        'We develop retail and gift boxes, sleeves, inserts, hosiery and underwear packaging, paper bags and garment cartons, sampled before bulk.',
       ],
     },
-    materials: ['Coated and uncoated boards', 'Self-adhesive papers and films', 'Synthetic papers', 'Recycled boards'],
-    finishes: ['Thermal and digital print', 'Perforations', 'Kiss-cut stickers', 'Overprinting on pre-printed stock'],
-    customisation: ['EAN and UPC barcodes', 'Multi-currency pricing', 'Retailer-approved templates', 'RFID price tickets', 'Packing by size and order'],
-    uses: ['Price tickets', 'Size and barcode stickers', 'Carton labels', 'Promotional stickers'],
+    materials: ['Paper and board', 'Recycled board', 'Kraft papers', 'Corrugated board'],
+    finishes: ['Foil and emboss', 'Matt and soft-touch lamination', 'Spot UV', 'Die-cut windows and handles'],
+    customisation: ['Custom sizes and structures', 'Inside and outside print', 'Inserts and sleeves', 'Recyclable options where suitable'],
+    uses: ['Retail boxes', 'Gift boxes', 'Hosiery and underwear packaging', 'Paper bags and garment cartons'],
     faqs: [
-      { q: 'Can you work with retailer ticket systems?', a: 'Yes. We print to approved retailer templates and can receive data from your order files or retailer platforms. Tell us which retailers you supply.' },
-      { q: 'How do you make sure barcodes scan?', a: 'Barcodes are verified during production, and we check data against your order before tickets are packed.' },
-    ],
-    closing: 'Every detail correct, every time.',
-  },
-  {
-    slug: 'packaging',
-    name: 'Packaging',
-    group: 'Packaging & trims',
-    tagline: 'Boxes, bags & bespoke packaging',
-    summary:
-      'Mailer boxes, rigid boxes, carrier bags, dust bags and polybags, designed for presentation, protection and a smaller footprint.',
-    cover: { src: boxes, alt: 'Stack of AIDMA branded mailer boxes', position: '30% 40%' },
-    gallery: [
-      { src: boxes, alt: 'Branded mailer boxes' },
-      { alt: 'Rigid gift box with foil logo', tone: 'navy' },
-      { alt: 'Paper carrier bags with rope handles', tone: 'oat' },
-      { alt: 'Cotton dust bags', tone: 'sand' },
-      { alt: 'Recycled polybags', tone: 'stone' },
-    ],
-    whatIs: {
-      title: 'Packaging that carries your brand home',
-      body: [
-        'Packaging is where a purchase becomes an experience. It needs to look right, protect the product and meet your sustainability goals.',
-        'We design and produce e-commerce mailers, retail carrier bags, rigid boxes and protective packaging, sampling structure and print before bulk.',
-      ],
-    },
-    materials: ['FSC-certified paper and board', 'Recycled corrugated board', 'Kraft papers', 'Organic and recycled cotton', 'Recycled and compostable films'],
-    finishes: ['Hot foil and emboss', 'Matt and soft-touch lamination', 'Spot UV', 'Water-based inks', 'Ribbon, rope and die-cut handles'],
-    customisation: ['Custom sizes and structures', 'Inside and outside print', 'Tissue paper and stickers', 'Inserts and trays', 'Plastic-free options'],
-    uses: ['E-commerce mailers', 'Carrier bags', 'Gift and rigid boxes', 'Dust bags and polybags'],
-    faqs: [
-      { q: 'Can you produce plastic-free packaging?', a: 'Yes. We offer paper mailers, recycled and compostable films and cotton dust bags. We will recommend options that suit your products and shipping.' },
-      { q: 'Do you make structural samples?', a: 'Yes. We make blank and printed samples so you can check fit, strength and presentation before bulk production.' },
+      { q: 'Do you make structural samples?', a: 'Yes. We make samples so you can check fit, strength and presentation before bulk production.' },
+      moq,
     ],
     closing: 'Packaging that arrives as beautifully as it leaves.',
   },
   {
-    slug: 'trims-and-accessories',
-    name: 'Trims & Accessories',
-    group: 'Packaging & trims',
-    tagline: 'The finishing details',
-    summary:
-      'Patches, badges, drawcords, tapes, buttons and branded hardware that complete a garment and repeat your brand in the details.',
-    cover: { alt: 'Leather patch, drawcord tips and branded trims', tone: 'taupe' },
+    slug: 'polybags-and-protective-packaging',
+    name: 'Polybags & Protective Packaging',
+    group: 'Hangtags & Packaging',
+    tagline: 'Garment protection',
+    summary: 'Garment protection solutions developed around handling, distribution and customer-specific performance requirements.',
+    cover: { alt: 'Folded garment in a protective polybag', tone: 'stone' },
     gallery: [
-      { alt: 'Debossed leather and PU patches', tone: 'taupe' },
-      { alt: 'Silicone and rubber badges', tone: 'navy' },
-      { alt: 'Printed drawcords and tips', tone: 'stone' },
-      { alt: 'Woven and jacquard tapes', tone: 'oat' },
+      { alt: 'Garment polybags with printed warnings', tone: 'stone' },
+      { alt: 'Resealable polybags', tone: 'sand' },
+      { alt: 'Protective garment covers', tone: 'oat' },
     ],
     whatIs: {
-      title: 'Consistent details, one supplier',
+      title: 'Protection that fits the journey',
       body: [
-        'Trims carry your brand onto the outside of the garment. Sourcing them with your labels and tags keeps colours, finishes and timing aligned.',
-        'We develop patches, badges, tapes and hardware to your artwork, and coordinate production with the rest of your labelling programme.',
+        'Protective packaging keeps garments clean and undamaged from the factory to the customer.',
+        'We develop polybags and protective packaging around how your products are handled and distributed, and around your customers’ performance requirements.',
       ],
     },
-    materials: ['Leather, Jacron and PU', 'Silicone and rubber', 'Cotton and polyester tapes', 'Metal and recycled hardware', 'Embroidery threads'],
-    finishes: ['Deboss and emboss', 'Laser engraving', 'Embroidery', 'Screen and digital print', 'Antique and matt metal finishes'],
-    customisation: ['Custom shapes and moulds', 'Colour matching', 'Sew-on, heat-seal or adhesive backs', 'Recycled material options'],
-    uses: ['Jeans and outerwear patches', 'Drawcords and toggles', 'Jacquard tapes', 'Buttons, rivets and zip pullers'],
+    materials: ['Polyethylene films', 'Recycled-content films', 'Alternative materials where suitable'],
+    finishes: ['Printed warnings and branding', 'Self-seal and resealable closures', 'Vent holes and hang holes'],
+    customisation: ['Sizes to suit each product', 'Film thickness to suit handling', 'Retailer-specific requirements'],
+    uses: ['Garment polybags', 'E-commerce packaging', 'Protective covers', 'Distribution packaging'],
     faqs: [
-      { q: 'Can you match trims to our labels?', a: 'Yes. Developing trims with your labels and tags lets us keep colours and finishes consistent across the garment.' },
+      { q: 'Can you meet retailer packaging requirements?', a: 'Share your retailer’s packaging requirements and we will develop options to meet them.' },
+      moq,
     ],
-    closing: 'The finishing touch, finished properly.',
+    closing: 'Delivered in the condition it was made.',
   },
   {
-    slug: 'rfid-smart-labels',
-    name: 'RFID & Smart Labels',
-    group: 'Smart labels',
-    tagline: 'Labels that connect products',
-    summary:
-      'RFID, NFC and QR-enabled labels and tags for stock accuracy, traceability and Digital Product Passport readiness.',
-    note: 'Offered where applicable: availability depends on programme and retailer requirements.',
-    cover: { alt: 'RFID inlay inside a care label', tone: 'navy' },
+    slug: 'self-adhesive-labels',
+    name: 'Self-Adhesive Labels',
+    group: 'Hangtags & Packaging',
+    tagline: 'Retail identification',
+    summary: 'Barcode labels, size strips, price and hygiene stickers and other retail identification products.',
+    cover: { alt: 'Rolls of barcode and size stickers', tone: 'sand' },
     gallery: [
-      { alt: 'RFID inlay on a hang tag', tone: 'navy' },
-      { alt: 'Woven label with RFID', tone: 'stone' },
-      { alt: 'NFC tag being scanned by a phone', tone: 'oat' },
-      { alt: 'QR code care label', tone: 'sand' },
+      { alt: 'Barcode labels on a roll', tone: 'sand' },
+      { alt: 'Size strips', tone: 'stone' },
+      { alt: 'Hygiene stickers', tone: 'oat' },
     ],
     whatIs: {
-      title: 'Information that travels with the product',
+      title: 'The details retail depends on',
       body: [
-        'Smart labels add a digital layer to physical products. RFID speeds up stock counts and dispatch, while NFC and QR codes let customers see materials, origin and care with a single scan.',
-        'We supply encoded RFID tickets, care labels and hang tags to retailer standards, and can help you prepare for Digital Product Passport requirements.',
+        'Self-adhesive labels carry the information stores and systems rely on: barcodes, sizes, prices and hygiene notices.',
+        'We print to your data and retailer templates, ready to apply on the production line.',
       ],
     },
-    materials: ['UHF RAIN RFID inlays', 'NFC inlays', 'Printed QR codes', 'Woven and printed label carriers', 'Paper and synthetic tag carriers'],
-    finishes: ['Encoding and verification', 'Inlay embedding in labels and tags', 'Variable data printing', 'Tamper-evident options'],
-    customisation: ['Retailer-approved inlays', 'Encoding to your data', 'Combined RFID price tickets', 'Digital Product Passport links'],
-    uses: ['Retail inventory', 'Source tagging', 'Traceability', 'Customer information and authenticity'],
+    materials: ['Self-adhesive papers', 'Self-adhesive films', 'Removable and permanent adhesives'],
+    finishes: ['Variable data printing', 'Kiss-cut stickers', 'Supplied on rolls or sheets'],
+    customisation: ['Barcodes', 'Size strips', 'Price stickers', 'Hygiene stickers'],
+    uses: ['Barcode labels', 'Size strips', 'Price and hygiene stickers', 'Carton and retail identification'],
     faqs: [
-      { q: 'Which retailers require RFID?', a: 'Many large retailers now require RFID source tagging. Tell us who you supply and we will confirm the approved inlays and encoding rules.' },
-      { q: 'What is a Digital Product Passport?', a: 'A digital record of a product’s materials, origin and care, linked by QR code, NFC or RFID. Upcoming EU rules will require it for textiles.' },
+      { q: 'Can you print from our order data?', a: 'Yes. Variable data such as barcodes, sizes and prices can be printed from your order files.' },
+      moq,
     ],
-    closing: 'Ready for the next generation of labelling.',
+    closing: 'Every detail correct, every time.',
+  },
+
+  /* ---------------- Trims & Accessories ---------------- */
+  {
+    slug: 'trims-and-accessories',
+    name: 'Trims & Accessories',
+    group: 'Trims & Accessories',
+    tagline: 'Details that complete the garment',
+    summary:
+      'Metal plates and badges, cords, ribbons, buttons, tag fasteners, seals, woven tapes, webbing and decorative patches designed to complement the garment and brand identity.',
+    cover: { alt: 'Metal badge, drawcords and branded trims', tone: 'taupe' },
+    gallery: [
+      { alt: 'Metal plates and badges', tone: 'navy' },
+      { alt: 'Printed cords and ribbons', tone: 'stone' },
+      { alt: 'Woven tapes and webbing', tone: 'oat' },
+      { alt: 'Buttons and tag fasteners', tone: 'taupe' },
+    ],
+    whatIs: {
+      title: 'Consistent details, one partner',
+      body: [
+        'Trims carry your brand onto the outside of the garment. Developing them with your labels and tags keeps colours, finishes and timing aligned.',
+        'We develop trims and accessories to your artwork and coordinate them with the rest of your labelling and packaging.',
+      ],
+    },
+    materials: ['Metal', 'Cords and ribbons', 'Woven tapes and webbing', 'Buttons', 'Decorative patches'],
+    finishes: ['Engraving and embossing', 'Plated and coloured metal finishes', 'Printed and woven details'],
+    customisation: ['Shapes and sizes to your design', 'Colours matched to your references', 'Seals and tag fasteners'],
+    uses: ['Metal plates and badges', 'Cords and ribbons', 'Buttons and fasteners', 'Tapes, webbing and patches'],
+    faqs: [{ q: 'Can you match trims to our labels?', a: 'Yes. Developing trims alongside your labels and tags helps keep colours and finishes consistent across the garment.' }, moq],
+    closing: 'The finishing touch, finished properly.',
   },
 ]
 
-export const productGroups = ['Labels', 'Tags & tickets', 'Packaging & trims', 'Smart labels'] as const
-
 export const getProduct = (slug?: string) => products.find((p) => p.slug === slug)
+
+/** Old product addresses and where they now live (used for redirects). */
+export const productRedirects: Record<string, string> = {
+  'care-and-size-labels': 'printed-labels',
+  'hang-tags': 'hangtags-and-swing-tickets',
+  'price-tickets': 'hangtags-and-swing-tickets',
+  packaging: 'paper-and-cardboard-packaging',
+}

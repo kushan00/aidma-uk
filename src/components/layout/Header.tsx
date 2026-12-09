@@ -131,12 +131,12 @@ export function Header() {
             to="/"
             aria-label="AIDMA UK home"
             tabIndex={stuck ? 0 : -1}
-            className={`shrink-0 overflow-hidden transition-all duration-500 ease-silk ${stuck ? 'mr-8 w-[84px] opacity-100' : 'mr-0 w-0 opacity-0'}`}
+            className={`shrink-0 overflow-hidden transition-all duration-500 ease-silk ${stuck ? 'mr-6 w-[68px] opacity-100' : 'mr-0 w-0 opacity-0'}`}
           >
-            <img src={logoLight} alt="" className="h-[33px] w-auto max-w-none" />
+            <img src={logoLight} alt="" className="h-[27px] w-auto max-w-none" />
           </Link>
           <nav aria-label="Main" className="flex-1">
-            <ul className="flex items-center justify-between">
+            <ul className="flex items-center justify-between gap-3">
               {mainNav.map((item) => (
                 <li key={item.to} onMouseEnter={() => (item.mega ? openMega(item.mega) : closeMega())}>
                   <NavLink
@@ -147,7 +147,7 @@ export function Header() {
                     aria-haspopup={item.mega ? 'true' : undefined}
                     onFocus={() => setMega(item.mega ?? null)}
                     className={({ isActive }) =>
-                      `group relative flex items-center gap-1.5 py-[21px] text-[13px] font-normal uppercase tracking-[0.13em] transition-colors duration-300 hover:text-white ${
+                      `group relative flex items-center gap-1 whitespace-nowrap py-[21px] text-[11px] font-normal uppercase tracking-[0.07em] min-[1440px]:text-[12px] min-[1440px]:tracking-[0.08em] transition-colors duration-300 hover:text-white ${
                         isActive ? 'text-white' : 'text-haze'
                       }`
                     }

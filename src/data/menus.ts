@@ -5,11 +5,11 @@ import boxes from '../assets/images/packaging-boxes.jpg'
 import type { Picture } from './products'
 
 /**
- * Dropdown menus for "Products" and "Solutions" (on the Creative Solutions nav item).
+ * Dropdown menus: "Products" (on Products & Solutions) and "Solutions" (on Innovation & Technology).
  * Each link has its own preview: the picture, title and line shown on the right while it is hovered.
  *
- * Several links share a page for now (e.g. the printing methods all open Printed Labels,
- * every Solutions link opens RFID & Smart Labels). Change `to` once dedicated pages exist.
+ * Several links share a page (e.g. the printing methods all open Printed Labels; Solutions links open
+ * sections of the Innovation & Technology page). Change `to` if dedicated pages are added.
  */
 export type MenuLink = { label: string; to: string; text: string; picture: Picture }
 export type MenuColumn = { title: string; links: MenuLink[] }
@@ -22,8 +22,6 @@ export type Menu = {
   feature: { title: string; text: string; to: string; picture: Picture }
   columns: MenuColumn[]
 }
-
-const rfid = '/products/rfid-smart-labels'
 
 export const productsMenu: Menu = {
   key: 'products',
@@ -48,7 +46,7 @@ export const productsMenu: Menu = {
         },
         {
           label: 'Care Labels',
-          to: '/products/care-and-size-labels',
+          to: '/products/printed-labels',
           text: 'Care, content and size details that stay readable wash after wash.',
           picture: { alt: 'Care labels with washing symbols', tone: 'oat' },
         },
@@ -72,13 +70,13 @@ export const productsMenu: Menu = {
         },
         {
           label: 'Heat Transfer',
-          to: '/products/printed-labels',
+          to: '/products/heat-transfers',
           text: 'Tagless labels pressed straight onto the fabric.',
           picture: { alt: 'Heat transfer neck label', tone: 'taupe' },
         },
         {
           label: 'Self-Adhesive',
-          to: '/products/price-tickets',
+          to: '/products/self-adhesive-labels',
           text: 'Barcode, size and price stickers supplied on the roll.',
           picture: { alt: 'Self-adhesive barcode stickers on a roll', tone: 'stone' },
         },
@@ -89,13 +87,13 @@ export const productsMenu: Menu = {
       links: [
         {
           label: 'Hang Tags',
-          to: '/products/hang-tags',
+          to: '/products/hangtags-and-swing-tickets',
           text: 'Embossed, foiled and textured tags on premium boards.',
           picture: { src: hangTag, alt: 'AIDMA hang tag with gold foil logo', position: '50% 55%' },
         },
         {
           label: 'Price Tickets',
-          to: '/products/price-tickets',
+          to: '/products/hangtags-and-swing-tickets',
           text: 'Accurate variable data, printed to retailer templates.',
           picture: { alt: 'Price tickets with barcodes', tone: 'sand' },
         },
@@ -106,13 +104,13 @@ export const productsMenu: Menu = {
       links: [
         {
           label: 'Leather, Jacron & PU',
-          to: '/products/trims-and-accessories',
+          to: '/products/leather-and-rubber-labels',
           text: 'Debossed and printed patches for denim and outerwear.',
           picture: { alt: 'Debossed leather and PU patches', tone: 'taupe' },
         },
         {
           label: 'Silicone Patches',
-          to: '/products/trims-and-accessories',
+          to: '/products/leather-and-rubber-labels',
           text: 'Soft, raised badges in colours matched to your brand.',
           picture: { alt: 'Silicone badges', tone: 'navy' },
         },
@@ -123,7 +121,7 @@ export const productsMenu: Menu = {
       links: [
         {
           label: 'Packaging & Shopping Bags',
-          to: '/products/packaging',
+          to: '/products/paper-and-cardboard-packaging',
           text: 'Boxes, mailers, carrier bags and dust bags.',
           picture: { src: boxes, alt: 'AIDMA branded mailer boxes', position: '30% 40%' },
         },
@@ -142,11 +140,11 @@ export const solutionsMenu: Menu = {
   key: 'solutions',
   eyebrow: 'Solutions',
   intro: 'Digital Product Passports, RFID and NFC: labels that link every product to its information.',
-  viewAll: '/creative-solutions',
+  viewAll: '/innovation-technology',
   feature: {
     title: 'Solutions',
-    text: 'Smart labels and creative development that connect your products to the people who buy them.',
-    to: '/creative-solutions',
+    text: 'RFID, variable data and Digital Product Passport support that connect physical products with digital information.',
+    to: '/innovation-technology',
     picture: { src: collar, alt: 'AIDMA satin label in a shirt collar' },
   },
   columns: [
@@ -155,13 +153,13 @@ export const solutionsMenu: Menu = {
       links: [
         {
           label: 'Passport Overview',
-          to: rfid,
+          to: '/innovation-technology#dpp',
           text: 'What a Digital Product Passport is and how to prepare for it.',
           picture: { alt: 'Care label with a QR code for a Digital Product Passport', tone: 'sand' },
         },
         {
           label: 'Labels & Specifications',
-          to: rfid,
+          to: '/innovation-technology#dpp',
           text: 'QR, NFC and RFID carriers that link each item to its passport.',
           picture: { alt: 'Woven label with a printed QR code', tone: 'oat' },
         },
@@ -172,25 +170,25 @@ export const solutionsMenu: Menu = {
       links: [
         {
           label: 'RFID Overview',
-          to: rfid,
+          to: '/innovation-technology#rfid',
           text: 'Faster stock counts and dispatch with RFID source tagging.',
           picture: { alt: 'RFID inlay inside a care label', tone: 'navy' },
         },
         {
           label: 'RFID Labels & Tags',
-          to: rfid,
+          to: '/innovation-technology#rfid',
           text: 'Encoded tickets, care labels and hang tags to retailer standards.',
           picture: { alt: 'RFID inlay on a hang tag', tone: 'stone' },
         },
         {
           label: 'RFID Hardware',
-          to: rfid,
+          to: '/innovation-technology#rfid',
           text: 'Printers, encoders and readers for your warehouse and stores.',
           picture: { alt: 'Handheld RFID reader', tone: 'taupe' },
         },
         {
           label: 'RFID Software',
-          to: rfid,
+          to: '/innovation-technology#rfid',
           text: 'Encoding, verification and stock visibility tools.',
           picture: { alt: 'Stock visibility dashboard', tone: 'navy' },
         },
@@ -201,13 +199,13 @@ export const solutionsMenu: Menu = {
       links: [
         {
           label: 'NFC Labels & Patches',
-          to: rfid,
+          to: '/innovation-technology#dpp',
           text: 'Tap-to-read labels for authenticity and product stories.',
           picture: { alt: 'NFC label being scanned by a phone', tone: 'oat' },
         },
         {
           label: 'Guides',
-          to: rfid,
+          to: '/innovation-technology#guides',
           text: 'Answers on RFID, NFC and passport requirements.',
           picture: { alt: 'Smart label guide', tone: 'sand' },
         },

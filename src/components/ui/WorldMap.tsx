@@ -3,13 +3,17 @@ import locationsData from '../../data/locations.json'
 import map from '../../data/world-map.json'
 
 type Location = (typeof locationsData.locations)[number]
-type Filter = 'all' | 'office' | 'production'
+type Filter = 'all' | 'offices' | 'manufacturing'
+
+/** Marker colour per role: headquarters red, offices light, manufacturing gold. */
+const roleColour = (role: string, dark: boolean) => (role === 'hq' ? '#C60504' : role === 'office' ? (dark ? '#F4F0E9' : '#0B1660') : '#C9973A')
+const matches = (role: string, f: Filter) => f === 'all' || (f === 'offices' ? role !== 'manufacturing' : role === 'manufacturing')
 
 const locations = locationsData.locations
 const pins = map.pins as unknown as Record<string, [number, number]>
 
 /**
- * Dotted world map with AIDMA locations. Gold threads run from the UK office to each partner when the
+ * Dotted world map with AIDMA locations. Gold threads run from the UK headquarters to each location when the
  * map scrolls into view; pins pulse; choosing a pin (hover, focus or tap) shows its card.
  */
 export function WorldMap({ dark = true, filters = false }: { dark?: boolean; filters?: boolean }) {
@@ -32,7 +36,7 @@ export function WorldMap({ dark = true, filters = false }: { dark?: boolean; fil
   )
 
   const uk = pins.uk
-  const shown = locations.filter((l) => filter === 'all' || l.role === filter)
+  const shown = locations.filter((l) => matches(l.role, filter))
   const current = locations.find((l) => l.id === active) as Location | undefined
   const pos = current ? pins[current.id] : undefined
 
@@ -43,8 +47,8 @@ export function WorldMap({ dark = true, filters = false }: { dark?: boolean; fil
           {(
             [
               ['all', 'All locations'],
-              ['office', 'UK office'],
-              ['production', 'Production partners'],
+              ['offices', 'Headquarters & offices'],
+              ['manufacturing', 'Manufacturing'],
             ] as const
           ).map(([key, text]) => (
             <button
@@ -68,7 +72,7 @@ export function WorldMap({ dark = true, filters = false }: { dark?: boolean; fil
         </div>
       )}
       <div ref={ref} className="relative">
-        <svg viewBox={`0 0 ${map.width} ${map.height}`} className="block h-auto w-full" role="img" aria-label="World map showing the AIDMA UK office and production partner locations">
+        <svg viewBox={`0 0 ${map.width} ${map.height}`} className="block h-auto w-full" role="img" aria-label="World map showing the AIDMA UK headquarters, international offices and manufacturing locations">
           <g fill={dark ? '#26307A' : '#D9CFBE'}>{dots}</g>
           {/* Threads from the UK to each partner */}
           <g fill="none" stroke="#C9973A" strokeWidth={0.22} strokeLinecap="round">
@@ -94,8 +98,7 @@ export function WorldMap({ dark = true, filters = false }: { dark?: boolean; fil
           {shown.map((l) => {
             const p = pins[l.id]
             if (!p) return null
-            const office = l.role === 'office'
-            const colour = office ? '#C60504' : '#C9973A'
+            const colour = roleColour(l.role, dark)
             return (
               <g
                 key={l.id}
@@ -109,7 +112,7 @@ export function WorldMap({ dark = true, filters = false }: { dark?: boolean; fil
               >
                 <circle cx={p[0]} cy={p[1]} r={2.4} fill="transparent" />
                 <circle cx={p[0]} cy={p[1]} r={1.3} fill={colour} opacity={0.35} className="animate-pulse-ring [transform-box:fill-box] [transform-origin:center]" />
-                <circle cx={p[0]} cy={p[1]} r={active === l.id ? 1.05 : 0.8} fill={colour} stroke={dark ? '#0B1660' : '#F4F0E9'} strokeWidth={0.25} style={{ transition: 'r .3s' }} />
+                <circle cx={p[0]} cy={p[1]} r={(l.role === 'hq' ? 0.25 : 0) + (active === l.id ? 1.05 : 0.8)} fill={colour} stroke={dark ? '#0B1660' : '#F4F0E9'} strokeWidth={0.25} style={{ transition: 'r .3s' }} />
               </g>
             )
           })}
@@ -123,7 +126,7 @@ export function WorldMap({ dark = true, filters = false }: { dark?: boolean; fil
             style={{ left: `${(pos[0] / map.width) * 100}%`, top: `calc(${(pos[1] / map.height) * 100}% + 18px)` }}
           >
             <p className={`flex items-center gap-2 text-[11px] uppercase tracking-[0.18em] ${dark ? 'text-gold-soft' : 'text-gold'}`}>
-              <span aria-hidden="true" className={`size-1.5 rounded-full ${current.role === 'office' ? 'bg-red' : 'bg-gold'}`} />
+              <span aria-hidden="true" className="size-1.5 rounded-full" style={{ background: roleColour(current.role, dark) }} />
               {current.label}
             </p>
             <p className={`mt-1 font-serif text-[22px] leading-tight ${dark ? 'text-cream' : 'text-navy'}`}>{current.name}</p>
@@ -144,5 +147,24 @@ export function WorldMap({ dark = true, filters = false }: { dark?: boolean; fil
 }
 
 export const networkStats = {
-  partners: locations.filter((l) => l.role === 'production').length,
+  manufacturing: locations.filter((l) => l.role === 'manufacturing').length,
+  offices: locations.filter((l) => l.role === 'office').length,
+}
+
+/** Small key for the three marker types. */
+export function MapLegend({ dark = true }: { dark?: boolean }) {
+  return (
+    <ul className={`flex flex-wrap gap-x-6 gap-y-2 text-[13px] ${dark ? 'text-dusk' : 'text-muted'}`}>
+      {[
+        ['hq', 'Global headquarters'],
+        ['office', 'International offices'],
+        ['manufacturing', 'Manufacturing locations'],
+      ].map(([role, label]) => (
+        <li key={role} className="flex items-center gap-2">
+          <span aria-hidden="true" className="size-2 rounded-full" style={{ background: roleColour(role, dark) }} />
+          {label}
+        </li>
+      ))}
+    </ul>
+  )
 }

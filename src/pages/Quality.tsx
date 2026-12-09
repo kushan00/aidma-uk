@@ -1,48 +1,29 @@
-import { Check, FileText } from 'lucide-react'
+import { FileSearch, FlaskConical, Package, Route, ShieldCheck } from 'lucide-react'
 import collar from '../assets/images/label-collar.jpg'
-import jacket from '../assets/images/label-jacket.jpg'
-import { ButtonLink } from '../components/ui/Button'
+import { CertSeal } from '../components/ui/CertSeal'
 import { CtaBand } from '../components/ui/CtaBand'
-import { Faq } from '../components/ui/Faq'
-import { Media } from '../components/ui/Media'
 import { PageHero } from '../components/ui/PageHero'
 import { SectionHead } from '../components/ui/SectionHead'
+import { certificates } from '../data/certificates'
 import { useTitle } from '../lib/useTitle'
 
-const process = [
-  { stage: 'Specification', text: 'Your requirements, buyer manuals and artwork are captured in one specification before anything is made.' },
-  { stage: 'Pre-production sample', text: 'Samples are checked in the UK against the specification: size, colour, content, finish and attachment.' },
-  { stage: 'Approval', text: 'You or your buyer approve the sample. It becomes the golden sample for production.' },
-  { stage: 'In-line checks', text: 'Partner factories check materials and first-off pieces against the golden sample as production runs.' },
-  { stage: 'Final inspection', text: 'Finished goods inspected for quality, quantity and data accuracy before packing.' },
-  { stage: 'Documentation', text: 'Test reports, certificates and packing lists shared with the shipment.' },
+const assurance = [
+  { stage: 'Raw material verification', text: 'Materials checked before they go into production.' },
+  { stage: 'Product development', text: 'Requirements captured and developed into a clear specification.' },
+  { stage: 'Sample approval', text: 'Samples approved before bulk production begins.' },
+  { stage: 'In-process quality control', text: 'Checks carried out while production is running.' },
+  { stage: 'Product testing', text: 'Testing carried out where required.' },
+  { stage: 'Final inspections', text: 'Finished products inspected before dispatch.' },
+  { stage: 'Traceability', text: 'Materials and orders traceable through production.' },
+  { stage: 'Continuous improvement', text: 'Lessons from every programme fed back into the process.' },
 ]
 
-const checks = [
-  {
-    title: 'Sample inspection & checking',
-    picture: { src: collar, alt: 'Label sample inspected in the UK' },
-    items: ['Dimensions and fold accuracy', 'Colour against approved standards', 'Text, symbols and translations', 'Barcode and data verification', 'Attachment and finishing quality'],
-  },
-  {
-    title: 'Product testing',
-    picture: { alt: 'Wash and colour-fastness testing', tone: 'stone' as const },
-    items: ['Wash and dry-clean durability', 'Colour fastness to washing and rubbing', 'Restricted substances (RSL) testing', 'Print adhesion and abrasion', 'RFID read performance, where used'],
-  },
-  {
-    title: 'Material quality control',
-    picture: { src: jacket, alt: 'Woven label material close up', position: '50% 40%' },
-    items: ['Incoming yarn, tape and board checks', 'Supplier certificates verified', 'Batch and lot traceability', 'Shade bands and approved swatches', 'Storage and handling standards'],
-  },
-]
-
-const documents = [
-  ['Product specification sheet', 'Materials, sizes, colours and finishes for each item', 'Every order'],
-  ['Approved sample record', 'Signed-off sample reference and photos', 'Every new item'],
-  ['Inspection report', 'Results of final inspection before shipment', 'Every shipment'],
-  ['Test reports', 'Wash, colour-fastness and RSL test results', 'On request / per buyer'],
-  ['Material certificates', 'GRS, FSC®, OEKO-TEX® and other transaction certificates', 'Where applicable'],
-  ['Packing list & shipping documents', 'Quantities by style, size and order', 'Every shipment'],
+const compliance = [
+  { icon: FlaskConical, title: 'REACH', text: 'EU regulation on chemicals, applied to materials and components where relevant.' },
+  { icon: ShieldCheck, title: 'Restricted Substances Lists (RSL)', text: 'Customer and industry restricted substances requirements.' },
+  { icon: Package, title: 'EU Packaging and Packaging Waste Regulation (PPWR)', text: 'Requirements for packaging placed on the EU market.' },
+  { icon: Route, title: 'Material traceability', text: 'Knowing where materials come from and how they are used.' },
+  { icon: FileSearch, title: 'Technical testing requirements', text: 'Testing to customer and product-specific requirements.' },
 ]
 
 export default function Quality() {
@@ -53,32 +34,32 @@ export default function Quality() {
         eyebrow="Quality & compliance"
         title={
           <>
-            Right first time, <em>every time.</em>
+            Quality <em>without compromise.</em>
           </>
         }
-        intro="A clear quality process, from specification to shipment, built around your requirements and your buyers’ standards."
+        intro="Quality and compliance are fundamental to everything we do. Across our own manufacturing facilities and strategic manufacturing partners, we are committed to consistent quality standards, responsible manufacturing and protecting the integrity of our customers’ brands."
         trail={[{ label: 'Quality & Compliance' }]}
         picture={{ src: collar, alt: 'AIDMA satin label inside a shirt collar' }}
       />
 
-      {/* QA process: vertical timeline that fills with the scroll */}
+      {/* Quality assurance: vertical timeline that fills with the scroll */}
       <section className="wrap section grid gap-14 lg:grid-cols-[minmax(0,1fr)_minmax(0,1.5fr)]">
         <div className="lg:sticky lg:top-32 lg:self-start">
           <SectionHead
-            eyebrow="Quality assurance process"
+            eyebrow="Quality assurance"
             title={
               <>
-                Six stages between your brief and <em>your delivery.</em>
+                Built in at <em>every stage.</em>
               </>
             }
-            intro="Each stage has an owner, a check and a record, so quality is built in rather than inspected at the end."
+            intro="Our approach covers raw material verification, product development, sample approval, in-process quality control, product testing where required, final inspections, traceability and continuous improvement."
           />
         </div>
         <ol className="relative pl-12 md:pl-16">
           <span aria-hidden="true" className="absolute bottom-6 left-[19px] top-6 w-px bg-gold-soft" />
           <span aria-hidden="true" data-progress className="absolute bottom-6 left-[19px] top-6 w-px bg-navy" />
-          {process.map((p, i) => (
-            <li key={p.stage} className="relative pb-12 last:pb-0" data-reveal>
+          {assurance.map((p, i) => (
+            <li key={p.stage} className="relative pb-10 last:pb-0" data-reveal>
               <span className="absolute -left-12 top-0 grid size-10 place-items-center rounded-full border border-gold bg-cream font-serif text-[16px] italic text-navy md:-left-16">
                 {String(i + 1).padStart(2, '0')}
               </span>
@@ -89,32 +70,28 @@ export default function Quality() {
         </ol>
       </section>
 
-      {/* Inspection, testing, materials */}
-      <section className="bg-sand">
+      {/* Regulatory & product compliance */}
+      <section className="bg-navy text-cream">
         <div className="wrap section">
           <SectionHead
-            eyebrow="Inspection & testing"
+            light
+            eyebrow="Regulatory & product compliance"
             title={
               <>
-                Checked, tested, <em>traceable.</em>
+                Applicable requirements, <em>addressed across our network.</em>
               </>
             }
+            intro="We work across our manufacturing network to address applicable regulatory and customer-specific requirements."
             className="mb-14"
           />
-          <ul className="grid gap-6 lg:grid-cols-3" data-reveal-group>
-            {checks.map((c) => (
-              <li key={c.title} className="group flex flex-col bg-cream">
-                <Media picture={c.picture} compact className="aspect-[16/10]" imgClassName="transition-transform duration-[1000ms] ease-silk group-hover:scale-[1.05]" />
-                <div className="p-8">
-                  <h3 className="font-serif text-[28px] leading-tight text-navy">{c.title}</h3>
-                  <ul className="mt-5 grid gap-2.5">
-                    {c.items.map((it) => (
-                      <li key={it} className="flex gap-3 text-[15px] text-body">
-                        <Check size={16} strokeWidth={1.5} className="mt-1 shrink-0 text-gold" aria-hidden="true" />
-                        {it}
-                      </li>
-                    ))}
-                  </ul>
+          <ul className="grid gap-px border border-navy-line bg-navy-line sm:grid-cols-2 lg:grid-cols-5" data-reveal-group>
+            {compliance.map(({ icon: Icon, title, text }) => (
+              <li key={title} className="group relative overflow-hidden bg-navy p-7">
+                <span aria-hidden="true" className="absolute inset-0 origin-bottom scale-y-0 bg-navy-soft transition-transform duration-700 ease-silk group-hover:scale-y-100" />
+                <div className="relative">
+                  <Icon size={22} strokeWidth={1.25} className="text-gold" aria-hidden="true" />
+                  <p className="mt-6 font-serif text-[22px] leading-tight">{title}</p>
+                  <p className="mt-2 text-[14px] text-mist">{text}</p>
                 </div>
               </li>
             ))}
@@ -122,99 +99,40 @@ export default function Quality() {
         </div>
       </section>
 
-      {/* Factory audits */}
-      <section className="wrap section grid items-center gap-14 lg:grid-cols-2 lg:gap-20">
-        <div className="flex flex-col gap-7">
-          <SectionHead
-            eyebrow="Factory audit & compliance"
-            title={
-              <>
-                Audited partners, <em>monitored continuously.</em>
-              </>
-            }
-            intro="We work only with factories that meet our supplier standards, verified through recognised audits and our own visits."
-          />
-          <ul className="grid gap-px border border-gold-soft bg-gold-soft sm:grid-cols-2" data-reveal-group>
-            {['Onboarding assessment', 'Sedex / SMETA and amfori BSCI audits', 'Corrective action follow-up', 'Annual re-assessment', 'Certificate validity tracking', 'Unannounced visits where required'].map((t) => (
-              <li key={t} className="flex gap-3 bg-cream p-5 text-[15px] text-body">
-                <Check size={16} strokeWidth={1.5} className="mt-1 shrink-0 text-gold" aria-hidden="true" />
-                {t}
-              </li>
-            ))}
-          </ul>
-          <div data-reveal>
-            <ButtonLink to="/certificates" variant="line" arrow>
-              View certificates
-            </ButtonLink>
-          </div>
-        </div>
-        <div data-wipe className="aspect-[4/5] overflow-hidden">
-          <Media picture={{ alt: 'Partner factory production floor', tone: 'navy' }} className="h-full w-full" />
-        </div>
-      </section>
-
-      {/* Buyer requirements */}
-      <section className="bg-navy text-cream">
-        <div className="wrap section grid gap-14 lg:grid-cols-[minmax(0,1fr)_minmax(0,1.5fr)]">
-          <SectionHead
-            light
-            eyebrow="Buyer requirement management"
-            title={
-              <>
-                Your buyers’ rules, <em>built in.</em>
-              </>
-            }
-            intro="Retailers each have their own manuals. We keep track of them so your labels pass first time."
-          />
-          <Faq
-            light
-            items={[
-              { q: 'Labelling and care content', a: 'Care symbols (ISO 3758), fibre composition, country of origin and multi-language layouts set up to each retailer’s template and destination market.' },
-              { q: 'Restricted substances', a: 'Materials and inks checked against retailer restricted substances lists (RSL), with test reports available where required.' },
-              { q: 'Barcodes, RFID and data', a: 'Ticket templates, barcode types and RFID encoding rules configured per retailer and verified during production.' },
-              { q: 'Approved suppliers and nominations', a: 'Where a retailer nominates suppliers or materials, we work within that programme and keep the approvals on file.' },
-              { q: 'Ethical and sustainability requirements', a: 'Audit reports, certificates and transaction certificates shared with your buyers when they ask for them.' },
-            ]}
-          />
-        </div>
-      </section>
-
-      {/* Documentation */}
-      <section className="wrap section">
+      {/* Responsible manufacturing & certifications */}
+      <section id="certifications" className="wrap section scroll-mt-24">
         <SectionHead
-          eyebrow="Documentation & quality standards"
+          eyebrow="Responsible manufacturing & certifications"
           title={
             <>
-              The paperwork, <em>done properly.</em>
+              Ethical practice, <em>safe workplaces, responsible sourcing.</em>
             </>
           }
-          intro="Clear records for every order, so you can answer your buyers’ questions with confidence."
-          className="mb-12"
+          intro="We promote ethical business practices, safe working environments and responsible sourcing. We support relevant certification and social compliance requirements, including FSC®, OEKO-TEX®, GRS, ISO, SMETA and amfori BSCI, where applicable."
+          className="mb-14"
         />
-        <div className="overflow-x-auto" data-reveal>
-          <table className="w-full min-w-[640px] border-collapse text-left">
-            <thead>
-              <tr className="border-b border-gold text-[12px] uppercase tracking-[0.16em] text-muted">
-                <th className="py-4 pr-6 font-normal">Document</th>
-                <th className="py-4 pr-6 font-normal">What it covers</th>
-                <th className="py-4 font-normal">Provided</th>
-              </tr>
-            </thead>
-            <tbody>
-              {documents.map(([doc, what, when]) => (
-                <tr key={doc} className="group border-b border-gold-soft transition-colors hover:bg-sand">
-                  <td className="py-5 pr-6">
-                    <span className="flex items-center gap-3 font-serif text-[22px] text-navy">
-                      <FileText size={18} strokeWidth={1.25} className="text-gold" aria-hidden="true" />
-                      {doc}
-                    </span>
-                  </td>
-                  <td className="py-5 pr-6 text-body">{what}</td>
-                  <td className="py-5 text-[14px] uppercase tracking-[0.1em] text-muted">{when}</td>
-                </tr>
-              ))}
-            </tbody>
-          </table>
+        <ul className="grid grid-cols-2 gap-px border border-gold-soft bg-gold-soft md:grid-cols-3 lg:grid-cols-6" data-reveal-group>
+          {certificates.map((c) => (
+            <li key={c.id} className="group flex flex-col items-center gap-4 bg-cream p-7 text-center">
+              <span className="transition-transform duration-700 ease-silk group-hover:rotate-[10deg]">
+                <CertSeal short={c.short} name={c.name} size="sm" />
+              </span>
+              <span className="font-serif text-[20px] leading-tight text-navy">{c.name}</span>
+              <span className="text-[11px] uppercase tracking-[0.16em] text-muted">{c.category}</span>
+            </li>
+          ))}
+        </ul>
+        <p className="mt-6 max-w-[720px] text-[14px] text-muted" data-reveal>
+          Certification and audit status depends on the product, manufacturing facility and relevant scope. Please ask us about the requirements for your programme.
+        </p>
+      </section>
+
+      {/* Statement */}
+      <section className="bg-sand">
+        <div className="wrap section-sm text-center">
+          <p className="mx-auto max-w-[1000px] font-serif text-[clamp(30px,4vw,52px)] font-light leading-[1.12] text-navy" data-reveal>
+            Global standards. Manufacturing excellence. <em>Responsible practices.</em>
+          </p>
         </div>
       </section>
 
@@ -224,7 +142,7 @@ export default function Quality() {
             Quality you can <em>put your name to.</em>
           </>
         }
-        text="Share your buyer manuals and we will show you how we would set up your programme."
+        text="Share your requirements and we will show you how we would set up your programme."
       />
     </>
   )

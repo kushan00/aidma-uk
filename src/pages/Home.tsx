@@ -1,28 +1,25 @@
-import { ClipboardCheck, Factory, Layers, PenTool, QrCode, Route } from 'lucide-react'
 import { Link } from 'react-router'
 import jacket from '../assets/images/label-jacket.jpg'
 import boxes from '../assets/images/packaging-boxes.jpg'
 import { HeroSlider } from '../components/home/HeroSlider'
 import { ButtonLink } from '../components/ui/Button'
-import { CertSeal } from '../components/ui/CertSeal'
 import { CtaBand } from '../components/ui/CtaBand'
-import { Ledger } from '../components/ui/Ledger'
 import { Marquee } from '../components/ui/Marquee'
 import { Media } from '../components/ui/Media'
 import { ProductCard } from '../components/ui/ProductCard'
 import { Rail } from '../components/ui/Rail'
 import { SectionHead } from '../components/ui/SectionHead'
 import { Wave } from '../components/ui/Wave'
-import { networkStats, WorldMap } from '../components/ui/WorldMap'
-import { certificates } from '../data/certificates'
+import { MapLegend, networkStats, WorldMap } from '../components/ui/WorldMap'
 import { products, type Picture } from '../data/products'
+import { aidma } from '../data/site'
 import { useTitle } from '../lib/useTitle'
 
-const collections: { finish: string; name: string; picture: Picture }[] = [
-  { finish: 'Blind emboss', name: '[Collection name]', picture: { alt: 'Blind embossed ivory tag collection', tone: 'oat' } },
-  { finish: 'Champagne gold foil', name: '[Collection name]', picture: { alt: 'Navy tags with champagne foil', tone: 'navy' } },
-  { finish: 'Spot gloss', name: '[Collection name]', picture: { alt: 'Stone tags with spot gloss', tone: 'stone' } },
-  { finish: 'Recycled kraft board', name: '[Collection name]', picture: { alt: 'Recycled kraft tag collection', tone: 'taupe' } },
+const collections: { kind: string; name: string; picture: Picture }[] = [
+  { kind: 'Creative collections', name: '[Collection name]', picture: { alt: 'Coordinated label and hangtag collection', tone: 'oat' } },
+  { kind: 'Materials & finishes', name: '[Collection name]', picture: { alt: 'Navy tags with foil finish', tone: 'navy' } },
+  { kind: 'Trend & sample books', name: '[Sample book name]', picture: { alt: 'Sample book with label swatches', tone: 'stone' } },
+  { kind: 'Connected products', name: '[Collection name]', picture: { alt: 'Hangtag with a QR code', tone: 'taupe' } },
 ]
 
 export default function Home() {
@@ -33,7 +30,7 @@ export default function Home() {
 
       {/* Product words, moving */}
       <section aria-label="What we make" className="border-y border-gold-soft py-7">
-        <Marquee duration={55} itemClass="flex items-center">
+        <Marquee duration={70} itemClass="flex items-center">
           {products.map((p) => (
             <Link key={p.slug} to={`/products/${p.slug}`} className="group flex items-center" draggable={false}>
               <span className="px-8 font-serif text-[clamp(30px,3.6vw,48px)] font-light italic leading-none text-navy transition-colors duration-300 group-hover:text-gold">
@@ -54,10 +51,11 @@ export default function Home() {
         </div>
         <div className="flex flex-col gap-7">
           <h2 className="title" data-reveal>
-            Your partner in garment solutions, from first sketch to <em>final shipment.</em>
+            From concept to delivery, we help brands <em>bring their identity to life.</em>
           </h2>
-          <p className="lead max-w-[640px]" data-reveal>
-            We work alongside brands and retailers to develop labelling and packaging that reflects who they are, and meets every compliance requirement along the way. Every label, tag and box is made to be noticed in the right way.
+          <p className="lead max-w-[680px]" data-reveal>
+            With over 25 years of industry experience, our own manufacturing facilities and strategic manufacturing partners, we deliver innovative, commercially competitive solutions
+            without compromising quality.
           </p>
           <div data-reveal>
             <ButtonLink to="/about" variant="line" arrow>
@@ -66,10 +64,10 @@ export default function Home() {
           </div>
           <dl className="mt-8 grid grid-cols-2 border-t border-gold-soft md:grid-cols-4" data-reveal-group>
             {[
-              ['8', 'Product categories'],
-              [String(networkStats.partners), 'Production countries'],
-              ['1', 'UK team managing every order'],
-              ['24h', 'Typical reply to an enquiry'],
+              ['25+', 'Years of industry experience'],
+              [String(networkStats.manufacturing), 'Manufacturing countries'],
+              [String(networkStats.offices), 'International offices'],
+              ['1', 'UK headquarters'],
             ].map(([value, label], i) => (
               <div key={label} className={`flex flex-col gap-2 pt-7 pr-4 ${i ? 'md:border-l md:border-gold-soft md:pl-7' : ''} ${i % 2 ? 'border-l border-gold-soft pl-5 md:pl-7' : ''}`}>
                 <dt className="order-2 text-[13px] uppercase tracking-[0.14em] text-muted">{label}</dt>
@@ -82,23 +80,51 @@ export default function Home() {
         </div>
       </section>
 
+      {/* The AIDMA philosophy */}
+      <section className="bg-navy text-cream">
+        <div className="wrap section-sm grid items-center gap-12 lg:grid-cols-[minmax(0,1fr)_minmax(0,1.6fr)] lg:gap-16">
+          <div className="flex flex-col gap-6">
+            <p className="eyebrow eyebrow-light" data-reveal>
+              The philosophy behind our name
+            </p>
+            <p className="font-serif text-[clamp(26px,2.8vw,36px)] font-light leading-[1.2]" data-reveal>
+              Labelling and packaging are more than functional components. They are <em className="text-gold-soft">powerful expressions of brand identity.</em>
+            </p>
+            <div data-reveal>
+              <ButtonLink to="/about" variant="ghost-light" small arrow>
+                Our philosophy
+              </ButtonLink>
+            </div>
+          </div>
+          <ol className="grid grid-cols-5 gap-px border border-navy-line bg-navy-line" data-reveal-group>
+            {aidma.map((a) => (
+              <li key={a.word} className="group flex flex-col items-center gap-3 bg-navy px-2 py-8 text-center transition-colors duration-500 hover:bg-navy-soft">
+                <span className="font-serif text-[clamp(44px,6vw,84px)] font-light leading-none text-gold-soft transition-colors duration-500 group-hover:text-cream">{a.letter}</span>
+                <span className="text-[10px] uppercase tracking-[0.16em] text-mist sm:text-[12px] sm:tracking-[0.2em]">{a.word}</span>
+              </li>
+            ))}
+          </ol>
+        </div>
+      </section>
+
       {/* Product categories, moving strip */}
-      <section className="pb-[clamp(80px,10vw,128px)]">
+      <section className="py-[clamp(80px,10vw,128px)]">
         <Rail
           label="Product categories"
           speed={32}
           itemClass="w-[74vw] sm:w-[330px] lg:w-[360px]"
           head={
             <SectionHead
-              eyebrow="Products"
+              eyebrow="Products & solutions"
               title={
                 <>
-                  What we <em>make</em>
+                  Bringing your brand <em>to life.</em>
                 </>
               }
+              intro="Garment labelling, hangtags and packaging, and trims and accessories, each tailored to the brand’s identity, technical requirements and intended application."
               action={
                 <ButtonLink to="/products" variant="line" arrow>
-                  All products
+                  Explore our solutions
                 </ButtonLink>
               }
             />
@@ -110,51 +136,21 @@ export default function Home() {
         </Rail>
       </section>
 
-      {/* Capabilities and services */}
-      <section className="bg-sand">
-        <div className="wrap section flex flex-col gap-14">
-          <SectionHead
-            eyebrow="Capabilities & services"
-            title={
-              <>
-                Everything around the label, <em>handled.</em>
-              </>
-            }
-            intro="One partner from the first idea to delivery: design, sampling, production, quality and compliance, coordinated by our UK team."
-            action={
-              <ButtonLink to="/creative-solutions" variant="line" arrow>
-                Creative solutions
-              </ButtonLink>
-            }
-          />
-          <Ledger
-            items={[
-              { icon: PenTool, title: 'Design & development', text: 'Label, tag and packaging design that brings your brand guidelines to life, with material and finish advice.' },
-              { icon: Layers, title: 'Sampling & approvals', text: 'Physical samples for every new item, checked in the UK and submitted for your approval before bulk.' },
-              { icon: Factory, title: 'Production', text: 'Manufacturing across our international factory network, matched to product, volume and destination.' },
-              { icon: ClipboardCheck, title: 'Quality & compliance', text: 'Inspection, testing and buyer requirement management, with documentation for every order.' },
-              { icon: QrCode, title: 'Digital Product Passport', text: 'Connected labels that share each garment’s materials, origin and care with a single scan.' },
-              { icon: Route, title: 'Supply-chain consultancy', text: 'Guidance for brands and retailers, from sourcing and lead times to compliance and sustainability.' },
-            ]}
-          />
-        </div>
-      </section>
-
-      {/* Global network */}
+      {/* Global manufacturing preview */}
       <section className="relative overflow-hidden bg-navy text-cream">
         <div className="wrap section grid items-center gap-14 lg:grid-cols-[minmax(0,0.85fr)_minmax(0,1.15fr)]">
           <div className="flex flex-col gap-7">
             <p className="eyebrow eyebrow-light" data-reveal>
-              Global network
+              Global manufacturing
             </p>
             <h2 className="title !text-cream" data-reveal>
-              Made across the world. <em>Looked after from the UK.</em>
+              Global reach. <em>Local expertise.</em>
             </h2>
             <p className="lead !text-mist" data-reveal>
-              Production partners in {networkStats.partners} countries, with one team in the UK managing samples, quality and delivery for you.
+              Our own manufacturing facilities and strategic manufacturing partners support international brands, retailers and garment manufacturers across key apparel sourcing destinations.
             </p>
             <ul className="grid gap-3 text-mist" data-reveal-group>
-              {['UK office for development, sampling and approvals', 'Partner factories chosen for each product', 'One point of contact from order to delivery'].map((t) => (
+              {['Headquarters in the United Kingdom', 'International offices in Sri Lanka, Spain and Australia', `Manufacturing across ${networkStats.manufacturing} countries`].map((t) => (
                 <li key={t} className="flex gap-3">
                   <span aria-hidden="true" className="mt-[11px] h-px w-5 shrink-0 bg-gold" />
                   {t}
@@ -162,38 +158,40 @@ export default function Home() {
               ))}
             </ul>
             <div data-reveal>
-              <ButtonLink to="/global-network" variant="light" arrow>
-                Explore our network
+              <ButtonLink to="/global-manufacturing" variant="light" arrow>
+                Our global network
               </ButtonLink>
             </div>
           </div>
-          <div data-reveal>
+          <div className="flex flex-col gap-5" data-reveal>
             <WorldMap />
+            <MapLegend />
           </div>
         </div>
       </section>
 
-      {/* Inspiration (from the concept) */}
+      {/* Inspiration */}
       <section className="wrap section flex flex-col gap-14">
         <SectionHead
-          eyebrow="Find your inspiration"
+          eyebrow="Inspiration"
           title={
             <>
-              Hang tag collections, each with its own <em>finish and feeling.</em>
+              From imagination <em>to brand identity.</em>
             </>
           }
+          intro="Fresh ideas for your next collection, from understated textures and refined finishes to bold graphics and intelligent product identification."
           action={
-            <ButtonLink to="/contact?type=samples#enquiry" variant="line" arrow>
-              Order the sample book
+            <ButtonLink to="/inspiration" variant="line" arrow>
+              Explore collections
             </ButtonLink>
           }
         />
         <ul className="grid gap-6 sm:grid-cols-2 lg:grid-cols-4" data-reveal-group>
           {collections.map((c) => (
-            <li key={c.finish}>
-              <Link to="/creative-solutions#inspiration" className="group block">
+            <li key={c.kind}>
+              <Link to="/inspiration#collections" className="group block">
                 <Media picture={c.picture} compact className="aspect-[3/4]" imgClassName="transition-transform duration-[900ms] ease-silk group-hover:scale-[1.05]" />
-                <p className="mt-4 text-[12px] uppercase tracking-[0.18em] text-muted">{c.finish}</p>
+                <p className="mt-4 text-[12px] uppercase tracking-[0.18em] text-muted">{c.kind}</p>
                 <h3 className="mt-1 font-serif text-[28px] font-normal text-ink transition-colors group-hover:text-navy">{c.name}</h3>
               </Link>
             </li>
@@ -210,23 +208,23 @@ export default function Home() {
             eyebrow: 'Sustainability',
             title: (
               <>
-                Responsible <em>by design.</em>
+                Responsible today. <em>Brighter tomorrow.</em>
               </>
             ),
-            text: 'Recycled, organic and certified materials as standard options, and a zero-waste approach to how we produce.',
-            points: ['Recycled polyester yarns and tapes', 'FSC-certified boards and papers', 'Plastic-free packaging options'],
-            link: { to: '/sustainability', label: 'Our sustainability' },
-            picture: { src: boxes, alt: 'Recycled board mailer boxes', position: '30% 40%' } as Picture,
+            text: 'Practical improvements across materials, packaging and manufacturing, without compromising quality or functionality.',
+            points: ['Responsible materials', 'Responsible packaging', 'Responsible manufacturing'],
+            link: { to: '/sustainability', label: 'Sustainability' },
+            picture: { src: boxes, alt: 'AIDMA branded board boxes', position: '30% 40%' } as Picture,
           },
           {
             eyebrow: 'Quality & compliance',
             title: (
               <>
-                Checked in the UK, <em>right first time.</em>
+                Quality <em>without compromise.</em>
               </>
             ),
-            text: 'Samples, materials and bulk production inspected against your specification and your buyers’ requirements.',
-            points: ['Sample inspection before approval', 'Material and colour-fastness testing', 'Documentation with every order'],
+            text: 'Consistent quality standards, responsible manufacturing and protecting the integrity of our customers’ brands.',
+            points: ['Quality assurance at every stage', 'Regulatory and product compliance', 'Certifications, where applicable'],
             link: { to: '/quality-compliance', label: 'Quality & compliance' },
             picture: { src: jacket, alt: 'Detail of a woven label stitched into a jacket', position: '50% 35%' } as Picture,
           },
@@ -257,55 +255,6 @@ export default function Home() {
             </div>
           </article>
         ))}
-      </section>
-
-      {/* Certificates preview */}
-      <section className="bg-sand py-[clamp(80px,10vw,128px)]">
-        <Rail
-          label="Certificates"
-          speed={28}
-          itemClass="w-[250px]"
-          head={
-            <SectionHead
-              eyebrow="Certificates"
-              title={
-                <>
-                  Certified, audited, <em>accountable.</em>
-                </>
-              }
-              intro="Our partners hold recognised certifications for materials, social compliance and quality."
-              action={
-                <ButtonLink to="/certificates" variant="line" arrow>
-                  View certificates
-                </ButtonLink>
-              }
-            />
-          }
-        >
-          {certificates.map((c) => (
-            <Link key={c.id} to={`/certificates#${c.id}`} className="group flex h-full flex-col items-center gap-5 border border-gold-soft bg-cream px-6 py-9 text-center transition-colors duration-500 hover:border-gold" draggable={false}>
-              <span className="transition-transform duration-700 ease-silk group-hover:rotate-[8deg]">
-                <CertSeal short={c.short} name={c.name} />
-              </span>
-              <span className="font-serif text-[21px] leading-tight text-navy">{c.name}</span>
-              <span className="text-[11px] uppercase tracking-[0.18em] text-muted">{c.category}</span>
-            </Link>
-          ))}
-        </Rail>
-      </section>
-
-      {/* Trusted by (logos to come) */}
-      <section aria-label="Trusted by retailers and brands" className="border-b border-gold-soft py-10">
-        <div className="wrap mb-6">
-          <p className="eyebrow">Trusted by retailers and brands</p>
-        </div>
-        <Marquee duration={38} reverse itemClass="px-10">
-          {Array.from({ length: 8 }, (_, i) => (
-            <span key={i} className="font-serif text-[24px] text-faint transition-colors hover:text-navy">
-              [Retailer logo]
-            </span>
-          ))}
-        </Marquee>
       </section>
 
       <CtaBand />

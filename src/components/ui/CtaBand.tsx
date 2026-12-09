@@ -12,12 +12,12 @@ type Props = {
 export function CtaBand({
   title = (
     <>
-      Let’s make something <em>worth keeping.</em>
+      Your brand. Our expertise. <em>Shared success.</em>
     </>
   ),
-  text = 'Tell us about your brand and we’ll come back with ideas, materials and samples.',
-  primary = { label: 'Start a project', to: '/contact' },
-  secondary = { label: 'Product enquiry', to: '/contact?type=product#enquiry' },
+  text = 'Partner with AIDMA to discover innovative labelling, packaging and manufacturing solutions tailored to your business.',
+  primary = { label: 'Contact us', to: '/contact#enquiry' },
+  secondary = { label: 'Discuss your product requirements', to: '/contact?type=product#enquiry' },
 }: Props) {
   return (
     <section className="section-sm">

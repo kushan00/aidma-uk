@@ -54,7 +54,7 @@ export default function Privacy() {
           title: 'Who we share it with',
           body: (
             <p>
-              We share information only where needed: with partner factories producing your order, with logistics providers delivering it, and with service providers who host our website and email. We do not sell personal information.
+              We share information only where needed: with the manufacturing facilities and partners producing your order, with logistics providers delivering it, and with service providers who host our website and email. We do not sell personal information.
             </p>
           ),
         },

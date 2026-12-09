@@ -10,14 +10,19 @@ import { ProductCard } from '../components/ui/ProductCard'
 import { Rail } from '../components/ui/Rail'
 import { SectionHead } from '../components/ui/SectionHead'
 import { certificates } from '../data/certificates'
-import { getProduct, products } from '../data/products'
+import { getProduct, productRedirects, products } from '../data/products'
 import { useTitle } from '../lib/useTitle'
 
 export default function ProductDetail() {
   const { slug } = useParams()
   const product = getProduct(slug)
   useTitle(product?.name ?? 'Products')
-  if (!product) return <Navigate to="/products" replace />
+  if (!product) {
+    // Earlier product addresses: send visitors to where the product lives now.
+    if (slug === 'rfid-smart-labels') return <Navigate to="/innovation-technology#rfid" replace />
+    if (slug && productRedirects[slug]) return <Navigate to={`/products/${productRedirects[slug]}`} replace />
+    return <Navigate to="/products" replace />
+  }
 
   const related = products.filter((p) => p.slug !== product.slug)
   const enquiry = `/contact?type=product&product=${product.slug}#enquiry`
@@ -28,7 +33,7 @@ export default function ProductDetail() {
         eyebrow={product.group}
         title={product.name}
         intro={product.summary}
-        trail={[{ label: 'Products', to: '/products' }, { label: product.name }]}
+        trail={[{ label: 'Products & Solutions', to: '/products' }, { label: product.name }]}
         picture={product.cover}
         actions={
           <>
@@ -134,7 +139,11 @@ export default function ProductDetail() {
             ))}
           </div>
           <p className="text-[14px] text-muted" data-reveal>
-            Certified materials and audited production available. <Link to="/certificates" className="text-navy underline underline-offset-2">See certificates</Link>.
+            Certification and audit status depends on the product, facility and scope.{' '}
+            <Link to="/quality-compliance#certifications" className="text-navy underline underline-offset-2">
+              Quality & compliance
+            </Link>
+            .
           </p>
         </div>
         <Faq items={product.faqs} />

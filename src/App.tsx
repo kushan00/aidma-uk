@@ -1,11 +1,11 @@
-import { Route, Routes } from 'react-router'
+import { Navigate, Route, Routes } from 'react-router'
 import { Layout } from './components/layout/Layout'
 import About from './pages/About'
-import Certificates from './pages/Certificates'
 import Contact from './pages/Contact'
-import CreativeSolutions from './pages/CreativeSolutions'
-import GlobalNetwork from './pages/GlobalNetwork'
+import GlobalManufacturing from './pages/GlobalManufacturing'
 import Home from './pages/Home'
+import Innovation from './pages/Innovation'
+import Inspiration from './pages/Inspiration'
 import Cookies from './pages/legal/Cookies'
 import Privacy from './pages/legal/Privacy'
 import Terms from './pages/legal/Terms'
@@ -24,16 +24,22 @@ export default function App() {
         <Route path="about" element={<About />} />
         <Route path="products" element={<Products />} />
         <Route path="products/:slug" element={<ProductDetail />} />
-        <Route path="creative-solutions" element={<CreativeSolutions />} />
-        <Route path="global-network" element={<GlobalNetwork />} />
+        <Route path="global-manufacturing" element={<GlobalManufacturing />} />
+        <Route path="innovation-technology" element={<Innovation />} />
+        <Route path="inspiration" element={<Inspiration />} />
         <Route path="sustainability" element={<Sustainability />} />
         <Route path="quality-compliance" element={<Quality />} />
-        <Route path="certificates" element={<Certificates />} />
         <Route path="contact" element={<Contact />} />
         <Route path="privacy-policy" element={<Privacy />} />
         <Route path="cookie-policy" element={<Cookies />} />
         <Route path="terms" element={<Terms />} />
         <Route path="sitemap" element={<Sitemap />} />
+
+        {/* Earlier addresses, kept working */}
+        <Route path="global-network" element={<Navigate to="/global-manufacturing" replace />} />
+        <Route path="creative-solutions" element={<Navigate to="/inspiration" replace />} />
+        <Route path="certificates" element={<Navigate to="/quality-compliance#certifications" replace />} />
+
         <Route path="*" element={<NotFound />} />
       </Route>
     </Routes>

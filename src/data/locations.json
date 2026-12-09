@@ -1,14 +1,18 @@
 {
-  "_note": "Edit this list, then run `npm run map` to redraw the world map. Production countries are placeholders: confirm them with AIDMA before launch.",
+  "_note": "Edit this list, then run `npm run map` to redraw the world map. Locations follow the approved copy (Global Manufacturing). Only split manufacturing into owned factories and partner facilities once AIDMA confirms which is which.",
   "locations": [
-    { "id": "uk", "name": "United Kingdom", "role": "office", "label": "AIDMA UK office", "lat": 52.4, "lng": -1.5, "detail": "Client service, development, sampling and quality management." },
-    { "id": "cn", "name": "China", "role": "production", "label": "Production partner", "lat": 30.6, "lng": 114.3, "detail": "Woven labels, printed labels and packaging." },
-    { "id": "hk", "name": "Hong Kong", "role": "production", "label": "Coordination hub", "lat": 22.3, "lng": 114.2, "detail": "Sourcing and shipment coordination." },
-    { "id": "bd", "name": "Bangladesh", "role": "production", "label": "Production partner", "lat": 23.8, "lng": 90.4, "detail": "Care labels, hang tags and price tickets." },
-    { "id": "in", "name": "India", "role": "production", "label": "Production partner", "lat": 19.1, "lng": 72.9, "detail": "Woven and printed labels, trims." },
-    { "id": "lk", "name": "Sri Lanka", "role": "production", "label": "Production partner", "lat": 6.9, "lng": 79.9, "detail": "Labels and RFID converting." },
-    { "id": "vn", "name": "Vietnam", "role": "production", "label": "Production partner", "lat": 10.8, "lng": 106.7, "detail": "Labels, tags and packaging." },
-    { "id": "tr", "name": "Turkey", "role": "production", "label": "Production partner", "lat": 41.0, "lng": 28.9, "detail": "Near-shore labels and trims for Europe." },
-    { "id": "pk", "name": "Pakistan", "role": "production", "label": "Production partner", "lat": 24.9, "lng": 67.0, "detail": "Woven labels and packaging." }
+    { "id": "uk", "name": "United Kingdom", "role": "hq", "label": "Global headquarters", "lat": 51.7, "lng": -0.4, "detail": "AIDMA UK Ltd, Watford." },
+    { "id": "lk", "name": "Sri Lanka", "role": "office", "label": "International office", "lat": 6.9, "lng": 79.9, "detail": "International office." },
+    { "id": "es", "name": "Spain", "role": "office", "label": "International office", "lat": 40.4, "lng": -3.7, "detail": "International office." },
+    { "id": "au", "name": "Australia", "role": "office", "label": "International office", "lat": -33.9, "lng": 151.2, "detail": "International office." },
+    { "id": "bd", "name": "Bangladesh", "role": "manufacturing", "label": "Manufacturing location", "lat": 23.8, "lng": 90.4, "detail": "Manufacturing through our own facilities and strategic partners." },
+    { "id": "pk", "name": "Pakistan", "role": "manufacturing", "label": "Manufacturing location", "lat": 24.9, "lng": 67.0, "detail": "Manufacturing through our own facilities and strategic partners." },
+    { "id": "in", "name": "India", "role": "manufacturing", "label": "Manufacturing location", "lat": 19.1, "lng": 72.9, "detail": "Manufacturing through our own facilities and strategic partners." },
+    { "id": "cn", "name": "China", "role": "manufacturing", "label": "Manufacturing location", "lat": 30.6, "lng": 114.3, "detail": "Manufacturing through our own facilities and strategic partners." },
+    { "id": "kh", "name": "Cambodia", "role": "manufacturing", "label": "Manufacturing location", "lat": 11.6, "lng": 104.9, "detail": "Manufacturing through our own facilities and strategic partners." },
+    { "id": "mm", "name": "Myanmar", "role": "manufacturing", "label": "Manufacturing location", "lat": 16.8, "lng": 96.2, "detail": "Manufacturing through our own facilities and strategic partners." },
+    { "id": "eg", "name": "Egypt", "role": "manufacturing", "label": "Manufacturing location", "lat": 30.0, "lng": 31.2, "detail": "Manufacturing through our own facilities and strategic partners." },
+    { "id": "id", "name": "Indonesia", "role": "manufacturing", "label": "Manufacturing location", "lat": -6.2, "lng": 106.8, "detail": "Manufacturing through our own facilities and strategic partners." },
+    { "id": "tr", "name": "Türkiye", "role": "manufacturing", "label": "Manufacturing location", "lat": 41.0, "lng": 28.9, "detail": "Manufacturing through our own facilities and strategic partners." }
   ]
 }

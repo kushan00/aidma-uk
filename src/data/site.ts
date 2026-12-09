@@ -6,34 +6,44 @@ export const company = {
   name: 'AIDMA UK Ltd',
   shortName: 'AIDMA UK',
   tagline: 'Labelling and packaging your success',
-  email: '[info@aidma.co.uk]',
+  strapline: 'One Global Partner. Endless Possibilities.',
+  email: 'info@aidma.co.uk',
   emailHref: 'mailto:info@aidma.co.uk',
-  phone: '[+44 (0)00 0000 0000]',
-  phoneHref: 'tel:+440000000000',
-  addressLines: ['[Street address]', '[Town / City]', '[Postcode]', 'United Kingdom'],
-  hours: 'Monday to Friday, 9:00 to 17:30 (UK time)',
+  phone: '+44 (0)1923 313024',
+  phoneHref: 'tel:+441923313024',
+  addressLines: ['CP House, Otterspool Way', 'Watford, WD25 8HR', 'United Kingdom'],
+  hours: '[Monday to Friday, 9:00 to 17:30 (UK time): to be confirmed]',
   companyNumber: '[Company no. 00000000]',
-  /** Used for the Google Maps embed on the Contact page. Replace with the full office address. */
-  mapQuery: 'United Kingdom',
+  /** Used for the Google Maps embed on the Contact page. */
+  mapQuery: 'CP House, Otterspool Way, Watford WD25 8HR',
   social: [
     { label: 'LinkedIn', href: 'https://www.linkedin.com/' },
     { label: 'Instagram', href: 'https://www.instagram.com/' },
   ],
 }
 
+/** The five marketing principles behind the name AIDMA. */
+export const aidma = [
+  { letter: 'A', word: 'Attention' },
+  { letter: 'I', word: 'Interest' },
+  { letter: 'D', word: 'Desire' },
+  { letter: 'M', word: 'Memory' },
+  { letter: 'A', word: 'Action' },
+]
+
 /** `mega` names the dropdown (see data/menus.ts) that opens from this item. */
 export type NavItem = { label: string; to: string; mega?: 'products' | 'solutions' }
 
-/** Final main navigation, as agreed in the page brief. */
+/** Main navigation, as set out in the approved website copy. */
 export const mainNav: NavItem[] = [
   { label: 'Home', to: '/' },
   { label: 'About Us', to: '/about' },
-  { label: 'Products', to: '/products', mega: 'products' },
-  { label: 'Creative Solutions', to: '/creative-solutions', mega: 'solutions' },
-  { label: 'Global Network', to: '/global-network' },
+  { label: 'Products & Solutions', to: '/products', mega: 'products' },
+  { label: 'Global Manufacturing', to: '/global-manufacturing' },
+  { label: 'Innovation & Technology', to: '/innovation-technology', mega: 'solutions' },
+  { label: 'Inspiration', to: '/inspiration' },
   { label: 'Sustainability', to: '/sustainability' },
   { label: 'Quality & Compliance', to: '/quality-compliance' },
-  { label: 'Certificates', to: '/certificates' },
   { label: 'Contact Us', to: '/contact' },
 ]
 

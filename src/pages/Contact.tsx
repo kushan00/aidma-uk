@@ -1,16 +1,23 @@
-import { Check, Clock, Mail, MapPin, Paperclip, Phone } from 'lucide-react'
-import { useEffect, useState, type FormEvent, type ReactNode } from 'react'
+import { Check, Clock, Mail, MapPin, Phone } from 'lucide-react'
+import { useState, type FormEvent, type ReactNode } from 'react'
 import { Link, useSearchParams } from 'react-router'
 import { PageHero } from '../components/ui/PageHero'
 import { SectionHead } from '../components/ui/SectionHead'
+import { networkStats } from '../components/ui/WorldMap'
 import { products } from '../data/products'
 import { company } from '../data/site'
 import { useTitle } from '../lib/useTitle'
 
-type Mode = 'general' | 'product'
-
 const inputCls =
   'w-full border border-gold-soft bg-cream px-4 py-3.5 text-[16px] text-ink outline-none transition-colors duration-300 placeholder:text-faint hover:border-taupe focus:border-navy focus:bg-white aria-[invalid=true]:border-red'
+
+/** Options for "Product requirements": every product, plus services. */
+const requirementOptions = [
+  ...products.map((p) => ({ value: p.slug, label: p.name })),
+  { value: 'digital-labelling', label: 'RFID, variable data & DPP' },
+  { value: 'product-development', label: 'Product development & consultancy' },
+  { value: 'samples', label: 'Samples or sample book' },
+]
 
 function Field({ label, name, required, error, children, wide }: { label: string; name: string; required?: boolean; error?: string; children: ReactNode; wide?: boolean }) {
   return (
@@ -31,21 +38,12 @@ function Field({ label, name, required, error, children, wide }: { label: string
 export default function Contact() {
   useTitle('Contact Us')
   const [params] = useSearchParams()
-  const initialMode: Mode = params.get('type') === 'product' || params.get('type') === 'samples' ? 'product' : 'general'
-  const [mode, setMode] = useState<Mode>(initialMode)
   const [errors, setErrors] = useState<Record<string, string>>({})
   const [sent, setSent] = useState(false)
-  const [fileName, setFileName] = useState('')
-  const preselected = params.get('product')
 
-  // Links such as "Product enquiry" in the header change the tab even when this page is already open.
-  const type = params.get('type')
-  useEffect(() => {
-    if (type) {
-      setMode(type === 'product' || type === 'samples' ? 'product' : 'general')
-      setSent(false)
-    }
-  }, [type])
+  // Links from around the site pre-fill the form: ?product=<slug>, ?type=samples, ?subject=<text>.
+  const preselected = new Set([params.get('product'), params.get('type') === 'samples' ? 'samples' : null].filter(Boolean))
+  const subject = params.get('subject')
 
   const onSubmit = (e: FormEvent<HTMLFormElement>) => {
     e.preventDefault()
@@ -58,11 +56,7 @@ export default function Contact() {
     need('email', 'Please enter your email address.')
     const email = String(data.get('email') ?? '')
     if (email && !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) next.email = 'Please check the email address.'
-    if (mode === 'general') need('message', 'Please write a short message.')
-    if (mode === 'product') {
-      need('company', 'Please tell us your company or brand.')
-      if (!data.getAll('products').length) next.products = 'Choose at least one product.'
-    }
+    need('message', 'Please write a short message.')
     if (!data.get('consent')) next.consent = 'Please confirm you are happy for us to contact you.'
     setErrors(next)
     if (Object.keys(next).length) {
@@ -82,10 +76,10 @@ export default function Contact() {
         eyebrow="Contact us"
         title={
           <>
-            Let’s talk about <em>your next label.</em>
+            Your brand. Our expertise. <em>Shared success.</em>
           </>
         }
-        intro="Questions, samples or a new programme: tell us what you need and our UK team will reply within one working day."
+        intro="Partner with AIDMA to discover innovative labelling, packaging and manufacturing solutions tailored to your business. Contact our team to discuss your next project."
         trail={[{ label: 'Contact Us' }]}
       />
 
@@ -94,7 +88,7 @@ export default function Contact() {
         <aside className="relative flex flex-col gap-8 overflow-hidden bg-navy p-8 text-haze md:p-10 lg:self-start" data-reveal>
           <div>
             <p className="eyebrow eyebrow-light">AIDMA UK Ltd</p>
-            <h2 className="mt-4 font-serif text-[34px] font-light leading-tight text-cream">Your UK team</h2>
+            <h2 className="mt-4 font-serif text-[34px] font-light leading-tight text-cream">Global headquarters</h2>
           </div>
           <dl className="grid gap-6 text-[15px]">
             {[
@@ -112,19 +106,24 @@ export default function Contact() {
             ))}
           </dl>
           <ul className="grid gap-2 border-t border-navy-line pt-6 text-[14px]">
-            {['Reply within one working day', 'Samples sent from the UK', 'Quotes with lead times'].map((t) => (
+            {['Headquarters in the United Kingdom', 'International offices in Sri Lanka, Spain and Australia', `Manufacturing across ${networkStats.manufacturing} countries`].map((t) => (
               <li key={t} className="flex items-center gap-3">
-                <span aria-hidden="true" className="size-1.5 rounded-full bg-red shadow-[0_0_0_3px_rgb(198_5_4/0.25)]" /> {t}
+                <span aria-hidden="true" className="size-1.5 shrink-0 rounded-full bg-red shadow-[0_0_0_3px_rgb(198_5_4/0.25)]" /> {t}
               </li>
             ))}
           </ul>
+          <div>
+            <Link to="/global-manufacturing" className="link-line !text-cream">
+              Our global network
+            </Link>
+          </div>
           <svg aria-hidden="true" viewBox="0 0 400 200" className="pointer-events-none absolute -right-24 -top-16 w-[85%] rotate-180 opacity-40">
             <path d="M0 160 C 120 80, 220 220, 420 90" fill="none" stroke="#C9973A" strokeWidth="1" />
             <path d="M0 180 C 140 110, 240 240, 420 120" fill="none" stroke="#C60504" strokeWidth="1" opacity="0.5" />
           </svg>
         </aside>
 
-        {/* Form card */}
+        {/* Enquiry form */}
         <div className="border border-gold-soft bg-white/60 p-6 shadow-[0_30px_60px_-40px_rgb(7_14_69/0.35)] md:p-10" data-reveal>
           {sent ? (
             <div className="flex min-h-[420px] flex-col items-center justify-center gap-5 text-center" role="status">
@@ -132,42 +131,21 @@ export default function Contact() {
                 <Check size={28} strokeWidth={1.25} />
               </span>
               <h2 className="font-serif text-[40px] font-light text-navy">Thank you.</h2>
-              <p className="max-w-[420px] text-body">Your {mode === 'product' ? 'product enquiry' : 'message'} has reached our UK team. We’ll reply within one working day.</p>
+              <p className="max-w-[420px] text-body">Your enquiry has reached our team. We will be in touch soon.</p>
               <button type="button" onClick={() => setSent(false)} className="link-line mt-2">
-                Send another
+                Send another enquiry
               </button>
             </div>
           ) : (
             <>
-              <div role="tablist" aria-label="Enquiry type" className="mb-8 grid grid-cols-2 border border-gold-soft">
-                {(
-                  [
-                    ['general', 'General enquiry'],
-                    ['product', 'Product enquiry'],
-                  ] as const
-                ).map(([key, label]) => (
-                  <button
-                    key={key}
-                    type="button"
-                    role="tab"
-                    aria-selected={mode === key}
-                    onClick={() => {
-                      setMode(key)
-                      setErrors({})
-                    }}
-                    className={`px-4 py-4 text-[12px] uppercase tracking-[0.14em] transition-colors duration-300 ${mode === key ? 'bg-navy text-cream' : 'text-muted hover:text-navy'}`}
-                  >
-                    {label}
-                  </button>
-                ))}
-              </div>
-
-              <form key={mode} noValidate onSubmit={onSubmit} className="grid gap-6 sm:grid-cols-2" style={{ animation: 'rise 0.6s var(--ease-silk) both' }}>
-                <Field label="Your name" name="name" required error={errors.name}>
+              <h2 className="mb-8 font-serif text-[clamp(30px,3vw,38px)] font-light leading-tight text-navy">Send us an enquiry</h2>
+              {/* Keyed by the address so links that pre-fill the form also work while this page is open. */}
+              <form key={params.toString()} noValidate onSubmit={onSubmit} className="grid gap-6 sm:grid-cols-2" style={{ animation: 'rise 0.6s var(--ease-silk) both' }}>
+                <Field label="Name" name="name" required error={errors.name}>
                   <input id="name" name="name" autoComplete="name" className={inputCls} {...err('name')} />
                 </Field>
-                <Field label={mode === 'product' ? 'Company / brand' : 'Company'} name="company" required={mode === 'product'} error={errors.company}>
-                  <input id="company" name="company" autoComplete="organization" className={inputCls} {...err('company')} />
+                <Field label="Company" name="company">
+                  <input id="company" name="company" autoComplete="organization" className={inputCls} />
                 </Field>
                 <Field label="Email" name="email" required error={errors.email}>
                   <input id="email" name="email" type="email" autoComplete="email" className={inputCls} {...err('email')} />
@@ -175,72 +153,35 @@ export default function Contact() {
                 <Field label="Telephone" name="phone">
                   <input id="phone" name="phone" type="tel" autoComplete="tel" className={inputCls} />
                 </Field>
+                <Field label="Country" name="country" wide>
+                  <input id="country" name="country" autoComplete="country-name" className={inputCls} />
+                </Field>
 
-                {mode === 'general' ? (
-                  <>
-                    <Field label="Subject" name="subject" wide>
-                      <input id="subject" name="subject" defaultValue={params.get('subject') ?? ''} className={inputCls} />
-                    </Field>
-                    <Field label="Message" name="message" required error={errors.message} wide>
-                      <textarea id="message" name="message" rows={6} className={inputCls} {...err('message')} />
-                    </Field>
-                  </>
-                ) : (
-                  <>
-                    <fieldset className="sm:col-span-2" {...(errors.products ? { 'aria-describedby': 'products-error' } : {})}>
-                      <legend className="mb-3 block text-[12px] uppercase tracking-[0.14em] text-muted">
-                        Products you’re interested in <span className="text-red">*</span>
-                      </legend>
-                      <div className="flex flex-wrap gap-2" id="products" tabIndex={-1}>
-                        {products.map((p) => (
-                          <label key={p.slug} className="cursor-pointer">
-                            <input type="checkbox" name="products" value={p.slug} defaultChecked={preselected === p.slug} className="peer sr-only" />
-                            <span className="inline-flex items-center gap-2 border border-gold-soft px-4 py-2.5 text-[14px] text-body transition-colors duration-300 hover:border-navy peer-checked:border-navy peer-checked:bg-navy peer-checked:text-cream peer-focus-visible:outline-2 peer-focus-visible:outline-gold">
-                              {p.name}
-                            </span>
-                          </label>
-                        ))}
-                      </div>
-                      {errors.products && (
-                        <p id="products-error" className="mt-1.5 text-[13px] text-red">
-                          {errors.products}
-                        </p>
-                      )}
-                    </fieldset>
-                    <Field label="Estimated quantity" name="quantity">
-                      <select id="quantity" name="quantity" className={inputCls} defaultValue="">
-                        <option value="" disabled>
-                          Choose a range
-                        </option>
-                        <option>Under 5,000 pieces</option>
-                        <option>5,000 to 25,000</option>
-                        <option>25,000 to 100,000</option>
-                        <option>Over 100,000</option>
-                        <option>Not sure yet</option>
-                      </select>
-                    </Field>
-                    <Field label="Needed by" name="date">
-                      <input id="date" name="date" type="date" className={inputCls} />
-                    </Field>
-                    <Field label="Delivery country (garment factory)" name="country">
-                      <input id="country" name="country" autoComplete="country-name" className={inputCls} />
-                    </Field>
-                    <Field label="Artwork or reference (optional)" name="artwork">
-                      <label className={`${inputCls} flex cursor-pointer items-center gap-3 text-faint`}>
-                        <Paperclip size={16} strokeWidth={1.5} aria-hidden="true" />
-                        <span className="truncate">{fileName || 'Attach PDF, AI or image (max 10 MB)'}</span>
-                        <input id="artwork" name="artwork" type="file" accept=".pdf,.ai,.eps,.png,.jpg,.jpeg" className="sr-only" onChange={(e) => setFileName(e.target.files?.[0]?.name ?? '')} />
+                <fieldset className="sm:col-span-2">
+                  <legend className="mb-3 block text-[12px] uppercase tracking-[0.14em] text-muted">Product requirements</legend>
+                  <div className="flex flex-wrap gap-2">
+                    {requirementOptions.map((o) => (
+                      <label key={o.value} className="cursor-pointer">
+                        <input type="checkbox" name="requirements" value={o.value} defaultChecked={preselected.has(o.value)} className="peer sr-only" />
+                        <span className="inline-flex items-center gap-2 border border-gold-soft px-4 py-2.5 text-[14px] text-body transition-colors duration-300 hover:border-navy peer-checked:border-navy peer-checked:bg-navy peer-checked:text-cream peer-focus-visible:outline-2 peer-focus-visible:outline-gold">
+                          {o.label}
+                        </span>
                       </label>
-                    </Field>
-                    <Field label="Tell us more" name="message" wide>
-                      <textarea id="message" name="message" rows={5} placeholder="Sizes, materials, finishes, existing labels you want to match…" className={inputCls} />
-                    </Field>
-                    <label className="flex cursor-pointer items-center gap-3 text-[15px] text-body sm:col-span-2">
-                      <input type="checkbox" name="samples" defaultChecked={params.get('type') === 'samples'} className="size-4 accent-navy" />
-                      I’d like physical samples or the sample book
-                    </label>
-                  </>
-                )}
+                    ))}
+                  </div>
+                </fieldset>
+
+                <Field label="Message" name="message" required error={errors.message} wide>
+                  <textarea
+                    id="message"
+                    name="message"
+                    rows={6}
+                    defaultValue={subject ? `${subject}: ` : ''}
+                    placeholder="Quantities, sizes, materials, finishes, timings…"
+                    className={inputCls}
+                    {...err('message')}
+                  />
+                </Field>
 
                 <div className="sm:col-span-2">
                   <label className="flex cursor-pointer items-start gap-3 text-[14px] text-body">
@@ -263,8 +204,8 @@ export default function Contact() {
                   <p className="text-[13px] text-muted">
                     <span className="text-red">*</span> Required
                   </p>
-                  <button type="submit" className="btn btn-primary">
-                    {mode === 'product' ? 'Send product enquiry' : 'Send message'}
+                  <button type="submit" className="btn btn-red">
+                    Send enquiry
                   </button>
                 </div>
               </form>
@@ -280,14 +221,14 @@ export default function Contact() {
             eyebrow="Find us"
             title={
               <>
-                Visit the <em>UK office.</em>
+                AIDMA UK <em>headquarters.</em>
               </>
             }
-            intro={<p>{company.addressLines.join(', ')}. Visits by appointment: please contact us first.</p>}
+            intro={<p>{company.addressLines.join(', ')}</p>}
           />
           <div className="group relative aspect-[16/10] overflow-hidden border border-gold-soft" data-reveal>
             <iframe
-              title="AIDMA UK office on Google Maps"
+              title="AIDMA UK headquarters on Google Maps"
               src={`https://www.google.com/maps?q=${encodeURIComponent(company.mapQuery)}&output=embed`}
               loading="lazy"
               referrerPolicy="no-referrer-when-downgrade"
@@ -295,33 +236,6 @@ export default function Contact() {
             />
           </div>
         </div>
-      </section>
-
-      {/* Business enquiry details */}
-      <section className="wrap section">
-        <SectionHead
-          eyebrow="Business enquiries"
-          title={
-            <>
-              Reach the <em>right person.</em>
-            </>
-          }
-          className="mb-12"
-        />
-        <ul className="grid gap-px border border-gold-soft bg-gold-soft sm:grid-cols-2 lg:grid-cols-4" data-reveal-group>
-          {[
-            ['New business & quotes', 'New brands, programmes and pricing', '[sales@aidma.co.uk]'],
-            ['Existing orders', 'Order status, repeats and delivery', '[orders@aidma.co.uk]'],
-            ['Quality & compliance', 'Specifications, testing and certificates', '[quality@aidma.co.uk]'],
-            ['Accounts', 'Invoices, payments and supplier set-up', '[accounts@aidma.co.uk]'],
-          ].map(([title, text, email]) => (
-            <li key={title} className="flex flex-col gap-3 bg-cream p-7">
-              <p className="font-serif text-[25px] leading-tight text-navy">{title}</p>
-              <p className="text-[15px] text-body">{text}</p>
-              <p className="mt-auto pt-3 text-[14px] text-muted">{email}</p>
-            </li>
-          ))}
-        </ul>
       </section>
     </>
   )

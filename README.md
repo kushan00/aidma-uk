@@ -11,44 +11,47 @@ npm run map      # redraw the world map after editing src/data/locations.json
 
 ## Pages
 
+Page list and copy follow `Aidma_Website_Content_With_Inspiration.docx` (9 December 2026).
+
 | Route | Page |
 | --- | --- |
 | `/` | Home |
-| `/about` | About Us |
-| `/products` | Products (category overview, materials & finishes, customisation) |
-| `/products/:slug` | One template for all 8 product categories |
-| `/creative-solutions` | Creative Solutions |
-| `/global-network` | Global Network |
+| `/about` | About Us (AIDMA philosophy, vision, mission) |
+| `/products` | Products & Solutions (categories, product development & consultancy) |
+| `/products/:slug` | One template for all 10 product categories |
+| `/global-manufacturing` | Global Manufacturing (map of HQ, offices and manufacturing countries) |
+| `/innovation-technology` | Innovation & Technology (`#rfid`, `#variable-data`, `#material-innovation`, `#dpp`, `#guides`) |
+| `/inspiration` | Inspiration (`#collections`, `#materials`, `#sample-books`, `#connected`, `#bespoke`) |
 | `/sustainability` | Sustainability |
-| `/quality-compliance` | Quality & Compliance |
-| `/certificates` | Certificates & Compliance |
-| `/contact` | Contact Us (`?type=product`, `?type=samples`, `&product=<slug>` pre-fill the form) |
+| `/quality-compliance` | Quality & Compliance (`#certifications`) |
+| `/contact` | Contact Us (`?product=<slug>`, `?type=samples` and `?subject=` pre-fill the form) |
 | `/privacy-policy`, `/cookie-policy`, `/terms`, `/sitemap` | Footer pages |
+
+Old addresses redirect: `/global-network`, `/creative-solutions`, `/certificates`, and the earlier product slugs (`productRedirects` in `src/data/products.ts`).
 
 ## Where things live
 
 - `src/index.css`: design tokens (palette from the approved homepage concept, Cormorant Garamond + Jost) and shared classes (`.btn`, `.eyebrow`, `.title`, …).
-- `src/data/`: all editable content: `site.ts` (contact details, navigation), `products.ts`, `certificates.ts`, `locations.json`.
+- `src/data/`: all editable content: `site.ts` (contact details, navigation, AIDMA principles), `menus.ts` (dropdowns), `products.ts`, `certificates.ts`, `locations.json`.
 - `src/motion/usePageMotion.ts`: scroll animations, switched on with data attributes (`data-reveal`, `data-wipe`, `data-count`, `data-draw`, …).
 - `src/components/ui/`: Rail (self-moving card strip), Marquee, PageHero, Ledger, Steps, Faq, WorldMap, CtaBand, Media (photo or "image to come" placeholder).
 
 When a real photo arrives, put it in `src/assets/images/`, import it in the data file and set `src` on the picture.
 
-## Content to confirm (all shown in [square brackets] on the site)
+## Content to confirm (shown in [square brackets] on the site, or listed here)
 
-- Email, phone, address, company number, opening hours, social links: `src/data/site.ts`
-- Google Maps address: `company.mapQuery` in `src/data/site.ts`
-- Production countries on the map are examples: `src/data/locations.json`
-- Home stats (8 production countries, 24h reply), founding year and history chapters (About)
-- Certificate issuers, holders, numbers and validity dates; PDF files for download: `src/data/certificates.ts`
-- Minimum order quantities and sampling times in product FAQs
-- Retailer logos ("Trusted by"), hang tag collection names, departmental email addresses
-- Product photography for printed, care & size, price tickets, trims and RFID categories
-- Legal pages are drafts and need review
+- Opening hours and company number: `src/data/site.ts`
+- Which manufacturing locations are owned facilities and which are partners (the map shows one marker type until confirmed): `src/data/locations.json`
+- Product detail lists (materials, finishes, options, FAQs) are drafts; minimum order quantities: `src/data/products.ts`
+- Certification and audit scope (shown "where applicable", no numbers): `src/data/certificates.ts`
+- Dropdown menu links and descriptions: `src/data/menus.ts`
+- Inspiration collection and sample book names; AIDMA-owned or authorised imagery and catalogues
+- Product photography for categories still showing "Image to come"
+- Environmental claims must be verified before publication; legal pages are drafts and need review
 
 ## Not wired up yet
 
-- Contact and product enquiry forms validate and show a thank-you message, but do not send anywhere: connect them in `onSubmit` in `src/pages/Contact.tsx`.
+- The enquiry form validates and shows a thank-you message, but does not send anywhere: connect it in `onSubmit` in `src/pages/Contact.tsx`.
 - Cookie banner stores the choice; no analytics is installed yet.
 
 ## Deployment (GitHub Pages)

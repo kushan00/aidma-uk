@@ -1,4 +1,4 @@
-import { Clock, Gem, Handshake, Leaf, Mail, MapPin, Phone, ScanEye, Sparkles } from 'lucide-react'
+import { Clock, Lightbulb, Mail, MapPin, Phone, ShieldCheck, Sprout } from 'lucide-react'
 import collar from '../assets/images/label-collar.jpg'
 import jacket from '../assets/images/label-jacket.jpg'
 import { ButtonLink } from '../components/ui/Button'
@@ -8,22 +8,16 @@ import { Media } from '../components/ui/Media'
 import { PageHero } from '../components/ui/PageHero'
 import { SectionHead } from '../components/ui/SectionHead'
 import { Wave } from '../components/ui/Wave'
-import { company } from '../data/site'
+import { networkStats } from '../components/ui/WorldMap'
+import { aidma, company } from '../data/site'
 import { useTitle } from '../lib/useTitle'
 
-const chapters = [
-  { label: 'Chapter 01', year: '[Year]', title: 'Where it began', text: 'AIDMA was founded to give fashion brands a labelling partner that understood both the craft of the product and the pressure of the supply chain.' },
-  { label: 'Chapter 02', year: '[Year]', title: 'Building the network', text: 'We grew a network of specialist factories, each chosen for what it makes best: weaving, printing, board and packaging.' },
-  { label: 'Chapter 03', year: '[Year]', title: 'A home in the UK', text: 'AIDMA UK opened to bring development, sampling and quality control closer to the brands and retailers we serve.' },
-  { label: 'Chapter 04', year: 'Today', title: 'Labelling and packaging your success', text: 'Today we support brands across labels, trims and packaging, with sustainable materials and connected labels as standard options.' },
-]
-
 const expertise = [
-  { title: 'Garment labels', text: 'Woven, printed, care and size labels: the identity and information every garment carries.', wide: true },
-  { title: 'Trims', text: 'Patches, badges, tapes and hardware that repeat your brand in the details.' },
-  { title: 'Hang tags & tickets', text: 'Embossed and foiled tags, price tickets and variable data, accurate every time.' },
-  { title: 'Packaging', text: 'Mailers, boxes, carrier bags and dust bags, designed for presentation and a smaller footprint.' },
-  { title: 'Compliance know-how', text: 'Care symbols, composition rules and buyer manuals, translated into labels that pass first time.' },
+  { title: 'Garment labelling', text: 'Woven, printed, heat transfer, leather and rubber labels, and sublimation and DTF printing.', wide: true },
+  { title: 'Hangtags & packaging', text: 'Hangtags, swing tickets, paper and cardboard packaging, polybags and self-adhesive labels.' },
+  { title: 'Trims & accessories', text: 'Metal badges, cords, ribbons, buttons, seals, tapes, webbing and patches.' },
+  { title: 'Product development', text: 'Material selection, sampling, technical specifications and cost optimisation.' },
+  { title: 'Innovation & technology', text: 'RFID, variable data printing and Digital Product Passport support.' },
 ]
 
 export default function About() {
@@ -34,10 +28,10 @@ export default function About() {
         eyebrow="About AIDMA UK"
         title={
           <>
-            Partners in the <em>quiet details.</em>
+            One global partner. <em>Endless possibilities.</em>
           </>
         }
-        intro="We develop and supply garment labels, trims and packaging for fashion brands and retailers: produced across our global network, managed from the UK."
+        intro="AIDMA is a UK-based global manufacturer specialising in garment labelling, packaging, trims and intelligent product identification solutions for the fashion and apparel industry."
         trail={[{ label: 'About Us' }]}
         picture={{ src: collar, alt: 'AIDMA satin label inside a shirt collar' }}
       />
@@ -49,25 +43,24 @@ export default function About() {
         </div>
         <div className="flex flex-col gap-7">
           <p className="eyebrow" data-reveal>
-            Company profile
+            Who we are
           </p>
           <h2 className="title" data-reveal>
-            One partner for everything your garment <em>carries.</em>
+            Over 25 years of <em>industry experience.</em>
           </h2>
           <div className="lead flex flex-col gap-5" data-reveal>
             <p>
-              AIDMA UK Ltd supplies woven and printed labels, care and size labels, hang tags, price tickets, packaging and trims to fashion brands, retailers and garment manufacturers.
+              With over 25 years of industry experience, our own manufacturing facilities and strategic manufacturing partners, we deliver innovative, commercially competitive solutions
+              without compromising quality.
             </p>
-            <p>
-              Our UK team looks after development, sampling, quality and communication, while our international factory network produces each item where it is made best.
-            </p>
+            <p>From concept and product development to bulk production and delivery, we help brands bring their identity to life.</p>
           </div>
           <dl className="mt-4 grid grid-cols-2 gap-px border border-gold-soft bg-gold-soft" data-reveal-group>
             {[
-              ['Head office', 'United Kingdom'],
-              ['Founded', '[Year]'],
-              ['Specialism', 'Labels, trims & packaging'],
-              ['Customers', 'Brands, retailers & manufacturers'],
+              ['Headquarters', 'Watford, United Kingdom'],
+              ['Experience', 'Over 25 years'],
+              ['International offices', 'Sri Lanka, Spain, Australia'],
+              ['Manufacturing', `${networkStats.manufacturing} countries`],
             ].map(([k, v]) => (
               <div key={k} className="bg-cream p-5">
                 <dt className="text-[11px] uppercase tracking-[0.18em] text-muted">{k}</dt>
@@ -78,47 +71,53 @@ export default function About() {
         </div>
       </section>
 
-      {/* History */}
-      <section className="bg-sand">
-        <div className="wrap section grid gap-14 lg:grid-cols-[minmax(0,1fr)_minmax(0,1.6fr)]">
-          <div className="lg:sticky lg:top-32 lg:self-start">
-            <SectionHead
-              eyebrow="Background & history"
-              title={
-                <>
-                  A story told in <em>chapters.</em>
-                </>
-              }
-              intro="From a single idea to a network of partners, managed from the UK."
-            />
-          </div>
-          <ol className="relative border-l border-gold pl-8 md:pl-12">
-            {chapters.map((c) => (
-              <li key={c.label} className="relative pb-14 last:pb-0" data-reveal>
-                <span aria-hidden="true" className="absolute -left-[38px] top-2 size-3 rounded-full border border-gold bg-cream md:-left-[54px]" />
-                <p className="text-[12px] uppercase tracking-[0.2em] text-muted">
-                  {c.label} <span className="mx-2 text-gold">·</span> {c.year}
-                </p>
-                <h3 className="mt-3 font-serif text-[clamp(28px,3vw,38px)] font-light leading-tight text-navy">{c.title}</h3>
-                <p className="mt-3 max-w-[560px] text-body">{c.text}</p>
+      {/* The philosophy behind the name */}
+      <section className="bg-navy text-cream">
+        <div className="wrap section">
+          <SectionHead
+            light
+            eyebrow="The philosophy behind our name"
+            title={
+              <>
+                Five principles, <em>one name.</em>
+              </>
+            }
+            intro="Our name, AIDMA, is inspired by five fundamental marketing principles."
+            className="mb-14"
+          />
+          <ol className="grid grid-cols-2 gap-px border border-navy-line bg-navy-line sm:grid-cols-3 lg:grid-cols-5" data-reveal-group>
+            {aidma.map((a, i) => (
+              <li key={a.word} className="group relative flex flex-col gap-4 overflow-hidden bg-navy p-7 md:p-9">
+                <span aria-hidden="true" className="absolute inset-0 origin-bottom scale-y-0 bg-navy-soft transition-transform duration-700 ease-silk group-hover:scale-y-100" />
+                <span className="relative font-serif text-[clamp(72px,8vw,112px)] font-light leading-none text-gold-soft transition-colors duration-500 group-hover:text-cream">
+                  {a.letter}
+                </span>
+                <span className="relative flex items-center gap-3">
+                  <span className="font-serif text-[15px] italic text-gold">{String(i + 1).padStart(2, '0')}</span>
+                  <span className="text-[13px] uppercase tracking-[0.2em] text-mist">{a.word}</span>
+                </span>
               </li>
             ))}
           </ol>
+          <p className="mt-12 max-w-[900px] font-serif text-[clamp(24px,2.6vw,34px)] font-light leading-[1.3] text-cream" data-reveal>
+            We believe labelling and packaging are more than functional components. They are powerful expressions of brand identity, creating lasting impressions and meaningful
+            connections between brands and consumers. <em className="text-gold-soft">Through manufacturing excellence, creativity and innovation, we bring this philosophy to life.</em>
+          </p>
         </div>
       </section>
 
-      {/* Mission and vision */}
+      {/* Vision and mission */}
       <section className="wrap section grid gap-6 md:grid-cols-2">
-        <article className="flex flex-col gap-6 bg-navy p-10 text-cream md:p-14" data-reveal>
-          <p className="eyebrow eyebrow-light">Our mission</p>
-          <p className="font-serif text-[clamp(28px,3vw,40px)] font-light leading-[1.15]">
-            To make every label, tag and box a considered part of the product, <em>delivered right first time.</em>
-          </p>
-        </article>
         <article className="flex flex-col gap-6 border border-gold p-10 md:p-14" data-reveal>
           <p className="eyebrow">Our vision</p>
           <p className="font-serif text-[clamp(28px,3vw,40px)] font-light leading-[1.15] text-navy">
-            To be the most trusted labelling and packaging partner for brands that care <em>how things are made.</em>
+            To be a trusted global manufacturing partner, shaping the future of <em>innovative and responsible labelling and packaging.</em>
+          </p>
+        </article>
+        <article className="flex flex-col gap-6 bg-navy p-10 text-cream md:p-14" data-reveal>
+          <p className="eyebrow eyebrow-light">Our mission</p>
+          <p className="font-serif text-[clamp(28px,3vw,40px)] font-light leading-[1.15]">
+            To deliver exceptional quality, innovative solutions and competitive manufacturing while <em>building lasting global partnerships.</em>
           </p>
         </article>
       </section>
@@ -126,22 +125,19 @@ export default function About() {
       {/* Values */}
       <section className="wrap pb-[clamp(80px,10vw,128px)]">
         <SectionHead
-          eyebrow="Core values"
+          eyebrow="What drives us"
           title={
             <>
-              What drives <em>us.</em>
+              Innovation. Quality. <em>Responsibility.</em>
             </>
           }
           className="mb-14"
         />
         <Ledger
           items={[
-            { icon: Gem, title: 'Craft', text: 'We care about the feel, finish and detail of every item, because your customers will.' },
-            { icon: Handshake, title: 'Partnership', text: 'We work as part of your team: open, responsive and honest about timings.' },
-            { icon: ScanEye, title: 'Precision', text: 'Correct data, correct colours, correct quantities. Checked before it ships.' },
-            { icon: Leaf, title: 'Responsibility', text: 'Better materials and fair, audited production as the default, not the exception.' },
-            { icon: Sparkles, title: 'Curiosity', text: 'New materials, finishes and smart labels, tested so you can use them with confidence.' },
-            { icon: Clock, title: 'Reliability', text: 'Clear lead times and proactive updates from sample to delivery.' },
+            { icon: Lightbulb, title: 'Innovation', text: 'New materials, methods and technologies that help brands express their identity.' },
+            { icon: ShieldCheck, title: 'Quality', text: 'Consistent quality standards across our manufacturing facilities and partners.' },
+            { icon: Sprout, title: 'Responsibility', text: 'Practical improvements in materials, packaging and manufacturing.' },
           ]}
         />
       </section>
@@ -154,12 +150,12 @@ export default function About() {
           eyebrow="Our expertise"
           title={
             <>
-              Garment labels, trims <em>and packaging.</em>
+              Labelling, packaging, trims <em>and identification.</em>
             </>
           }
           action={
             <ButtonLink to="/products" variant="line" arrow>
-              View products
+              Explore our solutions
             </ButtonLink>
           }
           className="mb-14"
@@ -182,22 +178,25 @@ export default function About() {
         </ul>
       </section>
 
-      {/* UK office */}
+      {/* Headquarters */}
       <section className="bg-sand">
         <div className="wrap section grid gap-14 lg:grid-cols-2">
           <div className="flex flex-col gap-7">
             <SectionHead
-              eyebrow="AIDMA UK office"
+              eyebrow="Global headquarters"
               title={
                 <>
-                  Your team <em>in the UK.</em>
+                  Based in <em>the United Kingdom.</em>
                 </>
               }
-              intro="Our UK office is your point of contact for new projects, sampling, approvals and order updates."
+              intro="Our UK headquarters works with our international offices in Sri Lanka, Spain and Australia and our manufacturing network."
             />
-            <div data-reveal>
+            <div className="flex flex-wrap gap-5" data-reveal>
               <ButtonLink to="/contact" arrow>
-                Contact the UK team
+                Contact us
+              </ButtonLink>
+              <ButtonLink to="/global-manufacturing" variant="line">
+                Our global network
               </ButtonLink>
             </div>
           </div>
@@ -218,13 +217,7 @@ export default function About() {
         </div>
       </section>
 
-      <CtaBand
-        title={
-          <>
-            Our story continues with <em>every label.</em>
-          </>
-        }
-      />
+      <CtaBand />
     </>
   )
 }

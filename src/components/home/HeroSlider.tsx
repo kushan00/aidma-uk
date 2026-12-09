@@ -15,58 +15,68 @@ type Slide = {
   eyebrow: string
   title: ReactNode
   text: string
-  primary: { label: string; to: string }
-  secondary: { label: string; to: string }
+  /** The first action is the red button; the rest are underlined links. */
+  actions: { label: string; to: string }[]
   main: Picture
 }
 
+/* Copy from the approved website copy (Home, Products & Solutions, Global Manufacturing, Innovation & Technology). */
 const slides: Slide[] = [
   {
-    eyebrow: 'Garment labelling & packaging',
+    eyebrow: 'Innovation. Quality. Responsibility.',
     title: (
       <>
-        The quiet details that <em>carry your brand.</em>
+        Global manufacturing. <em>Innovative labelling &amp; packaging.</em>
       </>
     ),
-    text: 'Woven labels, hang tags and packaging for fashion brands and retailers. Developed with you, produced across our global network, finished with care.',
-    primary: { label: 'Explore our products', to: '/products' },
-    secondary: { label: 'Request samples', to: '/contact?type=samples#enquiry' },
+    text: 'AIDMA is a UK-based global manufacturer specialising in garment labelling, packaging, trims and intelligent product identification solutions for the fashion and apparel industry.',
+    actions: [
+      { label: 'Explore our solutions', to: '/products' },
+      { label: 'Our global network', to: '/global-manufacturing' },
+      { label: 'Contact us', to: '/contact' },
+    ],
     main: { src: collar, alt: 'Satin shirt collar with an AIDMA woven label' },
   },
   {
-    eyebrow: 'Hang tags & price tickets',
+    eyebrow: 'Products & solutions',
     title: (
       <>
-        A first impression <em>worth holding on to.</em>
+        Bringing your brand <em>to life.</em>
       </>
     ),
-    text: 'Embossed, foiled and textured hang tags on certified boards, with strings, seals and tickets matched to your brand guidelines.',
-    primary: { label: 'Discover hang tags', to: '/products/hang-tags' },
-    secondary: { label: 'Order the sample book', to: '/contact?type=samples#enquiry' },
+    text: 'Customised labelling, packaging and trims that combine creativity, functionality, quality and commercial performance.',
+    actions: [
+      { label: 'Explore our solutions', to: '/products' },
+      { label: 'Discuss your requirements', to: '/contact?type=product#enquiry' },
+    ],
     main: { src: hangTag, alt: 'AIDMA hang tag with gold foil logo on a rust jumper', position: '50% 58%' },
   },
   {
-    eyebrow: 'Packaging',
+    eyebrow: 'Global manufacturing',
     title: (
       <>
-        Packaging that arrives <em>as beautifully as it leaves.</em>
+        Global reach. <em>Local expertise.</em>
       </>
     ),
-    text: 'Mailers, boxes, bags and dust bags designed for presentation, protection and a smaller footprint, in recycled and FSC-certified materials.',
-    primary: { label: 'See packaging', to: '/products/packaging' },
-    secondary: { label: 'Our sustainability', to: '/sustainability' },
-    main: { src: boxes, alt: 'Stack of AIDMA branded mailer boxes', position: '30% 40%' },
+    text: 'Our own manufacturing facilities and strategic manufacturing partners support international brands, retailers and garment manufacturers across key apparel sourcing destinations.',
+    actions: [
+      { label: 'Our global network', to: '/global-manufacturing' },
+      { label: 'Contact us', to: '/contact' },
+    ],
+    main: { src: boxes, alt: 'Stack of AIDMA branded boxes', position: '30% 40%' },
   },
   {
-    eyebrow: 'Global network · UK service',
+    eyebrow: 'Innovation & technology',
     title: (
       <>
-        Made across the world. <em>Looked after from the UK.</em>
+        Connecting brands <em>with the future.</em>
       </>
     ),
-    text: 'One UK team managing development, samples, quality and delivery, with production partners across our international factory network.',
-    primary: { label: 'Our global network', to: '/global-network' },
-    secondary: { label: 'Talk to the UK team', to: '/contact' },
+    text: 'RFID, variable data printing and Digital Product Passport support that connect physical products with digital information.',
+    actions: [
+      { label: 'Innovation & technology', to: '/innovation-technology' },
+      { label: 'Digital Product Passport', to: '/innovation-technology#dpp' },
+    ],
     main: { src: jacket, alt: 'Ivory woven AIDMA label inside a wool jacket', position: '50% 40%' },
   },
 ]
@@ -156,13 +166,18 @@ export function HeroSlider() {
                   <p className={`eyebrow !text-midnight ${active ? 'animate-rise' : ''}`}>{s.eyebrow}</p>
                   <h1 className={`display !text-[clamp(42px,4.5vw,66px)] !leading-[1.04] !text-midnight ${active ? 'animate-rise [animation-delay:90ms]' : ''}`}>{s.title}</h1>
                   <p className={`lead max-w-[480px] ${active ? 'animate-rise [animation-delay:180ms]' : ''}`}>{s.text}</p>
-                  <div className={`mt-1 flex flex-wrap items-center gap-6 ${active ? 'animate-rise [animation-delay:270ms]' : ''}`}>
-                    <ButtonLink to={s.primary.to} variant="red" arrow>
-                      {s.primary.label}
-                    </ButtonLink>
-                    <ButtonLink to={s.secondary.to} variant="line" className="link-accent !text-midnight">
-                      {s.secondary.label}
-                    </ButtonLink>
+                  <div className={`mt-1 flex flex-wrap items-center gap-x-6 gap-y-4 ${active ? 'animate-rise [animation-delay:270ms]' : ''}`}>
+                    {s.actions.map((a, n) =>
+                      n === 0 ? (
+                        <ButtonLink key={a.to} to={a.to} variant="red" arrow>
+                          {a.label}
+                        </ButtonLink>
+                      ) : (
+                        <ButtonLink key={a.to} to={a.to} variant="line" className="link-accent !text-midnight">
+                          {a.label}
+                        </ButtonLink>
+                      ),
+                    )}
                   </div>
                 </div>
               </div>

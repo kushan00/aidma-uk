@@ -9,13 +9,14 @@ export default function Sitemap() {
   useTitle('Sitemap')
   const groups = [
     { title: 'Main pages', links: mainNav.map((n) => ({ label: n.label, to: n.to })) },
-    { title: 'Products', links: [{ label: 'All products', to: '/products' }, ...products.map((p) => ({ label: p.name, to: `/products/${p.slug}` }))] },
+    { title: 'Products & Solutions', links: [{ label: 'All products', to: '/products' }, ...products.map((p) => ({ label: p.name, to: `/products/${p.slug}` }))] },
     {
       title: 'Useful links',
       links: [
         { label: 'Product enquiry', to: '/contact?type=product#enquiry' },
         { label: 'Request samples', to: '/contact?type=samples#enquiry' },
-        { label: 'Design inspiration', to: '/creative-solutions#inspiration' },
+        { label: 'Digital Product Passport', to: '/innovation-technology#dpp' },
+        { label: 'Certifications', to: '/quality-compliance#certifications' },
         ...footerPages,
       ],
     },
