@@ -2,6 +2,11 @@ import hangTag from '../assets/images/hang-tag.jpg'
 import collar from '../assets/images/label-collar.jpg'
 import jacket from '../assets/images/label-jacket.jpg'
 import boxes from '../assets/images/packaging-boxes.jpg'
+import printedJacket from '../assets/images/printed-label-jacket.jpg'
+import printedCollar from '../assets/images/printed-label-shirt-collar.jpg'
+import qrTag from '../assets/images/qr-hang-tag.jpg'
+import sustainableTrims from '../assets/images/sustainable-trims.jpg'
+import trimsBranded from '../assets/images/trims-branded.jpg'
 import type { Picture } from './products'
 
 /**
@@ -48,13 +53,13 @@ export const productsMenu: Menu = {
           label: 'Care Labels',
           to: '/products/printed-labels',
           text: 'Care, content and size details that stay readable wash after wash.',
-          picture: { alt: 'Care labels with washing symbols', tone: 'oat' },
+          picture: { src: printedCollar, alt: 'Printed satin AIDMA label inside a shirt collar' },
         },
         {
           label: 'Rotary Printed',
           to: '/products/printed-labels',
           text: 'Fast, sharp printing on satin and nylon tapes for large runs.',
-          picture: { alt: 'Rotary printed satin labels', tone: 'stone' },
+          picture: { src: printedJacket, alt: 'Printed AIDMA label inside a wool jacket', position: '50% 40%' },
         },
         {
           label: 'Screen Printed',
@@ -95,7 +100,7 @@ export const productsMenu: Menu = {
           label: 'Price Tickets',
           to: '/products/hangtags-and-swing-tickets',
           text: 'Accurate variable data, printed to retailer templates.',
-          picture: { alt: 'Price tickets with barcodes', tone: 'sand' },
+          picture: { src: qrTag, alt: 'Swing ticket printed with a QR code', position: '50% 42%' },
         },
       ],
     },
@@ -106,13 +111,13 @@ export const productsMenu: Menu = {
           label: 'Leather, Jacron & PU',
           to: '/products/leather-and-rubber-labels',
           text: 'Debossed and printed patches for denim and outerwear.',
-          picture: { alt: 'Debossed leather and PU patches', tone: 'taupe' },
+          picture: { src: trimsBranded, alt: 'Debossed leather and printed AIDMA patches', position: '12% 50%' },
         },
         {
           label: 'Silicone Patches',
           to: '/products/leather-and-rubber-labels',
           text: 'Soft, raised badges in colours matched to your brand.',
-          picture: { alt: 'Silicone badges', tone: 'navy' },
+          picture: { src: trimsBranded, alt: 'Embossed and moulded AIDMA patches', position: '88% 50%' },
         },
       ],
     },
@@ -129,7 +134,7 @@ export const productsMenu: Menu = {
           label: 'Complete Your Product',
           to: '/products/trims-and-accessories',
           text: 'Drawcords, tapes, seals and the finishing trims.',
-          picture: { src: collar, alt: 'AIDMA satin label in a shirt collar' },
+          picture: { src: sustainableTrims, alt: 'Tags, cotton cord and woven tape trims', position: '40% 50%' },
         },
       ],
     },
@@ -155,7 +160,7 @@ export const solutionsMenu: Menu = {
           label: 'Passport Overview',
           to: '/innovation-technology#dpp',
           text: 'What a Digital Product Passport is and how to prepare for it.',
-          picture: { alt: 'Care label with a QR code for a Digital Product Passport', tone: 'sand' },
+          picture: { src: qrTag, alt: 'Hang tag with a QR code for a Digital Product Passport', position: '50% 42%' },
         },
         {
           label: 'Labels & Specifications',

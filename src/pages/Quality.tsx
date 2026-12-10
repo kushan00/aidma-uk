@@ -1,7 +1,11 @@
 import { FileSearch, FlaskConical, Package, Route, ShieldCheck } from 'lucide-react'
-import collar from '../assets/images/label-collar.jpg'
+import packagingCompliance from '../assets/images/packaging-compliance.jpg'
+import qualityCheck from '../assets/images/quality-control-trim-check.jpg'
+import weaving from '../assets/images/responsible-weaving-workshop.jpg'
+import safetyBriefing from '../assets/images/safety-training-briefing.jpg'
 import { CertSeal } from '../components/ui/CertSeal'
 import { CtaBand } from '../components/ui/CtaBand'
+import { Media } from '../components/ui/Media'
 import { PageHero } from '../components/ui/PageHero'
 import { SectionHead } from '../components/ui/SectionHead'
 import { certificates } from '../data/certificates'
@@ -39,12 +43,12 @@ export default function Quality() {
         }
         intro="Quality and compliance are fundamental to everything we do. Across our own manufacturing facilities and strategic manufacturing partners, we are committed to consistent quality standards, responsible manufacturing and protecting the integrity of our customers’ brands."
         trail={[{ label: 'Quality & Compliance' }]}
-        picture={{ src: collar, alt: 'AIDMA satin label inside a shirt collar' }}
+        picture={{ src: weaving, alt: 'Bright, well-organised label weaving floor', position: '40% 50%' }}
       />
 
       {/* Quality assurance: vertical timeline that fills with the scroll */}
       <section className="wrap section grid gap-14 lg:grid-cols-[minmax(0,1fr)_minmax(0,1.5fr)]">
-        <div className="lg:sticky lg:top-32 lg:self-start">
+        <div className="flex flex-col gap-10 lg:sticky lg:top-32 lg:self-start">
           <SectionHead
             eyebrow="Quality assurance"
             title={
@@ -54,6 +58,9 @@ export default function Quality() {
             }
             intro="Our approach covers raw material verification, product development, sample approval, in-process quality control, product testing where required, final inspections, traceability and continuous improvement."
           />
+          <div data-wipe className="aspect-[4/3] max-w-[520px] overflow-hidden">
+            <Media picture={{ src: qualityCheck, alt: 'A navy woven label checked against an approved trim card', position: '50% 62%' }} className="h-full w-full" />
+          </div>
         </div>
         <ol className="relative pl-12 md:pl-16">
           <span aria-hidden="true" className="absolute bottom-6 left-[19px] top-6 w-px bg-gold-soft" />
@@ -73,17 +80,21 @@ export default function Quality() {
       {/* Regulatory & product compliance */}
       <section className="bg-navy text-cream">
         <div className="wrap section">
-          <SectionHead
-            light
-            eyebrow="Regulatory & product compliance"
-            title={
-              <>
-                Applicable requirements, <em>addressed across our network.</em>
-              </>
-            }
-            intro="We work across our manufacturing network to address applicable regulatory and customer-specific requirements."
-            className="mb-14"
-          />
+          <div className="mb-14 grid items-center gap-10 lg:grid-cols-[minmax(0,1fr)_minmax(0,1fr)] lg:gap-16">
+            <SectionHead
+              light
+              eyebrow="Regulatory & product compliance"
+              title={
+                <>
+                  Applicable requirements, <em>addressed across our network.</em>
+                </>
+              }
+              intro="We work across our manufacturing network to address applicable regulatory and customer-specific requirements."
+            />
+            <div data-wipe className="aspect-[3/2] overflow-hidden">
+              <Media picture={{ src: packagingCompliance, alt: 'Recyclable box, navy gift bag and specification sheet with material swatches' }} className="h-full w-full" />
+            </div>
+          </div>
           <ul className="grid gap-px border border-navy-line bg-navy-line sm:grid-cols-2 lg:grid-cols-5" data-reveal-group>
             {compliance.map(({ icon: Icon, title, text }) => (
               <li key={title} className="group relative overflow-hidden bg-navy p-7">
@@ -101,16 +112,20 @@ export default function Quality() {
 
       {/* Responsible manufacturing & certifications */}
       <section id="certifications" className="wrap section scroll-mt-24">
-        <SectionHead
-          eyebrow="Responsible manufacturing & certifications"
-          title={
-            <>
-              Ethical practice, <em>safe workplaces, responsible sourcing.</em>
-            </>
-          }
-          intro="We promote ethical business practices, safe working environments and responsible sourcing. We support relevant certification and social compliance requirements, including FSC®, OEKO-TEX®, GRS, ISO, SMETA and amfori BSCI, where applicable."
-          className="mb-14"
-        />
+        <div className="mb-14 grid items-center gap-10 lg:grid-cols-[minmax(0,1fr)_minmax(0,1fr)] lg:gap-16">
+          <SectionHead
+            eyebrow="Responsible manufacturing & certifications"
+            title={
+              <>
+                Ethical practice, <em>safe workplaces, responsible sourcing.</em>
+              </>
+            }
+            intro="We promote ethical business practices, safe working environments and responsible sourcing. We support relevant certification and social compliance requirements, including FSC®, OEKO-TEX®, GRS, ISO, SMETA and amfori BSCI, where applicable."
+          />
+          <div data-wipe className="aspect-[3/2] overflow-hidden">
+            <Media picture={{ src: safetyBriefing, alt: 'Team health and safety briefing on a clean, well-marked factory floor', position: '50% 50%' }} className="h-full w-full" />
+          </div>
+        </div>
         <ul className="grid grid-cols-2 gap-px border border-gold-soft bg-gold-soft md:grid-cols-3 lg:grid-cols-6" data-reveal-group>
           {certificates.map((c) => (
             <li key={c.id} className="group flex flex-col items-center gap-4 bg-cream p-7 text-center">

@@ -1,5 +1,7 @@
 import { Factory, Leaf, Package } from 'lucide-react'
-import hangTag from '../assets/images/hang-tag.jpg'
+import recycled from '../assets/images/recycled-materials.jpg'
+import weaving from '../assets/images/responsible-weaving-workshop.jpg'
+import sustainableTrims from '../assets/images/sustainable-trims.jpg'
 import boxes from '../assets/images/packaging-boxes.jpg'
 import { ButtonLink } from '../components/ui/Button'
 import { CtaBand } from '../components/ui/CtaBand'
@@ -19,7 +21,7 @@ const pillars: { icon: typeof Leaf; title: string; text: string; points: string[
     title: 'Responsible materials',
     text: 'Explore recycled fibres, recycled paper and board, responsibly sourced materials and alternative packaging options where suitable and supported by evidence.',
     points: ['Recycled fibres', 'Recycled paper and board', 'Responsibly sourced materials', 'Alternative packaging options'],
-    picture: { src: hangTag, alt: 'Hang tag on paperboard with a cotton string', position: '50% 55%' },
+    picture: { src: recycled, alt: 'Recycled-yarn labels, recycled fibre and uncoated swing tags', position: '40% 50%' },
   },
   {
     icon: Package,
@@ -33,7 +35,7 @@ const pillars: { icon: typeof Leaf; title: string; text: string; points: string[
     title: 'Responsible manufacturing',
     text: 'Promote resource efficiency, responsible waste management, safe working practices and continuous improvement.',
     points: ['Resource efficiency', 'Responsible waste management', 'Safe working practices', 'Continuous improvement'],
-    picture: { alt: 'Manufacturing floor', tone: 'navy' },
+    picture: { src: weaving, alt: 'Bright label weaving floor with recycled yarn and greenery', position: '35% 50%' },
   },
 ]
 
@@ -50,7 +52,7 @@ export default function Sustainability() {
         }
         intro="We recognise our responsibility to consider the environmental and social impact of our products and manufacturing activities. Across our own manufacturing facilities and strategic manufacturing partners, we seek practical improvements without compromising quality or functionality."
         trail={[{ label: 'Sustainability' }]}
-        picture={{ src: boxes, alt: 'AIDMA branded board boxes', position: '30% 40%' }}
+        picture={{ src: sustainableTrims, alt: 'Kraft and uncoated tags, undyed cotton string and board packaging', position: '45% 50%' }}
       />
 
       {/* Three areas of focus */}

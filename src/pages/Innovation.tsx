@@ -1,5 +1,7 @@
 import { Barcode, Check, FlaskConical, Nfc, QrCode, Radio } from 'lucide-react'
-import collar from '../assets/images/label-collar.jpg'
+import materialsPhoto from '../assets/images/materials-finishes.jpg'
+import printedJacket from '../assets/images/printed-label-jacket.jpg'
+import qrTag from '../assets/images/qr-hang-tag.jpg'
 import { ButtonLink } from '../components/ui/Button'
 import { CtaBand } from '../components/ui/CtaBand'
 import { Faq } from '../components/ui/Faq'
@@ -25,7 +27,7 @@ const technologies = [
     title: 'Variable data printing',
     text: 'Barcodes, QR codes, serialised identifiers and customised product information aligned with customer requirements.',
     points: ['Barcodes', 'QR codes', 'Serialised identifiers', 'Customised product information'],
-    picture: { alt: 'Swing tickets printed with barcodes and QR codes', tone: 'sand' as const },
+    picture: { src: printedJacket, alt: 'Printed label carrying customised product information', position: '50% 40%' },
   },
   {
     id: 'material-innovation',
@@ -33,7 +35,7 @@ const technologies = [
     title: 'Material innovation',
     text: 'Exploring new materials, printing methods and manufacturing solutions to improve performance and support responsible design.',
     points: ['New materials', 'Printing methods', 'Manufacturing solutions', 'Responsible design'],
-    picture: { alt: 'Material swatches and sample labels', tone: 'stone' as const },
+    picture: { src: materialsPhoto, alt: 'Swatches of woven, paper, foil and leather materials', position: '50% 50%' },
   },
 ]
 
@@ -50,7 +52,7 @@ export default function Innovation() {
         }
         intro="We embrace emerging technologies and material innovation to support the evolving needs of the global fashion industry."
         trail={[{ label: 'Innovation & Technology' }]}
-        picture={{ src: collar, alt: 'AIDMA satin label inside a shirt collar' }}
+        picture={{ src: qrTag, alt: 'Hang tag with a printed QR code beside a care label', position: '50% 42%' }}
         actions={
           <>
             <ButtonLink to={digitalEnquiry} arrow>

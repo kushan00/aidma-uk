@@ -1,4 +1,5 @@
 import { useState } from 'react'
+import bespoke from '../assets/images/bespoke-design.jpg'
 import boxes from '../assets/images/packaging-boxes.jpg'
 import { ButtonLink } from '../components/ui/Button'
 import { CtaBand } from '../components/ui/CtaBand'
@@ -132,6 +133,9 @@ export default function Products() {
               <ButtonLink to={requirementsLink} arrow>
                 Discuss your product requirements
               </ButtonLink>
+            </div>
+            <div data-wipe className="mt-2 aspect-[4/3] overflow-hidden">
+              <Media picture={{ src: bespoke, alt: 'Designer moodboard with hang tag sketches and fabric swatches', position: '50% 40%' }} className="h-full w-full" />
             </div>
           </div>
           <ol className="grid gap-px self-start border border-gold-soft bg-gold-soft sm:grid-cols-2" data-reveal-group>

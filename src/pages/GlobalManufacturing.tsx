@@ -1,6 +1,6 @@
 import { BadgeCheck, Factory, Headset, Lightbulb, Scale, Zap } from 'lucide-react'
-import jacket from '../assets/images/label-jacket.jpg'
-import boxes from '../assets/images/packaging-boxes.jpg'
+import weaving from '../assets/images/responsible-weaving-workshop.jpg'
+import safetyBriefing from '../assets/images/safety-training-briefing.jpg'
 import { ButtonLink } from '../components/ui/Button'
 import { CtaBand } from '../components/ui/CtaBand'
 import { Ledger } from '../components/ui/Ledger'
@@ -27,7 +27,7 @@ export default function GlobalManufacturing() {
         }
         intro="Through our own manufacturing facilities and strategic manufacturing partners, AIDMA supports international brands, retailers and garment manufacturers across key apparel sourcing destinations."
         trail={[{ label: 'Global Manufacturing' }]}
-        picture={{ src: boxes, alt: 'AIDMA branded boxes ready to ship', position: '30% 40%' }}
+        picture={{ src: safetyBriefing, alt: 'Production team briefing on a clean, modern factory floor', position: '45% 50%' }}
         actions={
           <ButtonLink to="/contact" arrow>
             Contact us
@@ -66,7 +66,7 @@ export default function GlobalManufacturing() {
           </dl>
         </div>
         <div data-wipe className="aspect-[5/4] overflow-hidden">
-          <Media picture={{ src: jacket, alt: 'AIDMA woven label in a wool jacket', position: '50% 40%' }} className="h-full w-full" />
+          <Media picture={{ src: weaving, alt: 'Label weaving floor with looms and yarn cones', position: '40% 50%' }} className="h-full w-full" />
         </div>
       </section>
 

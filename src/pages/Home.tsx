@@ -1,6 +1,11 @@
 import { Link } from 'react-router'
-import jacket from '../assets/images/label-jacket.jpg'
-import boxes from '../assets/images/packaging-boxes.jpg'
+import creativeCollections from '../assets/images/creative-collections.jpg'
+import materialsPhoto from '../assets/images/materials-finishes.jpg'
+import qrTag from '../assets/images/qr-hang-tag.jpg'
+import qualityCheck from '../assets/images/quality-control-trim-check.jpg'
+import sustainableTrims from '../assets/images/sustainable-trims.jpg'
+import sampleBook from '../assets/images/trend-sample-book.jpg'
+import { FactoryLine } from '../components/home/FactoryLine'
 import { HeroSlider } from '../components/home/HeroSlider'
 import { ButtonLink } from '../components/ui/Button'
 import { CtaBand } from '../components/ui/CtaBand'
@@ -16,10 +21,10 @@ import { aidma } from '../data/site'
 import { useTitle } from '../lib/useTitle'
 
 const collections: { kind: string; name: string; picture: Picture }[] = [
-  { kind: 'Creative collections', name: '[Collection name]', picture: { alt: 'Coordinated label and hangtag collection', tone: 'oat' } },
-  { kind: 'Materials & finishes', name: '[Collection name]', picture: { alt: 'Navy tags with foil finish', tone: 'navy' } },
-  { kind: 'Trend & sample books', name: '[Sample book name]', picture: { alt: 'Sample book with label swatches', tone: 'stone' } },
-  { kind: 'Connected products', name: '[Collection name]', picture: { alt: 'Hangtag with a QR code', tone: 'taupe' } },
+  { kind: 'Creative collections', name: '[Collection name]', picture: { src: creativeCollections, alt: 'Coordinated tags, label, ribbon and gift box' } },
+  { kind: 'Materials & finishes', name: '[Collection name]', picture: { src: materialsPhoto, alt: 'Woven, paper, embossed, foil and leather swatches' } },
+  { kind: 'Trend & sample books', name: '[Sample book name]', picture: { src: sampleBook, alt: 'Sample book of colour palette swatches' } },
+  { kind: 'Connected products', name: '[Collection name]', picture: { src: qrTag, alt: 'Hang tag with a printed QR code' } },
 ]
 
 export default function Home() {
@@ -136,6 +141,9 @@ export default function Home() {
         </Rail>
       </section>
 
+      {/* See it being made: production line with products drifting off it */}
+      <FactoryLine />
+
       {/* Global manufacturing preview */}
       <section className="relative overflow-hidden bg-navy text-cream">
         <div className="wrap section grid items-center gap-14 lg:grid-cols-[minmax(0,0.85fr)_minmax(0,1.15fr)]">
@@ -214,7 +222,7 @@ export default function Home() {
             text: 'Practical improvements across materials, packaging and manufacturing, without compromising quality or functionality.',
             points: ['Responsible materials', 'Responsible packaging', 'Responsible manufacturing'],
             link: { to: '/sustainability', label: 'Sustainability' },
-            picture: { src: boxes, alt: 'AIDMA branded board boxes', position: '30% 40%' } as Picture,
+            picture: { src: sustainableTrims, alt: 'Kraft tags, undyed cotton string and board packaging', position: '50% 50%' } as Picture,
           },
           {
             eyebrow: 'Quality & compliance',
@@ -226,7 +234,7 @@ export default function Home() {
             text: 'Consistent quality standards, responsible manufacturing and protecting the integrity of our customers’ brands.',
             points: ['Quality assurance at every stage', 'Regulatory and product compliance', 'Certifications, where applicable'],
             link: { to: '/quality-compliance', label: 'Quality & compliance' },
-            picture: { src: jacket, alt: 'Detail of a woven label stitched into a jacket', position: '50% 35%' } as Picture,
+            picture: { src: qualityCheck, alt: 'A navy woven label checked against an approved trim card', position: '50% 62%' } as Picture,
           },
         ].map((panel) => (
           <article key={panel.eyebrow} className="group flex flex-col bg-sand" data-reveal>

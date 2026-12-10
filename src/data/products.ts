@@ -2,6 +2,16 @@ import hangTag from '../assets/images/hang-tag.jpg'
 import collar from '../assets/images/label-collar.jpg'
 import jacket from '../assets/images/label-jacket.jpg'
 import boxes from '../assets/images/packaging-boxes.jpg'
+import embossedTag from '../assets/images/embossed-a-hang-tag.jpg'
+import foilTagDark from '../assets/images/foil-hang-tag-red-dark.jpg'
+import packagingCompliance from '../assets/images/packaging-compliance.jpg'
+import printedJacket from '../assets/images/printed-label-jacket.jpg'
+import printedCollar from '../assets/images/printed-label-shirt-collar.jpg'
+import qrTag from '../assets/images/qr-hang-tag.jpg'
+import creativeCollections from '../assets/images/creative-collections.jpg'
+import recycled from '../assets/images/recycled-materials.jpg'
+import sustainableTrims from '../assets/images/sustainable-trims.jpg'
+import trimsBranded from '../assets/images/trims-branded.jpg'
 
 /*
  * Product categories, following "Products & Solutions" in the approved website copy
@@ -50,7 +60,7 @@ export const products: Product[] = [
       { src: jacket, alt: 'Woven label on a wool jacket' },
       { alt: 'Damask main label, close up', tone: 'navy' },
       { src: collar, alt: 'Satin label inside a shirt collar' },
-      { alt: 'Folded woven labels on a roll', tone: 'stone' },
+      { src: recycled, alt: 'Navy and ivory woven labels with recycled yarn', position: '30% 50%' },
       { alt: 'Woven size tabs', tone: 'taupe' },
     ],
     whatIs: {
@@ -77,9 +87,10 @@ export const products: Product[] = [
     group: 'Garment Labelling',
     tagline: 'Branding, care, composition and size',
     summary: 'Custom printed branding, care, composition and size labels, tailored to customer specifications.',
-    cover: { alt: 'Printed satin care and brand labels', tone: 'stone' },
+    cover: { src: printedCollar, alt: 'Printed AIDMA satin label inside a shirt collar', position: '50% 50%' },
     gallery: [
-      { alt: 'Printed satin brand labels', tone: 'stone' },
+      { src: printedCollar, alt: 'Printed satin brand label in a shirt collar' },
+      { src: printedJacket, alt: 'Printed brand label inside a wool jacket' },
       { alt: 'Care labels with washing symbols', tone: 'oat' },
       { alt: 'Composition and size labels on a roll', tone: 'sand' },
       { alt: 'Multi-language care label', tone: 'taupe' },
@@ -137,9 +148,9 @@ export const products: Product[] = [
     group: 'Garment Labelling',
     tagline: 'Distinctive patches and branding',
     summary: 'Distinctive patches and decorative branding in a variety of textures, shapes and finishes.',
-    cover: { alt: 'Debossed leather patch on denim', tone: 'taupe' },
+    cover: { src: trimsBranded, alt: 'Debossed leather, woven and embossed AIDMA patches', position: '10% 50%' },
     gallery: [
-      { alt: 'Debossed leather patch', tone: 'taupe' },
+      { src: trimsBranded, alt: 'AIDMA logo debossed, printed, embossed and moulded on patches', position: '30% 50%' },
       { alt: 'Rubber badge with raised logo', tone: 'navy' },
       { alt: 'PU patch with printed details', tone: 'stone' },
     ],
@@ -198,9 +209,9 @@ export const products: Product[] = [
     cover: { src: hangTag, alt: 'AIDMA hang tag with gold foil logo on a rust jumper', position: '50% 55%' },
     gallery: [
       { src: hangTag, alt: 'Gold foil hang tag on a rust jumper' },
-      { alt: 'Blind embossed hang tag on textured board', tone: 'oat' },
-      { alt: 'Navy board tag with foil logo', tone: 'navy' },
-      { alt: 'Swing tickets with barcodes', tone: 'sand' },
+      { src: embossedTag, alt: 'Ivory hang tag with a blind embossed A' },
+      { src: foilTagDark, alt: 'Gold foil hang tag against a dark backdrop' },
+      { src: qrTag, alt: 'Swing ticket with a printed QR code', position: '50% 42%' },
       { alt: 'Die-cut tag shapes', tone: 'stone' },
     ],
     whatIs: {
@@ -230,7 +241,7 @@ export const products: Product[] = [
     cover: { src: boxes, alt: 'Stack of AIDMA branded boxes', position: '30% 40%' },
     gallery: [
       { src: boxes, alt: 'Branded boxes' },
-      { alt: 'Gift box with foil logo', tone: 'navy' },
+      { src: packagingCompliance, alt: 'Navy gift bag with ribbon, recyclable box and specification sheet' },
       { alt: 'Paper carrier bags', tone: 'oat' },
       { alt: 'Hosiery packaging with insert', tone: 'sand' },
       { alt: 'Garment cartons', tone: 'stone' },
@@ -319,11 +330,12 @@ export const products: Product[] = [
     tagline: 'Details that complete the garment',
     summary:
       'Metal plates and badges, cords, ribbons, buttons, tag fasteners, seals, woven tapes, webbing and decorative patches designed to complement the garment and brand identity.',
-    cover: { alt: 'Metal badge, drawcords and branded trims', tone: 'taupe' },
+    cover: { src: sustainableTrims, alt: 'Kraft tags, cotton cord and woven tape trims', position: '40% 50%' },
     gallery: [
+      { src: sustainableTrims, alt: 'Tags, cotton cord and woven tape' },
+      { src: trimsBranded, alt: 'Branded leather, woven and embossed patches', position: '50% 50%' },
+      { src: creativeCollections, alt: 'Coordinated tag, label and navy ribbon' },
       { alt: 'Metal plates and badges', tone: 'navy' },
-      { alt: 'Printed cords and ribbons', tone: 'stone' },
-      { alt: 'Woven tapes and webbing', tone: 'oat' },
       { alt: 'Buttons and tag fasteners', tone: 'taupe' },
     ],
     whatIs: {

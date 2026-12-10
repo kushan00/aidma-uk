@@ -1,10 +1,22 @@
 import { ArrowRight, BookOpen, Layers, Palette, QrCode, Sparkles, Wand2 } from 'lucide-react'
 import { useState } from 'react'
 import { Link } from 'react-router'
+import bespoke from '../assets/images/bespoke-design.jpg'
+import creativeCollections from '../assets/images/creative-collections.jpg'
+import embossedTag from '../assets/images/embossed-a-hang-tag.jpg'
+import foilTagDark from '../assets/images/foil-hang-tag-red-dark.jpg'
 import hangTag from '../assets/images/hang-tag.jpg'
+import flatLay from '../assets/images/inspiration-flat-lay.jpg'
 import collar from '../assets/images/label-collar.jpg'
 import jacket from '../assets/images/label-jacket.jpg'
+import materialsPhoto from '../assets/images/materials-finishes.jpg'
+import packagingCompliance from '../assets/images/packaging-compliance.jpg'
 import boxes from '../assets/images/packaging-boxes.jpg'
+import qrTag from '../assets/images/qr-hang-tag.jpg'
+import recycled from '../assets/images/recycled-materials.jpg'
+import sustainableTrims from '../assets/images/sustainable-trims.jpg'
+import sampleBook from '../assets/images/trend-sample-book.jpg'
+import trimsBranded from '../assets/images/trims-branded.jpg'
 import { ButtonLink } from '../components/ui/Button'
 import { CtaBand } from '../components/ui/CtaBand'
 import { Media } from '../components/ui/Media'
@@ -38,26 +50,28 @@ const gallery: Look[] = [
   { title: 'Gold foil on soft white board', kind: 'Hangtags', picture: { src: hangTag, alt: 'Gold foil hang tag on a rust jumper', position: '50% 55%' } },
   { title: 'Ribbed kraft boxes', kind: 'Packaging', picture: { src: boxes, alt: 'Branded kraft boxes', position: '30% 40%' }, tall: true },
   { title: 'Woven label on wool', kind: 'Labels', picture: { src: jacket, alt: 'Woven label inside a wool jacket', position: '50% 40%' } },
-  { title: 'Debossed leather patch', kind: 'Trims', picture: { alt: 'Debossed leather patch on denim', tone: 'taupe' } },
-  { title: 'Blind embossed tag', kind: 'Hangtags', picture: { alt: 'Blind embossed ivory tag', tone: 'oat' }, tall: true },
-  { title: 'Gift box with foil logo', kind: 'Packaging', picture: { alt: 'Gift box with foil logo', tone: 'navy' } },
-  { title: 'Cords and metal badge', kind: 'Trims', picture: { alt: 'Printed cords with a metal badge', tone: 'stone' } },
-  { title: 'Damask size labels', kind: 'Labels', picture: { alt: 'Woven damask size labels', tone: 'sand' } },
+  { title: 'Branded patches', kind: 'Trims', picture: { src: trimsBranded, alt: 'Leather, woven and embossed AIDMA patches', position: '8% 50%' } },
+  { title: 'Blind embossed tag', kind: 'Hangtags', picture: { src: embossedTag, alt: 'Ivory hang tag with a blind embossed A', position: '45% 50%' }, tall: true },
+  { title: 'Navy gift bag and box', kind: 'Packaging', picture: { src: packagingCompliance, alt: 'Navy gift bag with ribbon beside a packaging specification sheet', position: '25% 50%' } },
+  { title: 'Coordinated tag and ribbon', kind: 'Hangtags', picture: { src: creativeCollections, alt: 'Coordinated tags, woven label, navy ribbon and gift box', position: '50% 50%' }, tall: true },
+  { title: 'Kraft tags and cotton cord', kind: 'Trims', picture: { src: sustainableTrims, alt: 'Kraft and uncoated tags with cotton cord and woven tape', position: '45% 50%' } },
+  { title: 'Recycled yarn labels', kind: 'Labels', picture: { src: recycled, alt: 'Navy and ivory labels with recycled fibre and yarn cones', position: '35% 50%' } },
 ]
 
+/* Each finish zooms the materials photo into the swatch that shows it (x% y% of the photo). */
 const finishes = [
-  { name: 'Woven textures', text: 'Damask, satin and taffeta weaves, from fine detail to soft, natural sheen.', swatch: 'bg-navy', ink: 'text-gold-soft' },
-  { name: 'Speciality papers', text: 'Textured, laid and coloured boards that change how a tag feels in the hand.', swatch: 'bg-oat', ink: 'text-muted' },
-  { name: 'Embossing', text: 'A raised or pressed mark with no ink at all: quiet, tactile and elegant.', swatch: 'bg-stone', ink: 'text-[#4f483f]' },
-  { name: 'Foil', text: 'Metallic foil pressed with heat: gold, silver, champagne or copper.', swatch: 'bg-gold', ink: 'text-navy-deep' },
-  { name: 'Tactile patches', text: 'Leather, rubber and silicone details that add texture and depth.', swatch: 'bg-taupe', ink: 'text-[#2e2a26]' },
-  { name: 'Alternative materials', text: 'New and responsible materials, explored for the right application.', swatch: 'bg-[#e9efe6]', ink: 'text-muted' },
+  { name: 'Woven textures', text: 'Damask, satin and taffeta weaves, from fine detail to soft, natural sheen.', focus: '22% 22%' },
+  { name: 'Speciality papers', text: 'Textured, laid and coloured boards that change how a tag feels in the hand.', focus: '18% 52%' },
+  { name: 'Embossing', text: 'A raised or pressed mark with no ink at all: quiet, tactile and elegant.', focus: '66% 42%' },
+  { name: 'Foil', text: 'Metallic foil pressed with heat: gold, silver, champagne or copper.', focus: '58% 86%' },
+  { name: 'Tactile patches', text: 'Leather, rubber and silicone details that add texture and depth.', focus: '14% 86%' },
+  { name: 'Alternative materials', text: 'New and responsible materials, explored for the right application.', focus: '' },
 ]
 
-const books = [
-  { name: '[Sample book name]', note: 'Woven and printed labels', tone: 'navy' as const },
-  { name: '[Sample book name]', note: 'Hangtags, papers and finishes', tone: 'oat' as const },
-  { name: '[Sample book name]', note: 'Colour palettes and design directions', tone: 'taupe' as const },
+const books: { name: string; note: string; picture: Picture }[] = [
+  { name: '[Sample book name]', note: 'Woven and printed labels', picture: { src: recycled, alt: 'Woven and printed label samples', position: '30% 50%' } },
+  { name: '[Sample book name]', note: 'Hangtags, papers and finishes', picture: { src: foilTagDark, alt: 'Gold foil hang tag on a rust jumper', position: '50% 50%' } },
+  { name: '[Sample book name]', note: 'Colour palettes and design directions', picture: { src: sampleBook, alt: 'Open sample book of colour palette swatches', position: '50% 50%' } },
 ]
 
 export default function Inspiration() {
@@ -78,7 +92,7 @@ export default function Inspiration() {
         }
         intro="Every detail tells a story. We bring together creative thinking, material exploration and manufacturing expertise to help brands express their identity through distinctive labels, trims and packaging."
         trail={[{ label: 'Inspiration' }]}
-        picture={{ src: hangTag, alt: 'Gold foil AIDMA hang tag', position: '50% 55%' }}
+        picture={{ src: flatLay, alt: 'Flat lay of hang tags, labels, ribbon and a gift box on travertine', position: '50% 45%' }}
         actions={
           <>
             <ButtonLink to="#collections" arrow>
@@ -207,12 +221,16 @@ export default function Inspiration() {
           </ul>
         </div>
         <div className="lg:sticky lg:top-32 lg:self-start" data-reveal>
-          <div className={`weave relative flex aspect-[4/5] items-center justify-center transition-colors duration-700 ease-silk ${current.swatch}`}>
-            <div className="flex aspect-[3/5] w-[46%] flex-col items-center justify-center gap-3 bg-cream/10 shadow-[0_30px_60px_-30px_rgb(0_0_0/0.5)] ring-1 ring-white/20">
-              <span className={`font-serif text-[clamp(28px,3vw,40px)] font-light tracking-[0.06em] ${current.ink}`}>AIDMA</span>
-              <span className={`text-[10px] uppercase tracking-[0.3em] ${current.ink}`}>UK Ltd</span>
-            </div>
-            <span aria-hidden="true" className="absolute left-1/2 top-[calc(10%-6px)] size-3 -translate-x-1/2 rounded-full border border-white/40" />
+          <div className="relative aspect-[4/5] overflow-hidden bg-oat">
+            <img
+              src={materialsPhoto}
+              alt="Swatches of woven damask, speciality paper, embossed board, gold foil and leather"
+              loading="lazy"
+              decoding="async"
+              className="block h-full w-full object-cover transition-transform duration-[1100ms] ease-silk motion-reduce:transition-none"
+              style={{ transformOrigin: current.focus || '50% 50%', transform: current.focus ? 'scale(1.9)' : 'scale(1)' }}
+            />
+            <span aria-hidden="true" className="pointer-events-none absolute inset-4 border border-cream/50" />
           </div>
           <div key={finish} className="mt-6 animate-rise">
             <p className="font-serif text-[28px] text-navy">{current.name}</p>
@@ -245,7 +263,7 @@ export default function Inspiration() {
             <li key={i}>
               <Link to={sampleBookLink} className="group block">
                 <div className="relative aspect-[4/5] overflow-hidden">
-                  <Media picture={{ alt: `${b.note} sample book`, tone: b.tone }} compact className="h-full w-full" imgClassName="transition-transform duration-[900ms] ease-silk group-hover:scale-[1.05]" />
+                  <Media picture={b.picture} compact className="h-full w-full" imgClassName="transition-transform duration-[900ms] ease-silk group-hover:scale-[1.05]" />
                   <span aria-hidden="true" className="absolute inset-y-6 left-6 w-px bg-gold/60" />
                 </div>
                 <p className="mt-4 text-[12px] uppercase tracking-[0.18em] text-muted">{b.note}</p>
@@ -276,6 +294,10 @@ export default function Inspiration() {
               </ButtonLink>
             </div>
           </div>
+          <div className="flex flex-col gap-px">
+          <div data-wipe className="aspect-[16/11] overflow-hidden">
+            <Media picture={{ src: qrTag, alt: 'Ivory hang tag with a printed QR code beside a care label', position: '50% 42%' }} className="h-full w-full" />
+          </div>
           <ul className="grid gap-px border border-navy-line bg-navy-line sm:grid-cols-3" data-reveal-group>
             {[
               { icon: QrCode, title: 'QR codes', text: 'Designed into the label or tag.' },
@@ -289,26 +311,33 @@ export default function Inspiration() {
               </li>
             ))}
           </ul>
+          </div>
         </div>
       </section>
 
       {/* 05 Bespoke Design & Development */}
       <section id="bespoke" className="wrap section scroll-mt-24">
-        <SectionHead
-          eyebrow="Bespoke design & development"
-          title={
-            <>
-              Your brief, <em>ready for production.</em>
-            </>
-          }
-          intro="Share your mood board, artwork or brief. Our team can help translate your ideas into samples and production-ready solutions."
-          action={
-            <ButtonLink to={projectLink} arrow>
-              Start your project
-            </ButtonLink>
-          }
-          className="mb-16"
-        />
+        <div className="mb-16 grid items-center gap-12 lg:grid-cols-[minmax(0,1.15fr)_minmax(0,1fr)] lg:gap-20">
+          <div className="flex flex-col gap-8">
+            <SectionHead
+              eyebrow="Bespoke design & development"
+              title={
+                <>
+                  Your brief, <em>ready for production.</em>
+                </>
+              }
+              intro="Share your mood board, artwork or brief. Our team can help translate your ideas into samples and production-ready solutions."
+            />
+            <div data-reveal>
+              <ButtonLink to={projectLink} arrow>
+                Start your project
+              </ButtonLink>
+            </div>
+          </div>
+          <div data-wipe className="aspect-[5/4] overflow-hidden">
+            <Media picture={{ src: bespoke, alt: 'Designer moodboard with hang tag sketches and fabric swatches', position: '50% 40%' }} className="h-full w-full" />
+          </div>
+        </div>
         <Steps
           steps={[
             { title: 'Share', text: 'Your mood board, artwork or brief.' },

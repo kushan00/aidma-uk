@@ -46,7 +46,8 @@ When a real photo arrives, put it in `src/assets/images/`, import it in the data
 - Certification and audit scope (shown "where applicable", no numbers): `src/data/certificates.ts`
 - Dropdown menu links and descriptions: `src/data/menus.ts`
 - Inspiration collection and sample book names; AIDMA-owned or authorised imagery and catalogues
-- Product photography for categories still showing "Image to come"
+- Product photography for categories still showing "Image to come" (Heat Transfers, Sublimation & DTF, Polybags, Self-Adhesive, RFID, and some menu previews)
+- Photo rights, from the image library (`../index.html`): check the source of `embossed-a-hang-tag`, `trims-branded`, `packaging-boxes` (mailer boxes), `label-collar`, `label-jacket` and both `printed-label-*` photos. `foil-hang-tag-knit` is not used, because its source is another brand's photo. `hang-tag` and `foil-hang-tag-red-dark` are stock photos: keep the licence note.
 - Environmental claims must be verified before publication; legal pages are drafts and need review
 
 ## Not wired up yet

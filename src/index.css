@@ -443,6 +443,287 @@ html.lenis body {
   }
 }
 
+/* ---------- "See it being made": the production line on the home page ----------
+   The machine SVG is 480 x 320 and is drawn --hm tall; its cord leaves at (456, 71). */
+.factory-stage {
+  --mt: 8px; /* machine top */
+  --hm: 150px; /* machine height */
+  --ml: 8px; /* machine left */
+  --col-h: 236px; /* one hanging product, cord to caption */
+  --cord: calc(var(--mt) + var(--hm) * 0.221875);
+  height: calc(var(--cord) + var(--col-h) + 10px);
+}
+@media (min-width: 640px) {
+  .factory-stage {
+    --hm: 220px;
+    --ml: 20px;
+  }
+}
+@media (min-width: 1024px) {
+  .factory-stage {
+    --hm: 300px;
+    --ml: max(24px, calc((100% - 1320px) / 2 + 24px));
+  }
+}
+.factory-machine {
+  top: var(--mt);
+  left: var(--ml);
+  height: var(--hm);
+}
+.factory-track-wrap {
+  top: var(--cord);
+  left: calc(var(--ml) + var(--hm) * 1.425);
+  height: calc(var(--col-h) + 10px);
+  animation: f-reveal 2.4s cubic-bezier(0.45, 0, 0.2, 1) both;
+}
+.factory-floor {
+  top: calc(var(--mt) + var(--hm) * 0.6);
+  background: linear-gradient(180deg, #ebe3d5 0%, #e5dccc 100%);
+  box-shadow: inset 0 1px 0 rgb(255 255 255 / 0.7);
+}
+.factory-track {
+  animation: f-drift var(--drift, 40s) linear infinite;
+}
+.factory-sway {
+  transform-origin: 50% 0;
+  animation: f-sway 3.4s ease-in-out infinite alternate;
+}
+.factory-item {
+  filter: drop-shadow(0 10px 10px rgb(70 50 25 / 0.18)) drop-shadow(0 2px 2px rgb(70 50 25 / 0.12));
+}
+.factory-foil {
+  animation: f-foil 4s ease-in-out infinite alternate;
+}
+.factory.is-paused *,
+.factory.is-paused *::before,
+.factory.is-paused *::after {
+  animation-play-state: paused !important;
+}
+
+/* Moving parts inside the machine (SVG: transforms use the shape's own box). */
+.factory svg .f-spin,
+.factory svg .f-press,
+.factory svg .f-heddle,
+.factory svg .f-shuttle,
+.factory svg .f-bar,
+.factory svg .f-wave,
+.factory svg .f-fold,
+.factory svg .f-needle,
+.factory svg .f-puff,
+.factory svg .f-scan,
+.factory svg .f-blank,
+.factory svg .f-feed {
+  transform-box: fill-box;
+  transform-origin: center;
+}
+.f-spin {
+  animation: f-spin 2.2s linear infinite;
+}
+.f-rev {
+  animation-direction: reverse;
+}
+.f-press {
+  animation: f-press 1.5s cubic-bezier(0.6, 0, 0.3, 1) infinite;
+}
+.f-heddle {
+  animation: f-heddle 0.75s ease-in-out infinite alternate;
+}
+.f-shuttle {
+  animation: f-shuttle 1.5s ease-in-out infinite alternate;
+}
+.f-blink {
+  animation: f-blink 1.1s steps(2, jump-none) infinite;
+}
+.f-belt {
+  animation: f-belt 0.7s linear infinite;
+}
+.f-thread {
+  stroke-dasharray: 3 3;
+  animation: f-belt 0.5s linear infinite;
+}
+.factory svg .f-bar {
+  transform-origin: bottom;
+  animation: f-bar 0.9s ease-in-out infinite alternate;
+}
+.f-glow {
+  animation: f-glow 1.4s ease-in-out infinite alternate;
+}
+.f-puff {
+  animation: f-puff 2.7s ease-out infinite;
+}
+.f-wave {
+  animation: f-wave 1.6s ease-out infinite;
+}
+.factory svg .f-fold {
+  transform-origin: left center;
+  animation: f-fold 1.5s ease-in-out infinite;
+}
+.factory svg .f-needle {
+  transform-origin: bottom center;
+  animation: f-needle 2.4s ease-in-out infinite alternate;
+}
+.f-scan {
+  animation: f-scan 1.6s ease-in-out infinite alternate;
+}
+.f-blank {
+  animation: f-blank 3.3s linear infinite;
+}
+.f-feed {
+  animation: f-feed 2.2s ease-in infinite;
+}
+.f-swap {
+  animation: rise 0.7s var(--ease-silk) both;
+}
+
+@keyframes f-drift {
+  from {
+    transform: translateX(-50%);
+  }
+  to {
+    transform: translateX(0);
+  }
+}
+@keyframes f-reveal {
+  from {
+    clip-path: inset(0 100% 0 0);
+  }
+  to {
+    clip-path: inset(0 0 0 0);
+  }
+}
+@keyframes f-sway {
+  from {
+    rotate: -2.5deg;
+  }
+  to {
+    rotate: 2.5deg;
+  }
+}
+@keyframes f-foil {
+  from {
+    background-position: 0% 50%;
+  }
+  to {
+    background-position: 100% 50%;
+  }
+}
+@keyframes f-spin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+@keyframes f-press {
+  0%,
+  45%,
+  100% {
+    transform: translateY(0);
+  }
+  65%,
+  72% {
+    transform: translateY(20px);
+  }
+}
+@keyframes f-heddle {
+  to {
+    transform: translateY(8px);
+  }
+}
+@keyframes f-shuttle {
+  to {
+    transform: translateX(36px);
+  }
+}
+@keyframes f-blink {
+  50% {
+    opacity: 0.25;
+  }
+}
+@keyframes f-belt {
+  to {
+    stroke-dashoffset: -12;
+  }
+}
+@keyframes f-bar {
+  from {
+    transform: scaleY(0.3);
+  }
+}
+@keyframes f-glow {
+  from {
+    opacity: 0.55;
+  }
+}
+@keyframes f-puff {
+  0% {
+    opacity: 0;
+    transform: translateY(0) scale(0.6);
+  }
+  25% {
+    opacity: 0.9;
+  }
+  100% {
+    opacity: 0;
+    transform: translateY(-34px) scale(1.6);
+  }
+}
+@keyframes f-wave {
+  from {
+    opacity: 0.9;
+    transform: scale(0.45);
+  }
+  to {
+    opacity: 0;
+    transform: scale(1.25);
+  }
+}
+@keyframes f-fold {
+  0%,
+  20% {
+    transform: rotate(0);
+  }
+  60%,
+  80% {
+    transform: rotate(-160deg);
+  }
+  100% {
+    transform: rotate(0);
+  }
+}
+@keyframes f-needle {
+  from {
+    transform: rotate(-50deg);
+  }
+  to {
+    transform: rotate(45deg);
+  }
+}
+@keyframes f-scan {
+  to {
+    transform: translateY(50px);
+  }
+}
+@keyframes f-blank {
+  from {
+    transform: translateX(0);
+  }
+  to {
+    transform: translateX(300px);
+  }
+}
+@keyframes f-feed {
+  0% {
+    opacity: 1;
+    transform: translate(0, 0);
+  }
+  80% {
+    opacity: 1;
+  }
+  100% {
+    opacity: 0;
+    transform: translate(64px, -22px);
+  }
+}
+
 /* Scroll-linked pieces set their own start states in JS; reduced motion keeps everything still. */
 @media (prefers-reduced-motion: reduce) {
   *,
