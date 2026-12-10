@@ -67,7 +67,7 @@ export default function Quality() {
           <span aria-hidden="true" data-progress className="absolute bottom-6 left-[19px] top-6 w-px bg-navy" />
           {assurance.map((p, i) => (
             <li key={p.stage} className="relative pb-10 last:pb-0" data-reveal>
-              <span className="absolute -left-12 top-0 grid size-10 place-items-center rounded-full border border-gold bg-cream font-serif text-[16px] italic text-navy md:-left-16">
+              <span className="absolute -left-12 top-0 grid size-10 place-items-center rounded-full border border-gold bg-cream font-serif text-[16px] text-navy md:-left-16">
                 {String(i + 1).padStart(2, '0')}
               </span>
               <h3 className="font-serif text-[clamp(26px,2.6vw,34px)] font-light leading-tight text-navy">{p.stage}</h3>

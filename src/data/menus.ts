@@ -164,7 +164,7 @@ export const solutionsMenu: Menu = {
         },
         {
           label: 'Labels & Specifications',
-          to: '/innovation-technology#dpp',
+          to: '/innovation-technology#dpp-labels',
           text: 'QR, NFC and RFID carriers that link each item to its passport.',
           picture: { alt: 'Woven label with a printed QR code', tone: 'oat' },
         },
@@ -181,19 +181,19 @@ export const solutionsMenu: Menu = {
         },
         {
           label: 'RFID Labels & Tags',
-          to: '/innovation-technology#rfid',
+          to: '/innovation-technology#rfid-labels',
           text: 'Encoded tickets, care labels and hang tags to retailer standards.',
           picture: { alt: 'RFID inlay on a hang tag', tone: 'stone' },
         },
         {
           label: 'RFID Hardware',
-          to: '/innovation-technology#rfid',
+          to: '/innovation-technology#rfid-hardware',
           text: 'Printers, encoders and readers for your warehouse and stores.',
           picture: { alt: 'Handheld RFID reader', tone: 'taupe' },
         },
         {
           label: 'RFID Software',
-          to: '/innovation-technology#rfid',
+          to: '/innovation-technology#rfid-software',
           text: 'Encoding, verification and stock visibility tools.',
           picture: { alt: 'Stock visibility dashboard', tone: 'navy' },
         },
@@ -204,7 +204,7 @@ export const solutionsMenu: Menu = {
       links: [
         {
           label: 'NFC Labels & Patches',
-          to: '/innovation-technology#dpp',
+          to: '/innovation-technology#nfc',
           text: 'Tap-to-read labels for authenticity and product stories.',
           picture: { alt: 'NFC label being scanned by a phone', tone: 'oat' },
         },

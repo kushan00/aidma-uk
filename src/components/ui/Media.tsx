@@ -48,7 +48,7 @@ export function Media({ picture, className = '', imgClassName = '', eager, compa
         className={`weave flex h-full w-full flex-col items-center justify-center gap-2 p-6 text-center ${tones[picture.tone ?? 'oat']} ${imgClassName}`}
       >
         {!bare && <span className="text-[11px] font-normal uppercase tracking-[0.2em]">Image to come</span>}
-        {!compact && !bare && <span className="max-w-[24ch] font-serif text-[15px] italic leading-snug opacity-80">{picture.alt}</span>}
+        {!compact && !bare && <span className="max-w-[24ch] font-serif text-[15px] leading-snug opacity-80">{picture.alt}</span>}
       </div>
     </div>
   )

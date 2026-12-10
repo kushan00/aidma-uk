@@ -13,7 +13,7 @@ export function Steps({ steps, light }: { steps: Step[]; light?: boolean }) {
         {steps.map((s, i) => (
           <li key={s.title} className="relative flex gap-6 lg:flex-col lg:gap-7">
             <span
-              className={`relative z-10 grid size-14 shrink-0 place-items-center rounded-full border font-serif text-[22px] italic ${
+              className={`relative z-10 grid size-14 shrink-0 place-items-center rounded-full border font-serif text-[22px] ${
                 light ? 'border-gold bg-navy text-gold-soft' : 'border-gold bg-cream text-navy'
               }`}
             >

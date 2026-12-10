@@ -53,8 +53,14 @@ export function useScrollLock(locked: boolean) {
 }
 
 /** Scrolls to the top (or to the #hash) whenever the route changes. */
-export function scrollToTarget(lenis: Lenis | null, hash: string) {
+export function scrollToTarget(lenis: Lenis | null, hash: string, correctOnly = false) {
   const target = hash ? document.getElementById(decodeURIComponent(hash.slice(1))) : null
+  if (correctOnly) {
+    // Second pass: only nudge if the section has moved noticeably and the visitor has not scrolled away.
+    if (!target) return
+    const off = target.getBoundingClientRect().top - 110
+    if (Math.abs(off) < 40 || Math.abs(off) > window.innerHeight) return
+  }
   if (target) {
     const top = target.getBoundingClientRect().top + window.scrollY - 110
     if (lenis) lenis.scrollTo(top, { duration: 1.2 })

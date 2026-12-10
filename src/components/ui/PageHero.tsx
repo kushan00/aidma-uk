@@ -2,7 +2,7 @@ import { ChevronRight } from 'lucide-react'
 import type { ReactNode } from 'react'
 import { Link } from 'react-router'
 import type { Picture } from '../../data/products'
-import { HeroPhoto, HeroRule, SilkWaves } from './HeroFrame'
+import { HeroPhoto, HeroRule } from './HeroFrame'
 import { Media } from './Media'
 
 export type Crumb = { label: string; to?: string }
@@ -72,7 +72,6 @@ export function PageHero(props: Props) {
   if (compact || !picture) {
     return (
       <section className="hero-paper relative isolate overflow-hidden">
-        <SilkWaves className="-z-10 h-[110px] w-full opacity-80 md:h-[130px]" />
         <div className="wrap pb-24 pt-12 md:pb-28 md:pt-16">
           <Copy {...props} compact />
         </div>
@@ -83,7 +82,6 @@ export function PageHero(props: Props) {
 
   return (
     <section className="hero-paper relative isolate overflow-hidden">
-      <SilkWaves className="-z-10 hidden h-[150px] w-[50%] lg:block" />
       <div className="wrap relative pb-12 pt-12 lg:flex lg:min-h-[580px] lg:items-center lg:pb-32 lg:pt-20">
         <div className="lg:max-w-[40%] xl:max-w-[42%]">
           <Copy {...props} />

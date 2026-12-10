@@ -15,6 +15,7 @@ export default function Sitemap() {
       links: [
         { label: 'Product enquiry', to: '/contact?type=product#enquiry' },
         { label: 'Request samples', to: '/contact?type=samples#enquiry' },
+        { label: 'Design your label', to: '/design-your-label' },
         { label: 'Digital Product Passport', to: '/innovation-technology#dpp' },
         { label: 'Certifications', to: '/quality-compliance#certifications' },
         ...footerPages,

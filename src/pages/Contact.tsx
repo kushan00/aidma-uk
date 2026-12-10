@@ -41,9 +41,12 @@ export default function Contact() {
   const [errors, setErrors] = useState<Record<string, string>>({})
   const [sent, setSent] = useState(false)
 
-  // Links from around the site pre-fill the form: ?product=<slug>, ?type=samples, ?subject=<text>.
+  // Links from around the site pre-fill the form: ?product=<slug>, ?type=samples, ?subject=<text>,
+  // and ?design=<text> (the specification from the label designer, added to the message).
   const preselected = new Set([params.get('product'), params.get('type') === 'samples' ? 'samples' : null].filter(Boolean))
   const subject = params.get('subject')
+  const design = params.get('design')
+  const startMessage = [subject ? `${subject}:` : '', design ?? ''].filter(Boolean).join('\n') + (subject || design ? (design ? '\n\n' : ' ') : '')
 
   const onSubmit = (e: FormEvent<HTMLFormElement>) => {
     e.preventDefault()
@@ -176,7 +179,7 @@ export default function Contact() {
                     id="message"
                     name="message"
                     rows={6}
-                    defaultValue={subject ? `${subject}: ` : ''}
+                    defaultValue={startMessage}
                     placeholder="Quantities, sizes, materials, finishes, timings…"
                     className={inputCls}
                     {...err('message')}

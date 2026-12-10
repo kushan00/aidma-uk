@@ -24,7 +24,8 @@ Page list and copy follow `Aidma_Website_Content_With_Inspiration.docx` (9 Decem
 | `/inspiration` | Inspiration (`#collections`, `#materials`, `#sample-books`, `#connected`, `#bespoke`) |
 | `/sustainability` | Sustainability |
 | `/quality-compliance` | Quality & Compliance (`#certifications`) |
-| `/contact` | Contact Us (`?product=<slug>`, `?type=samples` and `?subject=` pre-fill the form) |
+| `/contact` | Contact Us (`?product=<slug>`, `?type=samples`, `?subject=` and `?design=` pre-fill the form) |
+| `/design-your-label` | Label designer: live preview of a woven label, swing tag, care label, leather patch, metal plate or rubber label; "Email this design" opens the enquiry form with the specification (`?product=woven\|swing\|care\|leather\|metal\|rubber` chooses the start). Also on Home. |
 | `/privacy-policy`, `/cookie-policy`, `/terms`, `/sitemap` | Footer pages |
 
 Old addresses redirect: `/global-network`, `/creative-solutions`, `/certificates`, and the earlier product slugs (`productRedirects` in `src/data/products.ts`).
@@ -49,6 +50,13 @@ When a real photo arrives, put it in `src/assets/images/`, import it in the data
 - Product photography for categories still showing "Image to come" (Heat Transfers, Sublimation & DTF, Polybags, Self-Adhesive, RFID, and some menu previews)
 - Photo rights, from the image library (`../index.html`): check the source of `embossed-a-hang-tag`, `trims-branded`, `packaging-boxes` (mailer boxes), `label-collar`, `label-jacket` and both `printed-label-*` photos. `foil-hang-tag-knit` is not used, because its source is another brand's photo. `hang-tag` and `foil-hang-tag-red-dark` are stock photos: keep the licence note.
 - Environmental claims must be verified before publication; legal pages are drafts and need review
+- "Brands we work with" logos (`src/data/brands.ts`) are cut from AIDMA's screenshot in `modifications.docx`: replace with the official artwork, and confirm AIDMA may show each brand
+- RFID hardware/software and NFC wording on Innovation & Technology is a draft (supplied with technology partners): `src/pages/Innovation.tsx`
+
+## Design rules from AIDMA's feedback
+
+- No italics anywhere (`em` is upright in `index.css`; don't add `italic` classes).
+- Page banners have no satin waves and no gold strip on the diagonal photo edge; no wave dividers between sections.
 
 ## Not wired up yet
 

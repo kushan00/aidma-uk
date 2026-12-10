@@ -23,7 +23,6 @@ import { Media } from '../components/ui/Media'
 import { PageHero } from '../components/ui/PageHero'
 import { SectionHead } from '../components/ui/SectionHead'
 import { Steps } from '../components/ui/Steps'
-import { Wave } from '../components/ui/Wave'
 import type { Picture } from '../data/products'
 import { useTitle } from '../lib/useTitle'
 
@@ -119,7 +118,7 @@ export default function Inspiration() {
               <Link to={`#${s.id}`} className="group flex h-full flex-col gap-6 p-6 transition-colors duration-500 hover:bg-sand">
                 <span className="flex items-center justify-between">
                   <s.icon size={22} strokeWidth={1.25} className="text-gold" aria-hidden="true" />
-                  <span className="font-serif text-[16px] italic text-gold">{String(i + 1).padStart(2, '0')}</span>
+                  <span className="font-serif text-[16px] text-gold">{String(i + 1).padStart(2, '0')}</span>
                 </span>
                 <span className="mt-auto font-serif text-[23px] leading-tight text-navy">{s.title}</span>
                 <ArrowRight size={16} strokeWidth={1.5} className="text-crimson transition-transform duration-500 ease-silk group-hover:translate-x-1.5" aria-hidden="true" />
@@ -207,10 +206,10 @@ export default function Inspiration() {
                   aria-pressed={finish === i}
                   className="group flex w-full items-baseline gap-6 py-5 text-left"
                 >
-                  <span className={`font-serif text-[16px] italic transition-colors ${finish === i ? 'text-red' : 'text-gold'}`}>{String(i + 1).padStart(2, '0')}</span>
+                  <span className={`font-serif text-[16px] transition-colors ${finish === i ? 'text-red' : 'text-gold'}`}>{String(i + 1).padStart(2, '0')}</span>
                   <span
                     className={`font-serif text-[clamp(26px,2.8vw,36px)] font-light leading-tight transition-all duration-500 ease-silk ${
-                      finish === i ? 'translate-x-3 text-navy italic' : 'text-ink group-hover:translate-x-2'
+                      finish === i ? 'translate-x-3 text-navy ' : 'text-ink group-hover:translate-x-2'
                     }`}
                   >
                     {f.name}
@@ -238,8 +237,6 @@ export default function Inspiration() {
           </div>
         </div>
       </section>
-
-      <Wave />
 
       {/* 03 Trend & Sample Books */}
       <section id="sample-books" className="wrap section scroll-mt-24">

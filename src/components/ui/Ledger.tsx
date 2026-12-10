@@ -18,7 +18,7 @@ export function Ledger({ items, columns = 3 }: { items: LedgerItem[]; columns?: 
           />
           <span
             aria-hidden="true"
-            className="absolute right-7 top-5 font-serif text-[64px] font-light italic leading-none text-transparent transition-colors duration-500 [-webkit-text-stroke:1px_rgb(201_151_58/0.55)] group-hover:[-webkit-text-stroke:1px_rgb(217_190_134/0.8)]"
+            className="absolute right-7 top-5 font-serif text-[64px] font-light leading-none text-transparent transition-colors duration-500 [-webkit-text-stroke:1px_rgb(201_151_58/0.55)] group-hover:[-webkit-text-stroke:1px_rgb(217_190_134/0.8)]"
           >
             {String(i + 1).padStart(2, '0')}
           </span>

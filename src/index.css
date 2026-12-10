@@ -115,8 +115,10 @@
   p {
     text-wrap: pretty;
   }
-  em {
-    font-style: italic;
+  /* AIDMA asked for no italics anywhere: emphasis stays upright. */
+  em,
+  i {
+    font-style: normal;
   }
   ::selection {
     background: var(--color-navy);
@@ -371,11 +373,6 @@ html.lenis body {
     height: 2px;
     background: var(--color-crimson);
   }
-  /* Metallic gold edge along the diagonal photo cut. */
-  .gold-foil {
-    background: linear-gradient(165deg, #fde3ab 0%, #f7cb7d 28%, #e3ac52 55%, #c98d2f 78%, #b8771f 100%);
-  }
-
   /* Placeholder for pictures still to come: a soft woven texture. */
   .weave {
     background-image:

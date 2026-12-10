@@ -9,7 +9,7 @@ import boxes from '../../assets/images/packaging-boxes.jpg'
 import type { Picture } from '../../data/products'
 import { prefersReducedMotion } from '../../motion/SmoothScroll'
 import { ButtonLink } from '../ui/Button'
-import { HeroPhoto, HeroRule, SilkWaves } from '../ui/HeroFrame'
+import { HeroPhoto, HeroRule } from '../ui/HeroFrame'
 
 type Slide = {
   eyebrow: string
@@ -145,7 +145,6 @@ export function HeroSlider() {
       onTouchStart={onTouchStart}
       onTouchEnd={onTouchEnd}
     >
-      <SilkWaves className="-z-10 hidden h-[150px] w-[50%] lg:block" />
 
       {/* Copy: the slides share one grid cell and cross-fade. */}
       <div className="wrap relative pb-12 pt-12 md:pt-16 lg:flex lg:min-h-[min(680px,calc(100svh-170px))] lg:flex-col lg:justify-center lg:pb-24 lg:pt-14">
@@ -187,7 +186,7 @@ export function HeroSlider() {
 
         {/* Controls: counter, progress bars (click to jump), pause */}
         <div className="mt-10 flex flex-wrap items-center gap-5 lg:mt-12">
-          <p className="font-serif text-[20px] italic text-midnight" aria-live="polite">
+          <p className="font-serif text-[20px] text-midnight" aria-live="polite">
             {String(index + 1).padStart(2, '0')}
             <span className="mx-2 text-gold">/</span>
             {String(slides.length).padStart(2, '0')}

@@ -4,7 +4,7 @@ import logoLight from '../../assets/images/logo-light.png'
 import { products } from '../../data/products'
 import { company, footerPages, mainNav } from '../../data/site'
 
-const companyLinks = mainNav.filter((n) => !['/', '/products', '/contact'].includes(n.to))
+const companyLinks = [...mainNav.filter((n) => !['/', '/products', '/contact'].includes(n.to)), { label: 'Design your label', to: '/design-your-label' }]
 
 export function Footer() {
   return (

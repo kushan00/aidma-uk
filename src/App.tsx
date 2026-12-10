@@ -2,6 +2,7 @@ import { Navigate, Route, Routes } from 'react-router'
 import { Layout } from './components/layout/Layout'
 import About from './pages/About'
 import Contact from './pages/Contact'
+import DesignLabel from './pages/DesignLabel'
 import GlobalManufacturing from './pages/GlobalManufacturing'
 import Home from './pages/Home'
 import Innovation from './pages/Innovation'
@@ -30,6 +31,7 @@ export default function App() {
         <Route path="sustainability" element={<Sustainability />} />
         <Route path="quality-compliance" element={<Quality />} />
         <Route path="contact" element={<Contact />} />
+        <Route path="design-your-label" element={<DesignLabel />} />
         <Route path="privacy-policy" element={<Privacy />} />
         <Route path="cookie-policy" element={<Cookies />} />
         <Route path="terms" element={<Terms />} />

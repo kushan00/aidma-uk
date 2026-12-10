@@ -141,7 +141,7 @@ export default function Products() {
           <ol className="grid gap-px self-start border border-gold-soft bg-gold-soft sm:grid-cols-2" data-reveal-group>
             {devAreas.map(([title, text], i) => (
               <li key={title} className="flex flex-col gap-3 bg-cream p-8">
-                <span className="font-serif text-[18px] italic text-gold">{String(i + 1).padStart(2, '0')}</span>
+                <span className="font-serif text-[18px] text-gold">{String(i + 1).padStart(2, '0')}</span>
                 <p className="font-serif text-[26px] leading-tight text-navy">{title}</p>
                 <p className="text-[15px] text-body">{text}</p>
               </li>
@@ -215,7 +215,7 @@ export default function Products() {
         <dl className="border-t border-gold-soft">
           {customisation.map(([k, v], i) => (
             <div key={k} className="group grid gap-2 border-b border-gold-soft py-7 md:grid-cols-[60px_220px_minmax(0,1fr)] md:gap-6" data-reveal>
-              <span className="font-serif text-[20px] italic text-gold">{String(i + 1).padStart(2, '0')}</span>
+              <span className="font-serif text-[20px] text-gold">{String(i + 1).padStart(2, '0')}</span>
               <dt className="font-serif text-[26px] leading-tight text-navy transition-transform duration-500 ease-silk group-hover:translate-x-2">{k}</dt>
               <dd className="text-body">{v}</dd>
             </div>

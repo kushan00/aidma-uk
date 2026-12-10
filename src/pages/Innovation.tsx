@@ -1,4 +1,5 @@
-import { Barcode, Check, FlaskConical, Nfc, QrCode, Radio } from 'lucide-react'
+import { Barcode, Check, FlaskConical, LayoutDashboard, Nfc, QrCode, Radio, ScanLine, Smartphone, Tags } from 'lucide-react'
+import { Fragment } from 'react'
 import materialsPhoto from '../assets/images/materials-finishes.jpg'
 import printedJacket from '../assets/images/printed-label-jacket.jpg'
 import qrTag from '../assets/images/qr-hang-tag.jpg'
@@ -11,6 +12,14 @@ import { SectionHead } from '../components/ui/SectionHead'
 import { useTitle } from '../lib/useTitle'
 
 const digitalEnquiry = '/contact?type=product&subject=Digital%20labelling#enquiry'
+
+/* RFID in detail: each card has its own address, so the Solutions menu can link straight to it.
+   Wording is a draft to confirm with AIDMA (hardware and software are supplied with technology partners). */
+const rfidParts = [
+  { id: 'rfid-labels', icon: Tags, title: 'RFID labels & tags', text: 'Encoded care labels, swing tickets and hang tags, developed to retailer and customer standards.' },
+  { id: 'rfid-hardware', icon: ScanLine, title: 'RFID hardware', text: 'Guidance on printers, encoders and readers for warehouses and stores, with our technology partners.' },
+  { id: 'rfid-software', icon: LayoutDashboard, title: 'RFID software', text: 'Encoding, verification and stock visibility tools, set up with our technology partners.' },
+]
 
 const technologies = [
   {
@@ -78,7 +87,8 @@ export default function Innovation() {
         />
         <div className="flex flex-col gap-20">
           {technologies.map((t, i) => (
-            <article id={t.id} key={t.id} className="grid scroll-mt-32 items-center gap-10 lg:grid-cols-2 lg:gap-20">
+            <Fragment key={t.id}>
+            <article id={t.id} className="grid scroll-mt-32 items-center gap-10 lg:grid-cols-2 lg:gap-20">
               <div data-wipe className={`aspect-[4/3] overflow-hidden ${i % 2 ? 'lg:order-2' : ''}`}>
                 <Media picture={t.picture} className="h-full w-full" />
               </div>
@@ -87,7 +97,7 @@ export default function Innovation() {
                   <span className="grid size-12 place-items-center rounded-full border border-gold text-gold">
                     <t.icon size={20} strokeWidth={1.25} aria-hidden="true" />
                   </span>
-                  <span className="font-serif text-[18px] italic text-gold">{String(i + 1).padStart(2, '0')}</span>
+                  <span className="font-serif text-[18px] text-gold">{String(i + 1).padStart(2, '0')}</span>
                 </div>
                 <h2 className="title" data-reveal>
                   {t.title}
@@ -105,6 +115,18 @@ export default function Innovation() {
                 </ul>
               </div>
             </article>
+            {t.id === 'rfid' && (
+              <ul className="grid gap-px border border-gold-soft bg-gold-soft md:grid-cols-3" data-reveal-group>
+                {rfidParts.map((r) => (
+                  <li key={r.id} id={r.id} className="flex scroll-mt-32 flex-col gap-4 bg-cream p-8">
+                    <r.icon size={22} strokeWidth={1.25} className="text-gold" aria-hidden="true" />
+                    <h3 className="font-serif text-[26px] leading-tight text-navy">{r.title}</h3>
+                    <p className="text-[15px] text-body">{r.text}</p>
+                  </li>
+                ))}
+              </ul>
+            )}
+            </Fragment>
           ))}
         </div>
       </section>
@@ -132,7 +154,7 @@ export default function Innovation() {
               </ButtonLink>
             </div>
           </div>
-          <ul className="grid content-start gap-px border border-navy-line bg-navy-line sm:grid-cols-2" data-reveal-group>
+          <ul id="dpp-labels" className="grid scroll-mt-32 content-start gap-px border border-navy-line bg-navy-line sm:grid-cols-2" data-reveal-group>
             {[
               { icon: Check, title: 'Traceability-ready labels', text: 'Labels and tags designed to carry product data.' },
               { icon: QrCode, title: 'QR codes', text: 'A simple scan from the product to its information.' },
@@ -147,6 +169,36 @@ export default function Innovation() {
             ))}
           </ul>
         </div>
+      </section>
+
+      {/* NFC */}
+      <section id="nfc" className="wrap section grid scroll-mt-24 items-center gap-14 lg:grid-cols-[minmax(0,1fr)_minmax(0,1.2fr)] lg:gap-20">
+        <div className="flex flex-col gap-7">
+          <SectionHead
+            eyebrow="NFC labels & patches"
+            title="A tap from the product to its story."
+            intro="NFC labels and patches can be read by most smartphones with a simple tap, linking a garment to its product information, care details or authenticity record."
+          />
+          <div data-reveal>
+            <ButtonLink to={digitalEnquiry} variant="line" arrow>
+              Discuss NFC labelling
+            </ButtonLink>
+          </div>
+        </div>
+        <ul className="grid gap-px border border-gold-soft bg-gold-soft sm:grid-cols-2" data-reveal-group>
+          {[
+            { icon: Nfc, title: 'NFC labels', text: 'Woven and printed labels with an NFC chip built in.' },
+            { icon: Tags, title: 'NFC patches', text: 'Patches and tags that carry the chip on the outside of the garment.' },
+            { icon: Smartphone, title: 'Tap to read', text: 'Read by most smartphones, without a special app.' },
+            { icon: QrCode, title: 'Works with QR', text: 'Can be paired with a printed QR code for every customer.' },
+          ].map(({ icon: Icon, title, text }) => (
+            <li key={title} className="flex flex-col gap-3 bg-cream p-7">
+              <Icon size={22} strokeWidth={1.25} className="text-gold" aria-hidden="true" />
+              <p className="font-serif text-[24px] leading-tight text-navy">{title}</p>
+              <p className="text-[15px] text-body">{text}</p>
+            </li>
+          ))}
+        </ul>
       </section>
 
       {/* Guides */}

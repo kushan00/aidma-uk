@@ -58,7 +58,7 @@ export function MobileDrawer({ open, onClose }: { open: boolean; onClose: () => 
                     to={item.to}
                     end={item.to === '/'}
                     onClick={onClose}
-                    className={({ isActive }) => `block flex-1 py-3.5 font-serif text-[28px] leading-tight ${isActive ? 'text-navy italic' : 'text-ink'}`}
+                    className={({ isActive }) => `block flex-1 py-3.5 font-serif text-[28px] leading-tight ${isActive ? 'text-navy' : 'text-ink'}`}
                   >
                     {item.label}
                   </NavLink>

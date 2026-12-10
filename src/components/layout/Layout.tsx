@@ -8,15 +8,18 @@ import { Footer } from './Footer'
 import { Header } from './Header'
 
 export function Layout() {
-  const { pathname, hash } = useLocation()
+  const { pathname, hash, key } = useLocation()
   const lenis = useLenis()
 
-  // New page: back to the top, or to the #section asked for.
+  // Every navigation (even to the address already open): back to the top, or to the #section asked for.
+  // Keyed on location.key so a second click on a link to the same section still scrolls.
   useEffect(() => {
-    const t = window.setTimeout(() => scrollToTarget(lenis, hash), hash ? 120 : 0)
-    return () => window.clearTimeout(t)
+    const timers = [window.setTimeout(() => scrollToTarget(lenis, hash), hash ? 120 : 0)]
+    // Pictures loading above the section can move it: check once more and settle on it.
+    if (hash) timers.push(window.setTimeout(() => scrollToTarget(lenis, hash, true), 1500))
+    return () => timers.forEach((t) => window.clearTimeout(t))
     // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [pathname, hash])
+  }, [key, pathname, hash])
 
   return (
     <div className="relative min-h-screen">

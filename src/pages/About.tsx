@@ -7,7 +7,6 @@ import { Ledger } from '../components/ui/Ledger'
 import { Media } from '../components/ui/Media'
 import { PageHero } from '../components/ui/PageHero'
 import { SectionHead } from '../components/ui/SectionHead'
-import { Wave } from '../components/ui/Wave'
 import { networkStats } from '../components/ui/WorldMap'
 import { aidma, company } from '../data/site'
 import { useTitle } from '../lib/useTitle'
@@ -93,7 +92,7 @@ export default function About() {
                   {a.letter}
                 </span>
                 <span className="relative flex items-center gap-3">
-                  <span className="font-serif text-[15px] italic text-gold">{String(i + 1).padStart(2, '0')}</span>
+                  <span className="font-serif text-[15px] text-gold">{String(i + 1).padStart(2, '0')}</span>
                   <span className="text-[13px] uppercase tracking-[0.2em] text-mist">{a.word}</span>
                 </span>
               </li>
@@ -142,8 +141,6 @@ export default function About() {
         />
       </section>
 
-      <Wave flip />
-
       {/* Expertise: bento */}
       <section className="wrap section">
         <SectionHead
@@ -168,7 +165,7 @@ export default function About() {
                 e.wide ? 'bg-navy text-cream md:col-span-2 lg:row-span-2' : 'border border-gold-soft hover:border-gold hover:bg-sand'
               }`}
             >
-              <span className={`font-serif text-[20px] italic ${e.wide ? 'text-gold-soft' : 'text-gold'}`}>{String(i + 1).padStart(2, '0')}</span>
+              <span className={`font-serif text-[20px] ${e.wide ? 'text-gold-soft' : 'text-gold'}`}>{String(i + 1).padStart(2, '0')}</span>
               <div>
                 <h3 className={`font-serif font-light leading-tight ${e.wide ? 'text-[clamp(40px,4.5vw,64px)]' : 'text-[30px] text-navy'}`}>{e.title}</h3>
                 <p className={`mt-3 max-w-[440px] ${e.wide ? 'lead !text-mist' : 'text-body'}`}>{e.text}</p>

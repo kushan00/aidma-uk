@@ -77,7 +77,7 @@ export default function Sustainability() {
                   <span className="grid size-12 place-items-center rounded-full border border-gold text-gold">
                     <p.icon size={20} strokeWidth={1.25} aria-hidden="true" />
                   </span>
-                  <span className="font-serif text-[18px] italic text-gold">{String(i + 1).padStart(2, '0')}</span>
+                  <span className="font-serif text-[18px] text-gold">{String(i + 1).padStart(2, '0')}</span>
                 </div>
                 <h2 className="title" data-reveal>
                   {p.title}

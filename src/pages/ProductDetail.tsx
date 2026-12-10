@@ -13,6 +13,15 @@ import { certificates } from '../data/certificates'
 import { getProduct, productRedirects, products } from '../data/products'
 import { useTitle } from '../lib/useTitle'
 
+/** Products the label designer can preview, and where it should start. */
+const designerFor: Record<string, string> = {
+  'woven-labels': 'woven',
+  'printed-labels': 'care',
+  'hangtags-and-swing-tickets': 'swing',
+  'leather-and-rubber-labels': 'leather',
+  'trims-and-accessories': 'metal',
+}
+
 export default function ProductDetail() {
   const { slug } = useParams()
   const product = getProduct(slug)
@@ -26,6 +35,7 @@ export default function ProductDetail() {
 
   const related = products.filter((p) => p.slug !== product.slug)
   const enquiry = `/contact?type=product&product=${product.slug}#enquiry`
+  const designFor = designerFor[product.slug]
 
   return (
     <>
@@ -43,6 +53,11 @@ export default function ProductDetail() {
             <ButtonLink to="/contact?type=samples#enquiry" variant="line">
               Request samples
             </ButtonLink>
+            {designFor && (
+              <ButtonLink to={`/design-your-label?product=${designFor}`} variant="line">
+                Design your label
+              </ButtonLink>
+            )}
           </>
         }
       />

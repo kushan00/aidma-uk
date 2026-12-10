@@ -5,6 +5,7 @@ import qrTag from '../assets/images/qr-hang-tag.jpg'
 import qualityCheck from '../assets/images/quality-control-trim-check.jpg'
 import sustainableTrims from '../assets/images/sustainable-trims.jpg'
 import sampleBook from '../assets/images/trend-sample-book.jpg'
+import { LabelDesigner } from '../components/designer/LabelDesigner'
 import { FactoryLine } from '../components/home/FactoryLine'
 import { HeroSlider } from '../components/home/HeroSlider'
 import { ButtonLink } from '../components/ui/Button'
@@ -14,10 +15,9 @@ import { Media } from '../components/ui/Media'
 import { ProductCard } from '../components/ui/ProductCard'
 import { Rail } from '../components/ui/Rail'
 import { SectionHead } from '../components/ui/SectionHead'
-import { Wave } from '../components/ui/Wave'
 import { MapLegend, networkStats, WorldMap } from '../components/ui/WorldMap'
 import { products, type Picture } from '../data/products'
-import { aidma } from '../data/site'
+import { brands } from '../data/brands'
 import { useTitle } from '../lib/useTitle'
 
 const collections: { kind: string; name: string; picture: Picture }[] = [
@@ -33,18 +33,22 @@ export default function Home() {
     <>
       <HeroSlider />
 
-      {/* Product words, moving */}
-      <section aria-label="What we make" className="border-y border-gold-soft py-7">
-        <Marquee duration={70} itemClass="flex items-center">
-          {products.map((p) => (
-            <Link key={p.slug} to={`/products/${p.slug}`} className="group flex items-center" draggable={false}>
-              <span className="px-8 font-serif text-[clamp(30px,3.6vw,48px)] font-light italic leading-none text-navy transition-colors duration-300 group-hover:text-gold">
-                {p.name}
-              </span>
-              <span aria-hidden="true" className="text-[18px] text-gold">
-                ✦
-              </span>
-            </Link>
+      {/* Brands we work with, moving */}
+      <section aria-labelledby="brands-title" className="border-y border-gold-soft pt-6 pb-8">
+        <p id="brands-title" className="text-center text-[12px] font-normal uppercase tracking-[0.22em] text-navy">
+          Brands we work with
+        </p>
+        <Marquee duration={45} className="mt-5" itemClass="flex h-[48px] items-center px-10 md:px-14">
+          {brands.map((b) => (
+            <img
+              key={b.name}
+              src={b.logo}
+              alt={b.name}
+              draggable={false}
+              loading="lazy"
+              className="block w-auto max-w-none select-none opacity-85 transition-opacity duration-300 hover:opacity-100"
+              style={{ height: b.h }}
+            />
           ))}
         </Marquee>
       </section>
@@ -85,33 +89,6 @@ export default function Home() {
         </div>
       </section>
 
-      {/* The AIDMA philosophy */}
-      <section className="bg-navy text-cream">
-        <div className="wrap section-sm grid items-center gap-12 lg:grid-cols-[minmax(0,1fr)_minmax(0,1.6fr)] lg:gap-16">
-          <div className="flex flex-col gap-6">
-            <p className="eyebrow eyebrow-light" data-reveal>
-              The philosophy behind our name
-            </p>
-            <p className="font-serif text-[clamp(26px,2.8vw,36px)] font-light leading-[1.2]" data-reveal>
-              Labelling and packaging are more than functional components. They are <em className="text-gold-soft">powerful expressions of brand identity.</em>
-            </p>
-            <div data-reveal>
-              <ButtonLink to="/about" variant="ghost-light" small arrow>
-                Our philosophy
-              </ButtonLink>
-            </div>
-          </div>
-          <ol className="grid grid-cols-5 gap-px border border-navy-line bg-navy-line" data-reveal-group>
-            {aidma.map((a) => (
-              <li key={a.word} className="group flex flex-col items-center gap-3 bg-navy px-2 py-8 text-center transition-colors duration-500 hover:bg-navy-soft">
-                <span className="font-serif text-[clamp(44px,6vw,84px)] font-light leading-none text-gold-soft transition-colors duration-500 group-hover:text-cream">{a.letter}</span>
-                <span className="text-[10px] uppercase tracking-[0.16em] text-mist sm:text-[12px] sm:tracking-[0.2em]">{a.word}</span>
-              </li>
-            ))}
-          </ol>
-        </div>
-      </section>
-
       {/* Product categories, moving strip */}
       <section className="py-[clamp(80px,10vw,128px)]">
         <Rail
@@ -143,6 +120,25 @@ export default function Home() {
 
       {/* See it being made: production line with products drifting off it */}
       <FactoryLine />
+
+      {/* Label designer */}
+      <section className="bg-sand">
+        <div className="wrap section flex flex-col gap-12">
+          <SectionHead
+            eyebrow="Label designer"
+            title="See your label before you order it."
+            intro="Delivering innovative, sustainable and high-quality solutions trusted by major retailers across the UK and Europe. Try your brand name on a label, tag or patch, then send the design to us."
+            action={
+              <ButtonLink to="/design-your-label" variant="line" arrow>
+                Open the full designer
+              </ButtonLink>
+            }
+          />
+          <div data-reveal>
+            <LabelDesigner />
+          </div>
+        </div>
+      </section>
 
       {/* Global manufacturing preview */}
       <section className="relative overflow-hidden bg-navy text-cream">
@@ -206,8 +202,6 @@ export default function Home() {
           ))}
         </ul>
       </section>
-
-      <Wave />
 
       {/* Sustainability and quality */}
       <section className="wrap section grid gap-8 lg:grid-cols-2">
