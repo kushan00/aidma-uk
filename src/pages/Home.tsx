@@ -8,6 +8,7 @@ import sampleBook from '../assets/images/trend-sample-book.jpg'
 import { LabelDesigner } from '../components/designer/LabelDesigner'
 import { FactoryLine } from '../components/home/FactoryLine'
 import { HeroSlider } from '../components/home/HeroSlider'
+import { ProductSphere } from '../components/home/ProductSphere'
 import { ButtonLink } from '../components/ui/Button'
 import { CtaBand } from '../components/ui/CtaBand'
 import { Marquee } from '../components/ui/Marquee'
@@ -54,11 +55,14 @@ export default function Home() {
       </section>
 
       {/* Introduction */}
-      <section className="wrap section grid gap-12 lg:grid-cols-[minmax(0,1fr)_minmax(0,2fr)] lg:gap-16">
+      <section className="wrap section grid grid-cols-[minmax(0,1fr)] gap-x-16 gap-y-10 lg:grid-cols-[minmax(0,1fr)_minmax(0,1.25fr)] lg:grid-rows-[auto_1fr]">
         <div data-reveal>
           <p className="eyebrow">About AIDMA</p>
         </div>
-        <div className="flex flex-col gap-7">
+        <div className="max-lg:order-last lg:col-start-1 lg:row-start-2" data-reveal>
+          <ProductSphere />
+        </div>
+        <div className="flex flex-col gap-7 lg:col-start-2 lg:row-span-2 lg:row-start-1 lg:self-center">
           <h2 className="title" data-reveal>
             From concept to delivery, we help brands <em>bring their identity to life.</em>
           </h2>
@@ -71,14 +75,14 @@ export default function Home() {
               More about us
             </ButtonLink>
           </div>
-          <dl className="mt-8 grid grid-cols-2 border-t border-gold-soft md:grid-cols-4" data-reveal-group>
+          <dl className="mt-8 grid grid-cols-2 border-t border-gold-soft md:grid-cols-4 lg:max-xl:grid-cols-2" data-reveal-group>
             {[
               ['25+', 'Years of industry experience'],
               [String(networkStats.manufacturing), 'Manufacturing countries'],
               [String(networkStats.offices), 'International offices'],
               ['1', 'UK headquarters'],
             ].map(([value, label], i) => (
-              <div key={label} className={`flex flex-col gap-2 pt-7 pr-4 ${i ? 'md:border-l md:border-gold-soft md:pl-7' : ''} ${i % 2 ? 'border-l border-gold-soft pl-5 md:pl-7' : ''}`}>
+              <div key={label} className={`flex flex-col gap-2 pt-7 pr-4 ${i ? 'md:border-l md:border-gold-soft md:pl-7' : ''} ${i === 2 ? 'lg:max-xl:border-l-0 lg:max-xl:pl-0' : ''} ${i % 2 ? 'border-l border-gold-soft pl-5 md:pl-7' : ''}`}>
                 <dt className="order-2 text-[13px] uppercase tracking-[0.14em] text-muted">{label}</dt>
                 <dd className="order-1 font-serif text-[56px] font-light leading-none text-navy" data-count>
                   {value}

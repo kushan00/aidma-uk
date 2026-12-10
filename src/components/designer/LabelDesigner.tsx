@@ -287,7 +287,7 @@ export function LabelDesigner({ initial = 'woven' }: { initial?: DesignProduct }
   const caption = `${cfg.name}, ${sw.name.toLowerCase()}, ${d.finish.toLowerCase()}`
 
   return (
-    <div className="grid border border-gold-soft bg-white/40 lg:grid-cols-[minmax(0,400px)_minmax(0,1fr)]">
+    <div className="grid grid-cols-[minmax(0,1fr)] border border-gold-soft bg-white/40 lg:grid-cols-[minmax(0,400px)_minmax(0,1fr)]">
       {/* Controls */}
       <form className="flex flex-col gap-7 border-b border-gold-soft p-6 sm:p-8 lg:border-r lg:border-b-0" onSubmit={(e) => e.preventDefault()}>
         <fieldset>
@@ -392,7 +392,7 @@ export function LabelDesigner({ initial = 'woven' }: { initial?: DesignProduct }
         <div key={d.product} className="animate-rise max-sm:scale-[0.82] xl:scale-[1.28]">
           <Preview d={d} sw={sw} />
         </div>
-        <p className="absolute bottom-5 left-6 text-[14px] font-normal text-ink first-letter:uppercase">{caption}</p>
+        <p className="absolute bottom-5 left-6 text-[14px] font-normal text-ink first-letter:uppercase max-sm:bottom-11 max-sm:right-6">{caption}</p>
         <p className="absolute bottom-5 right-6 flex items-center gap-2 text-[12px] uppercase tracking-[0.16em] text-muted">
           <span className="size-2 rounded-full bg-[#3aa565]" aria-hidden="true" />
           Live preview
