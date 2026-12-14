@@ -8,7 +8,7 @@ import { CtaBand } from '../components/ui/CtaBand'
 import { Media } from '../components/ui/Media'
 import { PageHero } from '../components/ui/PageHero'
 import { SectionHead } from '../components/ui/SectionHead'
-import { certificates } from '../data/certificates'
+import { certCategories, certificates } from '../data/certificates'
 import { useTitle } from '../lib/useTitle'
 
 const assurance = [
@@ -120,23 +120,35 @@ export default function Quality() {
                 Ethical practice, <em>safe workplaces, responsible sourcing.</em>
               </>
             }
-            intro="We promote ethical business practices, safe working environments and responsible sourcing. We support relevant certification and social compliance requirements, including FSC®, OEKO-TEX®, GRS, ISO, SMETA and amfori BSCI, where applicable."
+            intro="We promote ethical business practices, safe working environments and responsible sourcing. These are the standards, memberships and audits behind our labels, tags and packaging. Ask us for current certificate documents for your audit or compliance file."
           />
           <div data-wipe className="aspect-[3/2] overflow-hidden">
             <Media picture={{ src: safetyBriefing, alt: 'Team health and safety briefing on a clean, well-marked factory floor', position: '50% 50%' }} className="h-full w-full" />
           </div>
         </div>
-        <ul className="grid grid-cols-2 gap-px border border-gold-soft bg-gold-soft md:grid-cols-3 lg:grid-cols-6" data-reveal-group>
-          {certificates.map((c) => (
-            <li key={c.id} className="group flex flex-col items-center gap-4 bg-cream p-7 text-center">
-              <span className="transition-transform duration-700 ease-silk group-hover:rotate-[10deg]">
-                <CertSeal short={c.short} name={c.name} size="sm" />
-              </span>
-              <span className="font-serif text-[20px] leading-tight text-navy">{c.name}</span>
-              <span className="text-[11px] uppercase tracking-[0.16em] text-muted">{c.category}</span>
-            </li>
+        <div className="flex flex-col gap-12">
+          {certCategories.map((cat) => (
+            <div key={cat}>
+              <h3 className="mb-5 flex items-center gap-4 text-[12px] uppercase tracking-[0.2em] text-navy" data-reveal>
+                {cat}
+                <span aria-hidden="true" className="h-px flex-1 bg-gold-soft" />
+              </h3>
+              <ul className="grid grid-cols-2 gap-4 md:grid-cols-3 lg:grid-cols-5" data-reveal-group>
+                {certificates
+                  .filter((c) => c.category === cat)
+                  .map((c) => (
+                    <li key={c.id} className="group flex flex-col items-center gap-4 border border-gold-soft bg-white/40 p-6 text-center transition-colors duration-500 hover:border-gold hover:bg-white/70">
+                      <span className="transition-transform duration-700 ease-silk group-hover:scale-105">
+                        <CertSeal cert={c} size="md" />
+                      </span>
+                      <span className="font-serif text-[20px] leading-tight text-navy">{c.name}</span>
+                      <span className="text-[13px] leading-snug text-muted">{c.summary}</span>
+                    </li>
+                  ))}
+              </ul>
+            </div>
           ))}
-        </ul>
+        </div>
         <p className="mt-6 max-w-[720px] text-[14px] text-muted" data-reveal>
           Certification and audit status depends on the product, manufacturing facility and relevant scope. Please ask us about the requirements for your programme.
         </p>

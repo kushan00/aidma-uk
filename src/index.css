@@ -29,11 +29,13 @@
   --color-red: #c60504; /* the logo dot: small accents only */
 
   /* Header and page heroes (from the approved hero mockup) */
-  --color-blush: #faefe3; /* brand row, hero paper */
-  --color-peach: #f3e2cf; /* hero gradient, top left */
+  /* AIDMA asked for the header, menus and page tops to match the page cream (no peach tint). */
+  --color-blush: #f4f0e9; /* brand row, hero paper */
+  --color-peach: #f4f0e9;
   --color-satin: #e8cfae; /* silk waves */
   --color-midnight: #081d4b; /* navigation bar, hero headings */
   --color-crimson: #b90c10; /* enquiry button, accent underline */
+  --color-wine: #4c0b12; /* "Design it yourself" band only: use sparingly as a background */
   --color-gold-light: #f2c77e; /* active nav underline */
 
   /* Light text on navy */
@@ -232,12 +234,20 @@ html.lenis body {
     letter-spacing: 0.14em;
     text-transform: uppercase;
     white-space: nowrap;
+    max-width: 100%;
     overflow: hidden;
     isolation: isolate;
     transition:
       color 0.45s var(--ease-silk),
       border-color 0.45s var(--ease-silk),
       background-color 0.45s var(--ease-silk);
+  }
+  /* Long labels wrap on small phones instead of widening the page. */
+  @media (max-width: 479px) {
+    .btn {
+      white-space: normal;
+      text-align: center;
+    }
   }
   /* A fill that rises from below on hover. */
   .btn::before {
@@ -354,9 +364,9 @@ html.lenis body {
     background: var(--color-crimson);
   }
 
-  /* Hero paper: warm peach to blush, as in the mockup. */
+  /* Hero paper: the same cream as the rest of the page. */
   .hero-paper {
-    background: linear-gradient(160deg, var(--color-peach) 0%, #f7e8d8 40%, #fbf0e4 100%);
+    background: var(--color-cream);
   }
   /* In a hero, buttons follow the header: crimson fill, crimson underline. */
   .hero-paper .btn-primary {
@@ -718,6 +728,41 @@ html.lenis body {
   100% {
     opacity: 0;
     transform: translate(64px, -22px);
+  }
+}
+
+/* ---------- About: five principles ---------- */
+.principles {
+  background:
+    radial-gradient(ellipse 50% 60% at 8% 10%, rgb(201 151 58 / 0.12), transparent 70%),
+    radial-gradient(ellipse 45% 55% at 95% 90%, rgb(185 12 16 / 0.06), transparent 70%),
+    var(--color-cream);
+}
+
+.principle-timer {
+  animation: principle-timer 3.6s linear forwards;
+}
+@keyframes principle-timer {
+  from {
+    width: 0;
+  }
+  to {
+    width: 100%;
+  }
+}
+
+/* ---------- Network map ---------- */
+.map-frame {
+  background:
+    radial-gradient(ellipse 60% 70% at 72% 45%, rgb(201 151 58 / 0.1), transparent 70%),
+    linear-gradient(180deg, #fbf9f5, #f1ebe1);
+}
+.map-spin {
+  animation: map-spin 9s linear infinite;
+}
+@keyframes map-spin {
+  to {
+    transform: rotate(360deg);
   }
 }
 

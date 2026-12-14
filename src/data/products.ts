@@ -12,6 +12,7 @@ import creativeCollections from '../assets/images/creative-collections.jpg'
 import recycled from '../assets/images/recycled-materials.jpg'
 import sustainableTrims from '../assets/images/sustainable-trims.jpg'
 import trimsBranded from '../assets/images/trims-branded.jpg'
+import { photo } from './pages'
 
 /*
  * Product categories, following "Products & Solutions" in the approved website copy
@@ -26,6 +27,10 @@ export type Picture = { src?: string; alt: string; tone?: Tone; position?: strin
 export const productGroups = ['Garment Labelling', 'Hangtags & Packaging', 'Trims & Accessories'] as const
 export type ProductGroup = (typeof productGroups)[number]
 
+/**
+ * A product category. Pages with JFZ-based content (data/pages.ts, matched by slug) take their body,
+ * FAQs and closing line from there; the fields below then only feed cards, menus and the hero.
+ */
 export type Product = {
   slug: string
   name: string
@@ -33,15 +38,17 @@ export type Product = {
   tagline: string
   summary: string
   cover: Picture
-  gallery: Picture[]
-  whatIs: { title: string; body: string[] }
-  materials: string[]
-  finishes: string[]
-  customisation: string[]
-  uses: string[]
-  faqs: { q: string; a: string }[]
-  closing: string
+  gallery?: Picture[]
+  whatIs?: { title: string; body: string[] }
+  materials?: string[]
+  finishes?: string[]
+  customisation?: string[]
+  uses?: string[]
+  faqs?: { q: string; a: string }[]
+  closing?: string
   note?: string
+  /** Narrower product pages that belong to this one (e.g. the printed label types). */
+  family?: string[]
 }
 
 const moq = { q: 'What is your minimum order quantity?', a: '[Minimum order quantity to be confirmed]. Tell us about your programme and we will advise on economical quantities.' }
@@ -112,6 +119,39 @@ export const products: Product[] = [
       moq,
     ],
     closing: 'The information your customers rely on, made to last.',
+    family: ['care-labels', 'rotary-printed-labels', 'screen-printed-labels', 'thermal-transfer-labels'],
+  },
+  {
+    slug: 'care-labels',
+    name: 'Care Labels',
+    group: 'Garment Labelling',
+    tagline: 'Clear information. Built to last.',
+    summary: 'Care, composition, origin, size and product identification, printed to stay clear through the life of the garment.',
+    cover: { src: photo('jfz-photo-care-05.webp'), alt: 'A set of printed care labels' },
+  },
+  {
+    slug: 'rotary-printed-labels',
+    name: 'Rotary Printed Labels',
+    group: 'Garment Labelling',
+    tagline: 'Clear care information, at volume',
+    summary: 'Fast, sharp rotary printing on satin, nylon and polyester tapes for large runs.',
+    cover: { src: photo('jfz-photo-cover-rotary.webp'), alt: 'Rotary printed labels on satin tape' },
+  },
+  {
+    slug: 'screen-printed-labels',
+    name: 'Screen Printed Labels',
+    group: 'Garment Labelling',
+    tagline: 'Bold colour, lasting finish',
+    summary: 'Rich, opaque colour on cotton, canvas and synthetic tapes, consistent across materials.',
+    cover: { src: photo('jfz-photo-cover-screen.webp'), alt: 'Screen printed labels in bold colours' },
+  },
+  {
+    slug: 'thermal-transfer-labels',
+    name: 'Thermal Transfer Labels',
+    group: 'Garment Labelling',
+    tagline: 'Barcodes and variable data that last',
+    summary: 'Sizes, barcodes and batch data printed on demand, accurate from the factory to the shelf.',
+    cover: { src: photo('jfz-cat-thermal-01.webp'), alt: 'Thermal transfer printed labels with barcodes' },
   },
   {
     slug: 'heat-transfers',
@@ -149,6 +189,7 @@ export const products: Product[] = [
     tagline: 'Distinctive patches and branding',
     summary: 'Distinctive patches and decorative branding in a variety of textures, shapes and finishes.',
     cover: { src: trimsBranded, alt: 'Debossed leather, woven and embossed AIDMA patches', position: '10% 50%' },
+    family: ['silicone-patches'],
     gallery: [
       { src: trimsBranded, alt: 'AIDMA logo debossed, printed, embossed and moulded on patches', position: '30% 50%' },
       { alt: 'Rubber badge with raised logo', tone: 'navy' },
@@ -167,6 +208,14 @@ export const products: Product[] = [
     uses: ['Denim and trousers', 'Outerwear', 'Bags and accessories', 'Decorative branding'],
     faqs: [sampling, moq],
     closing: 'A detail you can feel.',
+  },
+  {
+    slug: 'silicone-patches',
+    name: 'Silicone Patches',
+    group: 'Garment Labelling',
+    tagline: 'Flexible, soft-touch, three-dimensional',
+    summary: 'Soft, raised silicone badges in colours matched to your brand, made for performance and sportswear.',
+    cover: { src: photo('jfz-silicone-patches.webp'), alt: 'Raised silicone patches in brand colours' },
   },
   {
     slug: 'sublimation-and-dtf-printing',
@@ -202,6 +251,7 @@ export const products: Product[] = [
   {
     slug: 'hangtags-and-swing-tickets',
     name: 'Hangtags & Swing Tickets',
+    family: ['price-tickets'],
     group: 'Hangtags & Packaging',
     tagline: 'Paperboards, printing and finishes',
     summary:
@@ -231,6 +281,14 @@ export const products: Product[] = [
       moq,
     ],
     closing: 'A first impression worth holding on to.',
+  },
+  {
+    slug: 'price-tickets',
+    name: 'Price Tickets',
+    group: 'Hangtags & Packaging',
+    tagline: 'Accurate data, every ticket',
+    summary: 'Variable data price tickets printed to retailer templates: prices, sizes, barcodes and SKUs.',
+    cover: { src: photo('jfz-cat-price-ticket-04.webp'), alt: 'Variable data price tickets with barcodes' },
   },
   {
     slug: 'paper-and-cardboard-packaging',
@@ -356,10 +414,15 @@ export const products: Product[] = [
 
 export const getProduct = (slug?: string) => products.find((p) => p.slug === slug)
 
+/** The main products, without the ones that sit under another (care labels under printed labels…), for short lists. */
+export const mainProducts = products.filter((p) => !products.some((o) => o.family?.includes(p.slug)))
+
 /** Old product addresses and where they now live (used for redirects). */
 export const productRedirects: Record<string, string> = {
-  'care-and-size-labels': 'printed-labels',
+  'care-and-size-labels': 'care-labels',
   'hang-tags': 'hangtags-and-swing-tickets',
-  'price-tickets': 'hangtags-and-swing-tickets',
+  adhesives: 'self-adhesive-labels',
+  patches: 'leather-and-rubber-labels',
+  'complete-your-product': 'trims-and-accessories',
   packaging: 'paper-and-cardboard-packaging',
 }

@@ -1,5 +1,5 @@
 import { ArrowRight } from 'lucide-react'
-import { useId, useState, type CSSProperties, type ReactNode } from 'react'
+import { useEffect, useId, useState, type CSSProperties, type ReactNode } from 'react'
 import { Link } from 'react-router'
 import { Barcode, FOIL } from '../home/factory/Items'
 
@@ -397,6 +397,87 @@ export function LabelDesigner({ initial = 'woven' }: { initial?: DesignProduct }
           <span className="size-2 rounded-full bg-[#3aa565]" aria-hidden="true" />
           Live preview
         </p>
+      </div>
+    </div>
+  )
+}
+
+/* ---------------- Showcase (Home) ---------------- */
+
+const showcase: Design[] = [
+  { product: 'swing', brand: 'YOUR BRAND', line2: 'Est. 2026', colour: 'black', finish: 'Gold foil', size: 'M', font: 'Serif' },
+  { product: 'woven', brand: 'YOUR BRAND', line2: 'London', colour: 'navy', finish: 'Damask', size: 'M', font: 'Serif' },
+  { product: 'leather', brand: 'YOUR BRAND', line2: 'Denim Co.', colour: 'tan', finish: 'Deboss', size: 'Medium', font: 'Serif' },
+  { product: 'care', brand: 'YOUR BRAND', line2: '', colour: 'white', finish: 'Satin', size: 'M', font: 'Sans' },
+  { product: 'metal', brand: 'YOUR BRAND', line2: 'Atelier', colour: 'gold', finish: 'Engraved', size: 'Medium', font: 'Sans' },
+  { product: 'rubber', brand: 'YOUR BRAND', line2: '', colour: 'red', finish: 'Raised', size: 'Medium', font: 'Sans' },
+]
+
+/**
+ * A self-playing window onto the designer: it steps through ready-made designs, drawn by the same
+ * preview as the real tool. Rests while pointed at; a product tab can be chosen by hand.
+ */
+export function DesignShowcase() {
+  const [i, setI] = useState(0)
+  const [rest, setRest] = useState(false)
+  useEffect(() => {
+    if (rest || window.matchMedia('(prefers-reduced-motion: reduce)').matches) return
+    const t = window.setInterval(() => setI((n) => (n + 1) % showcase.length), 3000)
+    return () => window.clearInterval(t)
+  }, [rest])
+  const d = showcase[i]
+  const cfg = config[d.product]
+  const sw = cfg.colours.find((c) => c.id === d.colour) ?? cfg.colours[0]
+
+  return (
+    <div className="overflow-hidden rounded-[6px] bg-cream text-ink shadow-[0_40px_80px_-30px_rgb(0_0_0/0.55)]" onMouseEnter={() => setRest(true)} onMouseLeave={() => setRest(false)}>
+      <div className="flex items-center gap-2 border-b border-gold-soft/70 px-4 py-3">
+        {['#e0b3a8', '#e8d29b', '#b7cfa9'].map((c) => (
+          <span key={c} aria-hidden="true" className="size-2.5 rounded-full" style={{ background: c }} />
+        ))}
+        <span className="ml-3 text-[11px] uppercase tracking-[0.2em] text-muted">AIDMA label designer</span>
+      </div>
+      <div className="flex gap-1 overflow-x-auto border-b border-gold-soft/70 px-3 [scrollbar-width:none] [&::-webkit-scrollbar]:hidden" role="tablist" aria-label="Example designs">
+        {showcase.map((s, n) => (
+          <button
+            key={s.product}
+            type="button"
+            role="tab"
+            aria-selected={n === i}
+            onClick={() => {
+              setI(n)
+              setRest(true)
+            }}
+            className={`shrink-0 border-b-2 px-3 py-2.5 text-[12px] transition-colors ${n === i ? 'border-crimson text-ink' : 'border-transparent text-muted hover:text-ink'}`}
+          >
+            {config[s.product].name}
+          </button>
+        ))}
+      </div>
+      <div
+        className="relative flex h-[300px] items-center justify-center overflow-hidden sm:h-[360px]"
+        style={{
+          backgroundColor: '#faf7f1',
+          backgroundImage: 'linear-gradient(rgb(201 151 58 / 0.12) 1px, transparent 1px), linear-gradient(90deg, rgb(201 151 58 / 0.12) 1px, transparent 1px)',
+          backgroundSize: '24px 24px',
+        }}
+        role="img"
+        aria-label={`Example: ${cfg.name}, ${sw.name.toLowerCase()}, ${d.finish.toLowerCase()}`}
+      >
+        <div key={i} className="animate-rise scale-[0.8] sm:scale-95">
+          <Preview d={d} sw={sw} />
+        </div>
+      </div>
+      <div className="flex flex-wrap items-center gap-2 border-t border-gold-soft/70 px-4 py-3 text-[12px]">
+        {[cfg.name, sw.name, d.finish, d.font].map((t) => (
+          <span key={t} className="border border-gold-soft bg-white/60 px-2.5 py-1 text-muted">
+            {t}
+          </span>
+        ))}
+        <span className="ml-auto flex items-center gap-2 text-[11px] uppercase tracking-[0.16em] text-muted">
+          <span className="size-2 rounded-full bg-[#3aa565]" aria-hidden="true" />
+          Live preview
+        </span>
       </div>
     </div>
   )

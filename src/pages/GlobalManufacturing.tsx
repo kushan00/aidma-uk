@@ -7,14 +7,11 @@ import { Ledger } from '../components/ui/Ledger'
 import { Media } from '../components/ui/Media'
 import { PageHero } from '../components/ui/PageHero'
 import { SectionHead } from '../components/ui/SectionHead'
-import { MapLegend, networkStats, WorldMap } from '../components/ui/WorldMap'
-import locationsData from '../data/locations.json'
+import { networkStats, WorldMap } from '../components/ui/WorldMap'
 import { useTitle } from '../lib/useTitle'
 
 export default function GlobalManufacturing() {
   useTitle('Global Manufacturing')
-  const offices = locationsData.locations.filter((l) => l.role === 'office')
-  const manufacturing = locationsData.locations.filter((l) => l.role === 'manufacturing')
 
   return (
     <>
@@ -50,17 +47,17 @@ export default function GlobalManufacturing() {
             Our global presence combines manufacturing expertise, innovative product development, consistent quality standards and dedicated customer support. Our international network
             enables flexible manufacturing, competitive pricing and responsive service without compromising quality.
           </p>
-          <dl className="grid grid-cols-3 gap-6 border-t border-gold-soft pt-7" data-reveal-group>
+          <dl className="grid grid-cols-[repeat(3,minmax(0,1fr))] gap-4 border-t sm:gap-6 border-gold-soft pt-7" data-reveal-group>
             {[
               ['1', 'UK headquarters'],
               [String(networkStats.offices), 'International offices'],
               [String(networkStats.manufacturing), 'Manufacturing countries'],
             ].map(([value, label]) => (
               <div key={label}>
-                <dd className="font-serif text-[56px] font-light leading-none text-navy" data-count>
+                <dd className="font-serif text-[clamp(42px,11vw,56px)] font-light leading-none text-navy" data-count>
                   {value}
                 </dd>
-                <dt className="mt-2 text-[13px] uppercase tracking-[0.14em] text-muted">{label}</dt>
+                <dt className="mt-2 text-[12px] uppercase tracking-[0.1em] text-muted sm:text-[13px] sm:tracking-[0.14em]">{label}</dt>
               </div>
             ))}
           </dl>
@@ -71,48 +68,20 @@ export default function GlobalManufacturing() {
       </section>
 
       {/* Map and locations */}
-      <section className="bg-navy text-cream">
+      <section className="bg-sand">
         <div className="wrap section">
           <SectionHead
-            light
             eyebrow="Global headquarters, offices & manufacturing"
             title={
               <>
                 One global network. <em>One commitment to excellence.</em>
               </>
             }
-            intro="Hover or tap a location on the map."
+            intro="Point at a place on the map or in the list. Our own facilities in Bangladesh and Pakistan are coming soon."
             className="mb-12"
           />
           <div data-reveal>
             <WorldMap filters />
-          </div>
-          <div className="mt-6" data-reveal>
-            <MapLegend />
-          </div>
-
-          <div className="mt-14 grid gap-px border border-navy-line bg-navy-line lg:grid-cols-[minmax(0,1fr)_minmax(0,2fr)]" data-reveal-group>
-            <div className="bg-navy p-8">
-              <p className="text-[11px] uppercase tracking-[0.18em] text-gold-soft">Global headquarters & offices</p>
-              <p className="mt-4 font-serif text-[28px] leading-tight">Headquarters: United Kingdom</p>
-              <p className="mt-5 text-[13px] uppercase tracking-[0.14em] text-dusk">International offices</p>
-              <ul className="mt-2 grid gap-1 font-serif text-[24px] leading-snug">
-                {offices.map((o) => (
-                  <li key={o.id}>{o.name}</li>
-                ))}
-              </ul>
-            </div>
-            <div className="bg-navy p-8">
-              <p className="text-[11px] uppercase tracking-[0.18em] text-gold-soft">Manufacturing locations</p>
-              <ul className="mt-4 grid grid-cols-2 gap-x-6 gap-y-2 font-serif text-[24px] leading-snug sm:grid-cols-3">
-                {manufacturing.map((m) => (
-                  <li key={m.id} className="flex items-center gap-3">
-                    <span aria-hidden="true" className="size-1.5 shrink-0 rounded-full bg-gold" />
-                    {m.name}
-                  </li>
-                ))}
-              </ul>
-            </div>
           </div>
         </div>
       </section>

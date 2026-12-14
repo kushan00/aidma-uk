@@ -75,7 +75,7 @@ const slides: Slide[] = [
     text: 'RFID, variable data printing and Digital Product Passport support that connect physical products with digital information.',
     actions: [
       { label: 'Innovation & technology', to: '/innovation-technology' },
-      { label: 'Digital Product Passport', to: '/innovation-technology#dpp' },
+      { label: 'Digital Product Passport', to: '/innovation-technology/digital-product-passport' },
     ],
     main: { src: jacket, alt: 'Ivory woven AIDMA label inside a wool jacket', position: '50% 40%' },
   },

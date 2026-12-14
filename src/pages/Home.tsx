@@ -1,32 +1,29 @@
 import { Link } from 'react-router'
-import creativeCollections from '../assets/images/creative-collections.jpg'
-import materialsPhoto from '../assets/images/materials-finishes.jpg'
-import qrTag from '../assets/images/qr-hang-tag.jpg'
 import qualityCheck from '../assets/images/quality-control-trim-check.jpg'
 import sustainableTrims from '../assets/images/sustainable-trims.jpg'
-import sampleBook from '../assets/images/trend-sample-book.jpg'
-import { LabelDesigner } from '../components/designer/LabelDesigner'
+import { DesignTeaser } from '../components/home/DesignTeaser'
 import { FactoryLine } from '../components/home/FactoryLine'
 import { HeroSlider } from '../components/home/HeroSlider'
 import { ProductSphere } from '../components/home/ProductSphere'
 import { ButtonLink } from '../components/ui/Button'
+import { CertSeal } from '../components/ui/CertSeal'
 import { CtaBand } from '../components/ui/CtaBand'
 import { Marquee } from '../components/ui/Marquee'
 import { Media } from '../components/ui/Media'
 import { ProductCard } from '../components/ui/ProductCard'
 import { Rail } from '../components/ui/Rail'
 import { SectionHead } from '../components/ui/SectionHead'
-import { MapLegend, networkStats, WorldMap } from '../components/ui/WorldMap'
-import { products, type Picture } from '../data/products'
+import { networkStats, WorldMap } from '../components/ui/WorldMap'
 import { brands } from '../data/brands'
+import { certificates } from '../data/certificates'
+import { collections as allCollections, photo } from '../data/pages'
+import { products, type Picture } from '../data/products'
 import { useTitle } from '../lib/useTitle'
 
-const collections: { kind: string; name: string; picture: Picture }[] = [
-  { kind: 'Creative collections', name: '[Collection name]', picture: { src: creativeCollections, alt: 'Coordinated tags, label, ribbon and gift box' } },
-  { kind: 'Materials & finishes', name: '[Collection name]', picture: { src: materialsPhoto, alt: 'Woven, paper, embossed, foil and leather swatches' } },
-  { kind: 'Trend & sample books', name: '[Sample book name]', picture: { src: sampleBook, alt: 'Sample book of colour palette swatches' } },
-  { kind: 'Connected products', name: '[Collection name]', picture: { src: qrTag, alt: 'Hang tag with a printed QR code' } },
-]
+/** Four of the creative collections on the Inspiration page. */
+const collections = ['celestial', 'myth-of-stone', 'ajrakh', 'season-of-ember']
+  .map((slug) => allCollections.find((c) => c.slug === slug))
+  .filter((c) => !!c)
 
 export default function Home() {
   useTitle('')
@@ -35,21 +32,30 @@ export default function Home() {
       <HeroSlider />
 
       {/* Brands we work with, moving */}
-      <section aria-labelledby="brands-title" className="border-y border-gold-soft pt-6 pb-8">
-        <p id="brands-title" className="text-center text-[12px] font-normal uppercase tracking-[0.22em] text-navy">
-          Brands we work with
-        </p>
-        <Marquee duration={45} className="mt-5" itemClass="flex h-[48px] items-center px-10 md:px-14">
+      <section aria-labelledby="brands-title" className="relative border-y border-gold-soft bg-white/45 pt-10 pb-12">
+        <div className="wrap mb-8 flex flex-col items-center gap-2 text-center">
+          <p className="eyebrow">Brands we work with</p>
+          <h2 id="brands-title" className="font-serif text-[clamp(26px,2.6vw,36px)] font-light leading-tight text-navy">
+            Trusted by leading fashion brands.
+          </h2>
+        </div>
+        <Marquee duration={55} itemClass="flex h-[92px] items-center">
           {brands.map((b) => (
-            <img
-              key={b.name}
-              src={b.logo}
-              alt={b.name}
-              draggable={false}
-              loading="lazy"
-              className="block w-auto max-w-none select-none opacity-85 transition-opacity duration-300 hover:opacity-100"
-              style={{ height: b.h }}
-            />
+            <span key={b.name} className="flex items-center">
+              <span className="group grid h-[92px] place-items-center px-10 md:px-16">
+                <img
+                  src={b.logo}
+                  alt={b.name}
+                  draggable={false}
+                  loading="lazy"
+                  className="block w-auto max-w-none select-none transition-transform duration-500 ease-silk group-hover:scale-110"
+                  style={{ height: b.h }}
+                />
+              </span>
+              <span aria-hidden="true" className="text-[14px] text-gold">
+                ✦
+              </span>
+            </span>
           ))}
         </Marquee>
       </section>
@@ -125,55 +131,28 @@ export default function Home() {
       {/* See it being made: production line with products drifting off it */}
       <FactoryLine />
 
-      {/* Label designer */}
+      {/* Design it yourself: a short invitation to the designer page */}
+      <DesignTeaser />
+
+      {/* Global manufacturing preview */}
       <section className="bg-sand">
         <div className="wrap section flex flex-col gap-12">
           <SectionHead
-            eyebrow="Label designer"
-            title="See your label before you order it."
-            intro="Delivering innovative, sustainable and high-quality solutions trusted by major retailers across the UK and Europe. Try your brand name on a label, tag or patch, then send the design to us."
+            eyebrow="Global manufacturing"
+            title={
+              <>
+                Global reach. <em>Local expertise.</em>
+              </>
+            }
+            intro={`Headquarters in the United Kingdom, international offices in Sri Lanka, Spain and Australia, and manufacturing across ${networkStats.manufacturing} countries, with our own facilities in Bangladesh and Pakistan coming soon.`}
             action={
-              <ButtonLink to="/design-your-label" variant="line" arrow>
-                Open the full designer
+              <ButtonLink to="/global-manufacturing" variant="line" arrow>
+                Our global network
               </ButtonLink>
             }
           />
           <div data-reveal>
-            <LabelDesigner />
-          </div>
-        </div>
-      </section>
-
-      {/* Global manufacturing preview */}
-      <section className="relative overflow-hidden bg-navy text-cream">
-        <div className="wrap section grid items-center gap-14 lg:grid-cols-[minmax(0,0.85fr)_minmax(0,1.15fr)]">
-          <div className="flex flex-col gap-7">
-            <p className="eyebrow eyebrow-light" data-reveal>
-              Global manufacturing
-            </p>
-            <h2 className="title !text-cream" data-reveal>
-              Global reach. <em>Local expertise.</em>
-            </h2>
-            <p className="lead !text-mist" data-reveal>
-              Our own manufacturing facilities and strategic manufacturing partners support international brands, retailers and garment manufacturers across key apparel sourcing destinations.
-            </p>
-            <ul className="grid gap-3 text-mist" data-reveal-group>
-              {['Headquarters in the United Kingdom', 'International offices in Sri Lanka, Spain and Australia', `Manufacturing across ${networkStats.manufacturing} countries`].map((t) => (
-                <li key={t} className="flex gap-3">
-                  <span aria-hidden="true" className="mt-[11px] h-px w-5 shrink-0 bg-gold" />
-                  {t}
-                </li>
-              ))}
-            </ul>
-            <div data-reveal>
-              <ButtonLink to="/global-manufacturing" variant="light" arrow>
-                Our global network
-              </ButtonLink>
-            </div>
-          </div>
-          <div className="flex flex-col gap-5" data-reveal>
             <WorldMap />
-            <MapLegend />
           </div>
         </div>
       </section>
@@ -196,11 +175,12 @@ export default function Home() {
         />
         <ul className="grid gap-6 sm:grid-cols-2 lg:grid-cols-4" data-reveal-group>
           {collections.map((c) => (
-            <li key={c.kind}>
-              <Link to="/inspiration#collections" className="group block">
-                <Media picture={c.picture} compact className="aspect-[3/4]" imgClassName="transition-transform duration-[900ms] ease-silk group-hover:scale-[1.05]" />
-                <p className="mt-4 text-[12px] uppercase tracking-[0.18em] text-muted">{c.kind}</p>
+            <li key={c.slug}>
+              <Link to={`/inspiration/${c.slug}`} className="group block">
+                <Media picture={{ src: photo(c.hero ?? c.cover), alt: `${c.name} collection` }} compact className="aspect-[3/4]" imgClassName="transition-transform duration-[900ms] ease-silk group-hover:scale-[1.05]" />
+                <p className="mt-4 text-[12px] uppercase tracking-[0.18em] text-muted">Creative collection</p>
                 <h3 className="mt-1 font-serif text-[28px] font-normal text-ink transition-colors group-hover:text-navy">{c.name}</h3>
+                <p className="mt-1 text-[15px] text-muted">{c.line}</p>
               </Link>
             </li>
           ))}
@@ -261,6 +241,40 @@ export default function Home() {
             </div>
           </article>
         ))}
+      </section>
+
+      {/* Certifications */}
+      <section className="pb-[clamp(80px,10vw,128px)]">
+        <Rail
+          label="Certifications"
+          speed={28}
+          itemClass="w-[200px] sm:w-[220px]"
+          head={
+            <SectionHead
+              eyebrow="Quality & compliance"
+              title="Certifications."
+              action={
+                <ButtonLink to="/quality-compliance#certifications" variant="line" arrow>
+                  All certifications
+                </ButtonLink>
+              }
+            />
+          }
+        >
+          {certificates.map((c) => (
+            <Link
+              key={c.id}
+              to="/quality-compliance#certifications"
+              draggable={false}
+              className="group flex h-full flex-col items-center gap-4 border border-gold-soft bg-white/55 px-4 pt-7 pb-6 text-center transition-colors duration-500 hover:border-gold hover:bg-white"
+            >
+              <span className="transition-transform duration-700 ease-silk group-hover:scale-105">
+                <CertSeal cert={c} size="md" />
+              </span>
+              <span className="text-[13px] font-medium leading-snug text-ink">{c.name}</span>
+            </Link>
+          ))}
+        </Rail>
       </section>
 
       <CtaBand />

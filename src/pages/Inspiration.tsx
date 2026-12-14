@@ -1,84 +1,37 @@
-import { ArrowRight, BookOpen, Layers, Palette, QrCode, Sparkles, Wand2 } from 'lucide-react'
-import { useState } from 'react'
+import { ArrowRight, BookOpen, Frame, Store } from 'lucide-react'
 import { Link } from 'react-router'
-import bespoke from '../assets/images/bespoke-design.jpg'
-import creativeCollections from '../assets/images/creative-collections.jpg'
-import embossedTag from '../assets/images/embossed-a-hang-tag.jpg'
-import foilTagDark from '../assets/images/foil-hang-tag-red-dark.jpg'
-import hangTag from '../assets/images/hang-tag.jpg'
-import flatLay from '../assets/images/inspiration-flat-lay.jpg'
-import collar from '../assets/images/label-collar.jpg'
-import jacket from '../assets/images/label-jacket.jpg'
-import materialsPhoto from '../assets/images/materials-finishes.jpg'
-import packagingCompliance from '../assets/images/packaging-compliance.jpg'
-import boxes from '../assets/images/packaging-boxes.jpg'
-import qrTag from '../assets/images/qr-hang-tag.jpg'
-import recycled from '../assets/images/recycled-materials.jpg'
-import sustainableTrims from '../assets/images/sustainable-trims.jpg'
-import sampleBook from '../assets/images/trend-sample-book.jpg'
-import trimsBranded from '../assets/images/trims-branded.jpg'
+import { LinkCards, Slides } from '../components/doc/DocBody'
 import { ButtonLink } from '../components/ui/Button'
 import { CtaBand } from '../components/ui/CtaBand'
-import { Media } from '../components/ui/Media'
 import { PageHero } from '../components/ui/PageHero'
 import { SectionHead } from '../components/ui/SectionHead'
-import { Steps } from '../components/ui/Steps'
-import type { Picture } from '../data/products'
+import { collections, getDoc, photo, type DocImage } from '../data/pages'
+import { solutions } from '../data/solutions'
 import { useTitle } from '../lib/useTitle'
 
 /*
- * Inspiration, following section 06 of the approved copy. Use AIDMA-owned or authorised partner imagery
- * and catalogues only; collection and sample book names in [brackets] are placeholders.
+ * Inspiration, laid out like jfzlp.com/solutions/inspiration (content adapted with JFZ's permission):
+ * creative partner intro, creative & custom solutions, the twelve creative collections, showrooms & exhibitions.
  */
 
-const sampleBookLink = '/contact?type=samples&subject=Sample%20book#enquiry'
-const projectLink = '/contact?type=product&subject=New%20project#enquiry'
+const visitLink = '/contact?type=samples&subject=Showroom%20visit#enquiry'
+const trendBookLink = '/contact?type=samples&subject=Trend%20book#enquiry'
 
-const sections = [
-  { id: 'collections', icon: Layers, title: 'Creative Collections' },
-  { id: 'materials', icon: Palette, title: 'Materials & Finishes' },
-  { id: 'sample-books', icon: BookOpen, title: 'Trend & Sample Books' },
-  { id: 'connected', icon: QrCode, title: 'Connected Product Inspiration' },
-  { id: 'bespoke', icon: Wand2, title: 'Bespoke Design & Development' },
-]
-
-type Kind = 'Labels' | 'Hangtags' | 'Trims' | 'Packaging'
-type Look = { title: string; kind: Kind; picture: Picture; tall?: boolean }
-const gallery: Look[] = [
-  { title: 'Ivory satin brand label', kind: 'Labels', picture: { src: collar, alt: 'Satin AIDMA label in a shirt collar' }, tall: true },
-  { title: 'Gold foil on soft white board', kind: 'Hangtags', picture: { src: hangTag, alt: 'Gold foil hang tag on a rust jumper', position: '50% 55%' } },
-  { title: 'Ribbed kraft boxes', kind: 'Packaging', picture: { src: boxes, alt: 'Branded kraft boxes', position: '30% 40%' }, tall: true },
-  { title: 'Woven label on wool', kind: 'Labels', picture: { src: jacket, alt: 'Woven label inside a wool jacket', position: '50% 40%' } },
-  { title: 'Branded patches', kind: 'Trims', picture: { src: trimsBranded, alt: 'Leather, woven and embossed AIDMA patches', position: '8% 50%' } },
-  { title: 'Blind embossed tag', kind: 'Hangtags', picture: { src: embossedTag, alt: 'Ivory hang tag with a blind embossed A', position: '45% 50%' }, tall: true },
-  { title: 'Navy gift bag and box', kind: 'Packaging', picture: { src: packagingCompliance, alt: 'Navy gift bag with ribbon beside a packaging specification sheet', position: '25% 50%' } },
-  { title: 'Coordinated tag and ribbon', kind: 'Hangtags', picture: { src: creativeCollections, alt: 'Coordinated tags, woven label, navy ribbon and gift box', position: '50% 50%' }, tall: true },
-  { title: 'Kraft tags and cotton cord', kind: 'Trims', picture: { src: sustainableTrims, alt: 'Kraft and uncoated tags with cotton cord and woven tape', position: '45% 50%' } },
-  { title: 'Recycled yarn labels', kind: 'Labels', picture: { src: recycled, alt: 'Navy and ivory labels with recycled fibre and yarn cones', position: '35% 50%' } },
-]
-
-/* Each finish zooms the materials photo into the swatch that shows it (x% y% of the photo). */
-const finishes = [
-  { name: 'Woven textures', text: 'Damask, satin and taffeta weaves, from fine detail to soft, natural sheen.', focus: '22% 22%' },
-  { name: 'Speciality papers', text: 'Textured, laid and coloured boards that change how a tag feels in the hand.', focus: '18% 52%' },
-  { name: 'Embossing', text: 'A raised or pressed mark with no ink at all: quiet, tactile and elegant.', focus: '66% 42%' },
-  { name: 'Foil', text: 'Metallic foil pressed with heat: gold, silver, champagne or copper.', focus: '58% 86%' },
-  { name: 'Tactile patches', text: 'Leather, rubber and silicone details that add texture and depth.', focus: '14% 86%' },
-  { name: 'Alternative materials', text: 'New and responsible materials, explored for the right application.', focus: '' },
-]
-
-const books: { name: string; note: string; picture: Picture }[] = [
-  { name: '[Sample book name]', note: 'Woven and printed labels', picture: { src: recycled, alt: 'Woven and printed label samples', position: '30% 50%' } },
-  { name: '[Sample book name]', note: 'Hangtags, papers and finishes', picture: { src: foilTagDark, alt: 'Gold foil hang tag on a rust jumper', position: '50% 50%' } },
-  { name: '[Sample book name]', note: 'Colour palettes and design directions', picture: { src: sampleBook, alt: 'Open sample book of colour palette swatches', position: '50% 50%' } },
+const offers = [
+  { icon: BookOpen, title: 'Trend Books', text: 'Seasonal colour, material and design stories from our creative team.', to: trendBookLink, cta: 'Request a trend book' },
+  { icon: Store, title: 'Showrooms', text: 'Labels, tags, trims and packaging side by side, to see and touch.', to: '#showrooms', cta: 'Visit a showroom' },
+  { icon: Frame, title: 'Exhibitions', text: 'Curated collections presented at our exhibitions and trade events.', to: '#showrooms', cta: 'See our exhibitions' },
 ]
 
 export default function Inspiration() {
   useTitle('Inspiration')
-  const [finish, setFinish] = useState(0)
-  const [filter, setFilter] = useState<'All' | Kind>('All')
-  const current = finishes[finish]
-  const looks = gallery.filter((g) => filter === 'All' || g.kind === filter)
+  const hub = getDoc('inspiration', 'hub')
+  const block = (title: string) => hub?.blocks?.find((b) => b.title === title)
+  const custom = block('Creative & Custom Solutions')
+  const rooms = block('Showrooms & Exhibitions')
+  // The showroom photos once each, the first as the large slide.
+  const roomPhotos = (rooms?.images ?? []).filter((im, i, all) => all.findIndex((x) => x.src === im.src) === i)
+  const explore = solutions.filter((s) => s.slug === 'digital-product-passport' || s.slug === 'rfid-360')
 
   return (
     <>
@@ -86,274 +39,173 @@ export default function Inspiration() {
         eyebrow="Inspiration"
         title={
           <>
-            From imagination <em>to brand identity.</em>
+            Find your <em>inspiration.</em>
           </>
         }
-        intro="Every detail tells a story. We bring together creative thinking, material exploration and manufacturing expertise to help brands express their identity through distinctive labels, trims and packaging."
+        intro="Trend books, showrooms and creative collections: where your next label, tag or package begins."
         trail={[{ label: 'Inspiration' }]}
-        picture={{ src: flatLay, alt: 'Flat lay of hang tags, labels, ribbon and a gift box on travertine', position: '50% 45%' }}
+        picture={{ src: photo(hub?.hero), alt: 'Creative collection of hang tags and labels' }}
         actions={
           <>
             <ButtonLink to="#collections" arrow>
-              Explore collections
+              Explore the collections
             </ButtonLink>
-            <ButtonLink to={sampleBookLink} variant="line">
-              Request a sample book
+            <ButtonLink to={visitLink} variant="line">
+              Book a showroom visit
             </ButtonLink>
           </>
         }
       />
 
-      {/* Introduction and section index */}
-      <section className="wrap section">
-        <p className="max-w-[1080px] font-serif text-[clamp(28px,3.6vw,46px)] font-light leading-[1.16] text-navy" data-reveal>
-          Discover fresh ideas for your next collection, from understated textures and refined finishes to bold graphics and <em>intelligent product identification.</em>
-        </p>
-        <p className="lead mt-8 max-w-[720px]" data-reveal>
-          We work with customers and our manufacturing partners to develop concepts that suit the brand, the product and its commercial requirements.
-        </p>
-        <ul className="mt-14 grid gap-px border border-gold-soft bg-gold-soft sm:grid-cols-2 lg:grid-cols-5" data-reveal-group>
-          {sections.map((s, i) => (
-            <li key={s.id} className="bg-cream">
-              <Link to={`#${s.id}`} className="group flex h-full flex-col gap-6 p-6 transition-colors duration-500 hover:bg-sand">
-                <span className="flex items-center justify-between">
-                  <s.icon size={22} strokeWidth={1.25} className="text-gold" aria-hidden="true" />
-                  <span className="font-serif text-[16px] text-gold">{String(i + 1).padStart(2, '0')}</span>
-                </span>
-                <span className="mt-auto font-serif text-[23px] leading-tight text-navy">{s.title}</span>
-                <ArrowRight size={16} strokeWidth={1.5} className="text-crimson transition-transform duration-500 ease-silk group-hover:translate-x-1.5" aria-hidden="true" />
-              </Link>
-            </li>
-          ))}
-        </ul>
+      {/* A creative partner */}
+      <section className="wrap section flex flex-col gap-16">
+        <div className="grid items-center gap-12 lg:grid-cols-[minmax(0,1.1fr)_minmax(0,1fr)] lg:gap-20">
+          <div className="flex flex-col gap-6">
+            <p className="eyebrow" data-reveal>
+              A creative partner
+            </p>
+            <p className="font-serif text-[clamp(26px,2.6vw,36px)] font-light leading-snug text-navy" data-reveal>
+              {hub?.intro.paras?.[0]}
+            </p>
+          </div>
+          <div data-wipe className="aspect-[4/3] overflow-hidden">
+            <img src={photo('jfz-photo-hang-tag-03-1024x765.webp')} alt="Printed hang tag with a shaped header card on a navy garment" className="h-full w-full object-cover" loading="lazy" />
+          </div>
+        </div>
+        {hub?.intro.links?.length ? <LinkCards links={hub.intro.links} /> : null}
       </section>
 
-      {/* 01 Creative Collections: photo-led gallery */}
-      <section id="collections" className="scroll-mt-24 bg-sand">
-        <div className="wrap section">
-          <SectionHead
-            eyebrow="Creative collections"
-            title={
-              <>
-                Concepts that work <em>together.</em>
-              </>
-            }
-            intro="Explore coordinated labelling, hangtag, trim and packaging concepts for different fashion categories, seasons and brand aesthetics."
-            action={
-              <div className="flex flex-wrap gap-2" role="group" aria-label="Filter the gallery">
-                {(['All', 'Labels', 'Hangtags', 'Trims', 'Packaging'] as const).map((f) => (
-                  <button
-                    key={f}
-                    type="button"
-                    aria-pressed={filter === f}
-                    onClick={() => setFilter(f)}
-                    className={`border px-4 py-2 text-[12px] uppercase tracking-[0.14em] transition-colors duration-300 ${
-                      filter === f ? 'border-navy bg-navy text-cream' : 'border-gold-soft text-muted hover:border-navy hover:text-navy'
-                    }`}
-                  >
-                    {f}
-                  </button>
-                ))}
-              </div>
-            }
-            className="mb-12"
-          />
-          <ul key={filter} className="columns-1 gap-5 sm:columns-2 lg:columns-3">
-            {looks.map((g, i) => (
-              <li key={g.title} className="group mb-5 break-inside-avoid" style={{ animation: `rise 0.7s var(--ease-silk) ${i * 0.06}s both` }}>
-                <figure className="relative overflow-hidden">
-                  <Media picture={g.picture} compact className={g.tall ? 'aspect-[3/4]' : 'aspect-[4/3]'} imgClassName="transition-transform duration-[1000ms] ease-silk group-hover:scale-[1.06]" />
-                  <figcaption className="absolute inset-x-0 bottom-0 flex items-end justify-between gap-4 bg-gradient-to-t from-navy-deep/85 to-transparent p-5 pt-14 text-cream">
-                    <span>
-                      <span className="block text-[11px] uppercase tracking-[0.18em] text-gold-soft">{g.kind}</span>
-                      <span className="font-serif text-[24px] leading-tight">{g.title}</span>
-                    </span>
-                    <Link
-                      to={`/contact?type=product&subject=${encodeURIComponent(`Inspiration: ${g.title}`)}#enquiry`}
-                      className="shrink-0 translate-y-1 border border-cream/60 px-3 py-1.5 text-[11px] uppercase tracking-[0.14em] opacity-0 transition-all duration-500 ease-silk hover:bg-cream hover:text-navy focus-visible:translate-y-0 focus-visible:opacity-100 group-hover:translate-y-0 group-hover:opacity-100"
-                    >
-                      Enquire
-                    </Link>
-                  </figcaption>
-                </figure>
-              </li>
-            ))}
-          </ul>
-        </div>
-      </section>
-
-      {/* 02 Materials & Finishes: hover a finish to preview it */}
-      <section id="materials" className="wrap section grid scroll-mt-24 gap-14 lg:grid-cols-[minmax(0,1.1fr)_minmax(0,1fr)] lg:gap-20">
-        <div>
-          <SectionHead
-            eyebrow="Materials & finishes"
-            title={
-              <>
-                The finish people <em>remember.</em>
-              </>
-            }
-            intro="Discover possibilities in woven textures, speciality papers, embossing, foil, tactile patches and alternative materials."
-            className="mb-10"
-          />
-          <ul className="border-t border-gold-soft" data-reveal>
-            {finishes.map((f, i) => (
-              <li key={f.name} className="border-b border-gold-soft">
-                <button
-                  type="button"
-                  onMouseEnter={() => setFinish(i)}
-                  onFocus={() => setFinish(i)}
-                  onClick={() => setFinish(i)}
-                  aria-pressed={finish === i}
-                  className="group flex w-full items-baseline gap-6 py-5 text-left"
-                >
-                  <span className={`font-serif text-[16px] transition-colors ${finish === i ? 'text-red' : 'text-gold'}`}>{String(i + 1).padStart(2, '0')}</span>
-                  <span
-                    className={`font-serif text-[clamp(26px,2.8vw,36px)] font-light leading-tight transition-all duration-500 ease-silk ${
-                      finish === i ? 'translate-x-3 text-navy ' : 'text-ink group-hover:translate-x-2'
-                    }`}
-                  >
-                    {f.name}
-                  </span>
-                </button>
-              </li>
-            ))}
-          </ul>
-        </div>
-        <div className="lg:sticky lg:top-32 lg:self-start" data-reveal>
-          <div className="relative aspect-[4/5] overflow-hidden bg-oat">
-            <img
-              src={materialsPhoto}
-              alt="Swatches of woven damask, speciality paper, embossed board, gold foil and leather"
-              loading="lazy"
-              decoding="async"
-              className="block h-full w-full object-cover transition-transform duration-[1100ms] ease-silk motion-reduce:transition-none"
-              style={{ transformOrigin: current.focus || '50% 50%', transform: current.focus ? 'scale(1.9)' : 'scale(1)' }}
+      {/* Creative & custom solutions */}
+      <section className="principles relative isolate overflow-hidden">
+        <div className="wrap section grid gap-14 lg:grid-cols-[minmax(0,1fr)_minmax(0,1.2fr)] lg:gap-20">
+          <div className="flex flex-col gap-6">
+            <SectionHead
+              eyebrow="Creative & custom solutions"
+              title={
+                <>
+                  Beautiful, and <em>intelligent.</em>
+                </>
+              }
             />
-            <span aria-hidden="true" className="pointer-events-none absolute inset-4 border border-cream/50" />
+            <div className="flex flex-col gap-4 text-body" data-reveal>
+              {custom?.paras?.map((p) => (
+                <p key={p}>{p}</p>
+              ))}
+            </div>
           </div>
-          <div key={finish} className="mt-6 animate-rise">
-            <p className="font-serif text-[28px] text-navy">{current.name}</p>
-            <p className="mt-2 text-body">{current.text}</p>
-          </div>
+          <ul className="flex flex-col gap-4 self-center" data-reveal-group>
+            {offers.map((o, i) => (
+              <li key={o.title}>
+                <Link to={o.to} className="group flex items-center gap-6 border border-gold-soft bg-cream/80 p-6 transition-colors duration-500 hover:border-gold hover:bg-white">
+                  <span className="grid size-14 shrink-0 place-items-center rounded-full border border-gold text-crimson">
+                    <o.icon size={22} strokeWidth={1.25} aria-hidden="true" />
+                  </span>
+                  <span className="flex min-w-0 flex-1 flex-col gap-1">
+                    <span className="flex items-baseline gap-3">
+                      <span className="font-serif text-[16px] text-gold">{String(i + 1).padStart(2, '0')}</span>
+                      <span className="font-serif text-[26px] leading-tight text-navy">{o.title}</span>
+                    </span>
+                    <span className="text-[15px] text-body">{o.text}</span>
+                    <span className="mt-1 text-[12px] uppercase tracking-[0.16em] text-crimson">{o.cta}</span>
+                  </span>
+                  <ArrowRight size={18} strokeWidth={1.25} className="shrink-0 text-gold transition-transform duration-300 group-hover:translate-x-1" aria-hidden="true" />
+                </Link>
+              </li>
+            ))}
+          </ul>
         </div>
       </section>
 
-      {/* 03 Trend & Sample Books */}
-      <section id="sample-books" className="wrap section scroll-mt-24">
+      {/* The twelve creative collections */}
+      <section id="collections" className="wrap section scroll-mt-24">
         <SectionHead
-          eyebrow="Trend & sample books"
+          eyebrow="Creative collections"
           title={
             <>
-              Palettes, directions <em>and samples to hold.</em>
+              Concepts that work <em>together.</em>
             </>
           }
-          intro="Explore curated colour palettes, design directions and sample collections to inspire your next product development."
-          action={
-            <ButtonLink to={sampleBookLink} variant="line" arrow>
-              Request a sample book
-            </ButtonLink>
-          }
+          intro="Explore coordinated labelling, hangtag, trim and packaging concepts for different fashion categories, seasons and brand aesthetics. Open a collection to see its samples, colours and materials."
           className="mb-14"
         />
-        <ul className="grid gap-6 md:grid-cols-3" data-reveal-group>
-          {books.map((b, i) => (
-            <li key={i}>
-              <Link to={sampleBookLink} className="group block">
-                <div className="relative aspect-[4/5] overflow-hidden">
-                  <Media picture={b.picture} compact className="h-full w-full" imgClassName="transition-transform duration-[900ms] ease-silk group-hover:scale-[1.05]" />
-                  <span aria-hidden="true" className="absolute inset-y-6 left-6 w-px bg-gold/60" />
-                </div>
-                <p className="mt-4 text-[12px] uppercase tracking-[0.18em] text-muted">{b.note}</p>
-                <h3 className="mt-1 font-serif text-[28px] font-normal text-ink transition-colors group-hover:text-navy">{b.name}</h3>
+        {/* The collections in card view, as on jfzlp.com: photo, number, name and line; each card opens its collection. */}
+        <ol className="grid gap-6 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4" data-reveal-group>
+          {collections.map((c, i) => (
+            <li key={c.slug}>
+              <Link
+                to={`/inspiration/${c.slug}`}
+                className="group flex h-full flex-col border border-gold-soft bg-white/50 transition-[border-color,box-shadow,transform] duration-500 ease-silk hover:-translate-y-1 hover:border-gold hover:shadow-[0_18px_40px_-24px_rgba(31,28,25,0.45)]"
+              >
+                <span className="relative block aspect-[4/3] overflow-hidden bg-oat">
+                  {c.cover && (
+                    <img src={photo(c.cover)} alt={`${c.name} collection samples`} loading="lazy" className="h-full w-full object-cover transition-transform duration-[900ms] ease-silk group-hover:scale-[1.06]" />
+                  )}
+                </span>
+                <span className="flex flex-1 flex-col gap-2 p-6">
+                  <span className="font-serif text-[18px] text-gold transition-colors duration-300 group-hover:text-crimson">{String(i + 1).padStart(2, '0')}</span>
+                  <span className="font-serif text-[25px] leading-tight text-navy">{c.name}</span>
+                  <span className="text-[15px] leading-relaxed text-muted">{c.line}</span>
+                  <span className="mt-auto flex items-center gap-2 pt-4 text-[12px] uppercase tracking-[0.16em] text-navy">
+                    View collection
+                    <ArrowRight size={14} strokeWidth={1.5} className="text-gold transition-transform duration-300 group-hover:translate-x-1" aria-hidden="true" />
+                  </span>
+                </span>
+              </Link>
+            </li>
+          ))}
+        </ol>
+      </section>
+
+      {/* Showrooms & exhibitions */}
+      <section id="showrooms" className="scroll-mt-24 bg-sand">
+        <div className="wrap section">
+          <div className="grid items-center gap-12 lg:grid-cols-[minmax(0,1fr)_minmax(0,1.5fr)] lg:gap-20">
+            <div className="flex flex-col gap-6">
+              <SectionHead eyebrow="Showrooms & exhibitions" title={rooms?.paras?.[0] ?? 'See, touch and compare.'} />
+              <p className="lead" data-reveal>
+                {rooms?.paras?.[1]}
+              </p>
+              <div data-reveal>
+                <ButtonLink to={visitLink} arrow>
+                  Book a showroom visit
+                </ButtonLink>
+              </div>
+            </div>
+            {roomPhotos.length ? (
+              <div data-reveal>
+                <Slides slides={roomPhotos.map((im): DocImage => ({ ...im, cap: im.cap ?? 'Showroom' }))} />
+              </div>
+            ) : null}
+          </div>
+        </div>
+      </section>
+
+      {/* Explore more */}
+      <section className="wrap section">
+        <SectionHead eyebrow="Explore more" title={<>Labels that <em>connect.</em></>} className="mb-12" />
+        <ul className="grid gap-6 md:grid-cols-2" data-reveal-group>
+          {explore.map((s) => (
+            <li key={s.slug}>
+              <Link to={`/innovation-technology/${s.slug}`} className="group relative block aspect-[16/9] overflow-hidden bg-oat">
+                {s.image && <img src={s.image} alt="" loading="lazy" className="h-full w-full object-cover transition-transform duration-[900ms] ease-silk group-hover:scale-[1.04]" />}
+                <span className="absolute inset-x-0 bottom-0 flex items-end justify-between gap-4 bg-gradient-to-t from-ink/80 via-ink/40 to-transparent p-7 pt-20 text-cream">
+                  <span className="flex flex-col gap-1">
+                    <span className="font-serif text-[30px] leading-tight">{s.name}</span>
+                    <span className="text-[15px] text-cream/85">{s.line}</span>
+                  </span>
+                  <ArrowRight size={20} strokeWidth={1.25} className="shrink-0 transition-transform duration-300 group-hover:translate-x-1" aria-hidden="true" />
+                </span>
               </Link>
             </li>
           ))}
         </ul>
-      </section>
-
-      {/* 04 Connected Product Inspiration */}
-      <section id="connected" className="scroll-mt-24 bg-navy text-cream">
-        <div className="wrap section grid items-center gap-14 lg:grid-cols-2 lg:gap-20">
-          <div className="flex flex-col gap-7">
-            <SectionHead
-              light
-              eyebrow="Connected product inspiration"
-              title={
-                <>
-                  Visual identity <em>with digital functionality.</em>
-                </>
-              }
-              intro="Discover how QR codes, RFID and traceability-ready designs can combine visual identity with digital functionality."
-            />
-            <div data-reveal>
-              <ButtonLink to="/innovation-technology" variant="light" arrow>
-                Innovation & technology
-              </ButtonLink>
-            </div>
-          </div>
-          <div className="flex flex-col gap-px">
-          <div data-wipe className="aspect-[16/11] overflow-hidden">
-            <Media picture={{ src: qrTag, alt: 'Ivory hang tag with a printed QR code beside a care label', position: '50% 42%' }} className="h-full w-full" />
-          </div>
-          <ul className="grid gap-px border border-navy-line bg-navy-line sm:grid-cols-3" data-reveal-group>
-            {[
-              { icon: QrCode, title: 'QR codes', text: 'Designed into the label or tag.' },
-              { icon: Sparkles, title: 'RFID', text: 'Intelligent tags and labels.' },
-              { icon: Layers, title: 'Traceability-ready', text: 'Ready for Digital Product Passports.' },
-            ].map(({ icon: Icon, title, text }) => (
-              <li key={title} className="bg-navy p-7">
-                <Icon size={22} strokeWidth={1.25} className="text-gold" aria-hidden="true" />
-                <p className="mt-5 font-serif text-[24px] leading-tight">{title}</p>
-                <p className="mt-1 text-[15px] text-mist">{text}</p>
-              </li>
-            ))}
-          </ul>
-          </div>
-        </div>
-      </section>
-
-      {/* 05 Bespoke Design & Development */}
-      <section id="bespoke" className="wrap section scroll-mt-24">
-        <div className="mb-16 grid items-center gap-12 lg:grid-cols-[minmax(0,1.15fr)_minmax(0,1fr)] lg:gap-20">
-          <div className="flex flex-col gap-8">
-            <SectionHead
-              eyebrow="Bespoke design & development"
-              title={
-                <>
-                  Your brief, <em>ready for production.</em>
-                </>
-              }
-              intro="Share your mood board, artwork or brief. Our team can help translate your ideas into samples and production-ready solutions."
-            />
-            <div data-reveal>
-              <ButtonLink to={projectLink} arrow>
-                Start your project
-              </ButtonLink>
-            </div>
-          </div>
-          <div data-wipe className="aspect-[5/4] overflow-hidden">
-            <Media picture={{ src: bespoke, alt: 'Designer moodboard with hang tag sketches and fabric swatches', position: '50% 40%' }} className="h-full w-full" />
-          </div>
-        </div>
-        <Steps
-          steps={[
-            { title: 'Share', text: 'Your mood board, artwork or brief.' },
-            { title: 'Develop', text: 'Concepts, materials and finishes explored with you.' },
-            { title: 'Sample', text: 'Samples made for your review and approval.' },
-            { title: 'Produce', text: 'Production-ready solutions, manufactured across our network.' },
-          ]}
-        />
       </section>
 
       <CtaBand
-        title={
-          <>
-            Your ideas. Our expertise. <em>Endless possibilities.</em>
-          </>
-        }
-        text="Tell us what you are working on and we will help bring it to life."
-        primary={{ label: 'Start your project', to: projectLink }}
-        secondary={{ label: 'Request a sample book', to: sampleBookLink }}
+        title={hub?.closing}
+        text="Tell us about your next collection and our creative team will bring ideas, materials and samples to the table."
+        primary={{ label: 'Start a project', to: '/contact?type=product&subject=New%20project#enquiry' }}
+        secondary={{ label: 'Request samples', to: '/contact?type=samples#enquiry' }}
       />
     </>
   )

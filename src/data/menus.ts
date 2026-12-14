@@ -4,17 +4,16 @@ import jacket from '../assets/images/label-jacket.jpg'
 import boxes from '../assets/images/packaging-boxes.jpg'
 import printedJacket from '../assets/images/printed-label-jacket.jpg'
 import printedCollar from '../assets/images/printed-label-shirt-collar.jpg'
-import qrTag from '../assets/images/qr-hang-tag.jpg'
 import sustainableTrims from '../assets/images/sustainable-trims.jpg'
 import trimsBranded from '../assets/images/trims-branded.jpg'
+import { photo } from './pages'
 import type { Picture } from './products'
 
 /**
  * Dropdown menus: "Products" (on Products & Solutions) and "Solutions" (on Innovation & Technology).
  * Each link has its own preview: the picture, title and line shown on the right while it is hovered.
  *
- * Several links share a page (e.g. the printing methods all open Printed Labels; Solutions links open
- * sections of the Innovation & Technology page). Change `to` if dedicated pages are added.
+ * Every link opens its own page: products under /products, solutions under /innovation-technology.
  */
 export type MenuLink = { label: string; to: string; text: string; picture: Picture }
 export type MenuColumn = { title: string; links: MenuLink[] }
@@ -51,39 +50,39 @@ export const productsMenu: Menu = {
         },
         {
           label: 'Care Labels',
-          to: '/products/printed-labels',
+          to: '/products/care-labels',
           text: 'Care, content and size details that stay readable wash after wash.',
           picture: { src: printedCollar, alt: 'Printed satin AIDMA label inside a shirt collar' },
         },
         {
           label: 'Rotary Printed',
-          to: '/products/printed-labels',
+          to: '/products/rotary-printed-labels',
           text: 'Fast, sharp printing on satin and nylon tapes for large runs.',
           picture: { src: printedJacket, alt: 'Printed AIDMA label inside a wool jacket', position: '50% 40%' },
         },
         {
           label: 'Screen Printed',
-          to: '/products/printed-labels',
+          to: '/products/screen-printed-labels',
           text: 'Rich, opaque colour on cotton and canvas tapes.',
-          picture: { alt: 'Screen printed cotton tape labels', tone: 'sand' },
+          picture: { src: photo('jfz-photo-cover-screen.webp'), alt: 'Screen printed labels', tone: 'sand' },
         },
         {
           label: 'Thermal Transfer',
-          to: '/products/printed-labels',
+          to: '/products/thermal-transfer-labels',
           text: 'Sizes, codes and batch numbers printed on demand.',
-          picture: { alt: 'Thermal transfer printed care labels', tone: 'oat' },
+          picture: { src: photo('jfz-cat-thermal-01.webp'), alt: 'Thermal transfer printed labels', tone: 'oat' },
         },
         {
           label: 'Heat Transfer',
           to: '/products/heat-transfers',
           text: 'Tagless labels pressed straight onto the fabric.',
-          picture: { alt: 'Heat transfer neck label', tone: 'taupe' },
+          picture: { src: photo('jfz-cat-heat-07.webp'), alt: 'Heat transfer neck label', tone: 'taupe' },
         },
         {
           label: 'Self-Adhesive',
           to: '/products/self-adhesive-labels',
           text: 'Barcode, size and price stickers supplied on the roll.',
-          picture: { alt: 'Self-adhesive barcode stickers on a roll', tone: 'stone' },
+          picture: { src: photo('jfz-cat-cover-adhesive.webp'), alt: 'Self-adhesive labels', tone: 'stone' },
         },
       ],
     },
@@ -98,9 +97,9 @@ export const productsMenu: Menu = {
         },
         {
           label: 'Price Tickets',
-          to: '/products/hangtags-and-swing-tickets',
+          to: '/products/price-tickets',
           text: 'Accurate variable data, printed to retailer templates.',
-          picture: { src: qrTag, alt: 'Swing ticket printed with a QR code', position: '50% 42%' },
+          picture: { src: photo('jfz-cat-price-ticket-04.webp'), alt: 'Variable data price tickets' },
         },
       ],
     },
@@ -115,9 +114,9 @@ export const productsMenu: Menu = {
         },
         {
           label: 'Silicone Patches',
-          to: '/products/leather-and-rubber-labels',
+          to: '/products/silicone-patches',
           text: 'Soft, raised badges in colours matched to your brand.',
-          picture: { src: trimsBranded, alt: 'Embossed and moulded AIDMA patches', position: '88% 50%' },
+          picture: { src: photo('jfz-silicone-patches.webp'), alt: 'Silicone patches' },
         },
       ],
     },
@@ -158,15 +157,15 @@ export const solutionsMenu: Menu = {
       links: [
         {
           label: 'Passport Overview',
-          to: '/innovation-technology#dpp',
+          to: '/innovation-technology/digital-product-passport',
           text: 'What a Digital Product Passport is and how to prepare for it.',
-          picture: { src: qrTag, alt: 'Hang tag with a QR code for a Digital Product Passport', position: '50% 42%' },
+          picture: { src: photo('solutions-dpp-2.webp'), alt: 'Digital Product Passport labels' },
         },
         {
           label: 'Labels & Specifications',
-          to: '/innovation-technology#dpp-labels',
+          to: '/innovation-technology/digital-product-passport#choose-your-passport-label',
           text: 'QR, NFC and RFID carriers that link each item to its passport.',
-          picture: { alt: 'Woven label with a printed QR code', tone: 'oat' },
+          picture: { src: photo('jfz-photo-passport-set-1024x828.webp'), alt: 'The passport label range' },
         },
       ],
     },
@@ -175,27 +174,27 @@ export const solutionsMenu: Menu = {
       links: [
         {
           label: 'RFID Overview',
-          to: '/innovation-technology#rfid',
-          text: 'Faster stock counts and dispatch with RFID source tagging.',
-          picture: { alt: 'RFID inlay inside a care label', tone: 'navy' },
+          to: '/innovation-technology/rfid-360',
+          text: 'Labels, hardware and software from one partner.',
+          picture: { src: photo('rfid-banner.webp'), alt: 'RFID 360°', tone: 'navy' },
         },
         {
           label: 'RFID Labels & Tags',
-          to: '/innovation-technology#rfid-labels',
+          to: '/innovation-technology/rfid-labels',
           text: 'Encoded tickets, care labels and hang tags to retailer standards.',
-          picture: { alt: 'RFID inlay on a hang tag', tone: 'stone' },
+          picture: { src: photo('solutions-rfid-label-1.webp') ?? photo('jfz-photo-care-06.webp'), alt: 'RFID labels and tags', tone: 'stone' },
         },
         {
           label: 'RFID Hardware',
-          to: '/innovation-technology#rfid-hardware',
+          to: '/innovation-technology/rfid-hardware',
           text: 'Printers, encoders and readers for your warehouse and stores.',
-          picture: { alt: 'Handheld RFID reader', tone: 'taupe' },
+          picture: { src: photo('trims.webp'), alt: 'RFID hardware', tone: 'taupe' },
         },
         {
           label: 'RFID Software',
-          to: '/innovation-technology#rfid-software',
+          to: '/innovation-technology/rfid-software',
           text: 'Encoding, verification and stock visibility tools.',
-          picture: { alt: 'Stock visibility dashboard', tone: 'navy' },
+          picture: { src: photo('solutions-dpp-1.webp'), alt: 'RFID software', tone: 'navy' },
         },
       ],
     },
@@ -204,15 +203,15 @@ export const solutionsMenu: Menu = {
       links: [
         {
           label: 'NFC Labels & Patches',
-          to: '/innovation-technology#nfc',
+          to: '/innovation-technology/nfc',
           text: 'Tap-to-read labels for authenticity and product stories.',
-          picture: { alt: 'NFC label being scanned by a phone', tone: 'oat' },
+          picture: { src: photo('jfz-photo-patch-07-1024x1024.webp'), alt: 'NFC patches', tone: 'oat' },
         },
         {
           label: 'Guides',
-          to: '/innovation-technology#guides',
+          to: '/innovation-technology/guides',
           text: 'Answers on RFID, NFC and passport requirements.',
-          picture: { alt: 'Smart label guide', tone: 'sand' },
+          picture: { src: photo('jfz-photo-care-08.webp'), alt: 'Guides', tone: 'sand' },
         },
       ],
     },

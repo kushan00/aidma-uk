@@ -1,5 +1,6 @@
-import { Barcode, Check, FlaskConical, LayoutDashboard, Nfc, QrCode, Radio, ScanLine, Smartphone, Tags } from 'lucide-react'
+import { ArrowRight, Barcode, Check, FlaskConical, LayoutDashboard, Nfc, QrCode, Radio, ScanLine, Smartphone, Tags } from 'lucide-react'
 import { Fragment } from 'react'
+import { Link } from 'react-router'
 import materialsPhoto from '../assets/images/materials-finishes.jpg'
 import printedJacket from '../assets/images/printed-label-jacket.jpg'
 import qrTag from '../assets/images/qr-hang-tag.jpg'
@@ -9,6 +10,8 @@ import { Faq } from '../components/ui/Faq'
 import { Media } from '../components/ui/Media'
 import { PageHero } from '../components/ui/PageHero'
 import { SectionHead } from '../components/ui/SectionHead'
+import { photo } from '../data/pages'
+import { solutions } from '../data/solutions'
 import { useTitle } from '../lib/useTitle'
 
 const digitalEnquiry = '/contact?type=product&subject=Digital%20labelling#enquiry'
@@ -28,7 +31,7 @@ const technologies = [
     title: 'RFID technology',
     text: 'Intelligent tags and labels to support product identification, stock visibility and inventory management.',
     points: ['RFID labels and tags', 'Product identification', 'Stock visibility', 'Inventory management'],
-    picture: { alt: 'RFID inlay inside a care label', tone: 'navy' as const },
+    picture: { src: photo('solutions-rfid-label-1.webp'), alt: 'RFID labels and tags', tone: 'navy' as const },
   },
   {
     id: 'variable-data',
@@ -67,15 +70,49 @@ export default function Innovation() {
             <ButtonLink to={digitalEnquiry} arrow>
               Discuss digital labelling
             </ButtonLink>
-            <ButtonLink to="#dpp" variant="line">
+            <ButtonLink to="/innovation-technology/digital-product-passport" variant="line">
               Digital Product Passport
             </ButtonLink>
           </>
         }
       />
 
-      {/* Technologies */}
+      {/* Every solution has its own page */}
       <section className="wrap section">
+        <SectionHead
+          eyebrow="Our solutions"
+          title={
+            <>
+              Labels that <em>connect.</em>
+            </>
+          }
+          intro="From Digital Product Passports to a complete RFID programme: choose a solution to see how it works."
+          className="mb-14"
+        />
+        <ul className="grid gap-6 sm:grid-cols-2 lg:grid-cols-4" data-reveal-group>
+          {solutions.map((s, i) => (
+            <li key={s.slug} className={i === 0 ? 'sm:col-span-2' : ''}>
+              <Link to={`/innovation-technology/${s.slug}`} className="group flex h-full flex-col border border-gold-soft bg-white/40 transition-colors duration-500 hover:border-gold">
+                <span className={`block overflow-hidden bg-oat ${i === 0 ? 'aspect-[16/9] sm:aspect-[2/1]' : 'aspect-[16/9]'}`}>
+                  {s.image && <img src={s.image} alt="" loading="lazy" className="h-full w-full object-cover transition-transform duration-[900ms] ease-silk group-hover:scale-[1.04]" />}
+                </span>
+                <span className="flex flex-1 flex-col gap-2 p-6">
+                  <span className="font-serif text-[18px] text-gold">{String(i + 1).padStart(2, '0')}</span>
+                  <span className="flex items-center justify-between gap-3 font-serif text-[26px] leading-tight text-navy">
+                    {s.name}
+                    <ArrowRight size={18} strokeWidth={1.25} className="shrink-0 text-gold transition-transform duration-300 group-hover:translate-x-1" aria-hidden="true" />
+                  </span>
+                  <span className="text-[15px] text-body">{s.line}</span>
+                </span>
+              </Link>
+            </li>
+          ))}
+        </ul>
+      </section>
+
+      {/* Technologies */}
+      <section className="bg-sand">
+      <div className="wrap section">
         <SectionHead
           eyebrow="Technologies"
           title={
@@ -118,10 +155,15 @@ export default function Innovation() {
             {t.id === 'rfid' && (
               <ul className="grid gap-px border border-gold-soft bg-gold-soft md:grid-cols-3" data-reveal-group>
                 {rfidParts.map((r) => (
-                  <li key={r.id} id={r.id} className="flex scroll-mt-32 flex-col gap-4 bg-cream p-8">
-                    <r.icon size={22} strokeWidth={1.25} className="text-gold" aria-hidden="true" />
-                    <h3 className="font-serif text-[26px] leading-tight text-navy">{r.title}</h3>
-                    <p className="text-[15px] text-body">{r.text}</p>
+                  <li key={r.id} id={r.id} className="scroll-mt-32">
+                    <Link to={`/innovation-technology/${r.id}`} className="group flex h-full flex-col gap-4 bg-cream p-8 transition-colors duration-500 hover:bg-white">
+                      <r.icon size={22} strokeWidth={1.25} className="text-gold" aria-hidden="true" />
+                      <h3 className="font-serif text-[26px] leading-tight text-navy">{r.title}</h3>
+                      <p className="text-[15px] text-body">{r.text}</p>
+                      <span className="mt-auto flex items-center gap-2 pt-2 text-[13px] uppercase tracking-[0.14em] text-navy">
+                        Learn more <ArrowRight size={14} strokeWidth={1.5} className="transition-transform duration-300 group-hover:translate-x-1" aria-hidden="true" />
+                      </span>
+                    </Link>
                   </li>
                 ))}
               </ul>
@@ -129,14 +171,14 @@ export default function Innovation() {
             </Fragment>
           ))}
         </div>
+      </div>
       </section>
 
       {/* Digital Product Passport */}
-      <section id="dpp" className="scroll-mt-24 bg-navy text-cream">
+      <section id="dpp" className="principles relative isolate scroll-mt-24 overflow-hidden">
         <div className="wrap section grid gap-14 lg:grid-cols-[minmax(0,1.1fr)_minmax(0,1fr)] lg:gap-20">
           <div className="flex flex-col gap-7">
             <SectionHead
-              light
               eyebrow="Digital Product Passport (DPP)"
               title={
                 <>
@@ -144,27 +186,30 @@ export default function Innovation() {
                 </>
               }
             />
-            <p className="lead !text-mist" data-reveal>
+            <p className="lead" data-reveal>
               We support brands preparing for Digital Product Passports through traceability-ready labels, QR codes and unique product identifiers. Working with customers and
               technology partners, we help connect physical products with digital information in line with evolving requirements.
             </p>
-            <div data-reveal>
-              <ButtonLink to={digitalEnquiry} variant="light" arrow>
-                Discuss your digital labelling requirements
+            <div className="flex flex-wrap gap-5" data-reveal>
+              <ButtonLink to="/innovation-technology/digital-product-passport" arrow>
+                Explore the Digital Product Passport
+              </ButtonLink>
+              <ButtonLink to={digitalEnquiry} variant="line">
+                Discuss your requirements
               </ButtonLink>
             </div>
           </div>
-          <ul id="dpp-labels" className="grid scroll-mt-32 content-start gap-px border border-navy-line bg-navy-line sm:grid-cols-2" data-reveal-group>
+          <ul id="dpp-labels" className="grid scroll-mt-32 content-start gap-px border border-gold-soft bg-gold-soft sm:grid-cols-2" data-reveal-group>
             {[
               { icon: Check, title: 'Traceability-ready labels', text: 'Labels and tags designed to carry product data.' },
               { icon: QrCode, title: 'QR codes', text: 'A simple scan from the product to its information.' },
               { icon: Barcode, title: 'Unique product identifiers', text: 'Serialised identifiers for individual items.' },
               { icon: Nfc, title: 'Technology partners', text: 'Working with customers and partners on the digital side.' },
             ].map(({ icon: Icon, title, text }) => (
-              <li key={title} className="bg-navy p-7">
-                <Icon size={22} strokeWidth={1.25} className="text-gold" aria-hidden="true" />
-                <p className="mt-5 font-serif text-[24px] leading-tight">{title}</p>
-                <p className="mt-1 text-[15px] text-mist">{text}</p>
+              <li key={title} className="bg-cream/90 p-7">
+                <Icon size={22} strokeWidth={1.25} className="text-crimson" aria-hidden="true" />
+                <p className="mt-5 font-serif text-[24px] leading-tight text-navy">{title}</p>
+                <p className="mt-1 text-[15px] text-body">{text}</p>
               </li>
             ))}
           </ul>
@@ -179,8 +224,11 @@ export default function Innovation() {
             title="A tap from the product to its story."
             intro="NFC labels and patches can be read by most smartphones with a simple tap, linking a garment to its product information, care details or authenticity record."
           />
-          <div data-reveal>
-            <ButtonLink to={digitalEnquiry} variant="line" arrow>
+          <div className="flex flex-wrap gap-5" data-reveal>
+            <ButtonLink to="/innovation-technology/nfc" arrow>
+              Explore NFC passport labels
+            </ButtonLink>
+            <ButtonLink to={digitalEnquiry} variant="line">
               Discuss NFC labelling
             </ButtonLink>
           </div>
@@ -211,6 +259,11 @@ export default function Innovation() {
             </>
           }
           intro="Requirements are evolving. Talk to us about what applies to your products and markets."
+          action={
+            <ButtonLink to="/innovation-technology/guides" variant="line" arrow>
+              Read our guides
+            </ButtonLink>
+          }
         />
         <Faq
           items={[

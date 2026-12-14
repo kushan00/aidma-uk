@@ -18,10 +18,12 @@ Page list and copy follow `Aidma_Website_Content_With_Inspiration.docx` (9 Decem
 | `/` | Home |
 | `/about` | About Us (AIDMA philosophy, vision, mission) |
 | `/products` | Products & Solutions (categories, product development & consultancy) |
-| `/products/:slug` | One template for all 10 product categories |
+| `/products/:slug` | One page per product (16, incl. care, rotary, screen and thermal transfer labels, silicone patches and price tickets). Products with JFZ content (`src/data/content/pages.json`) render it through `DocBody`; the rest use the original template. |
 | `/global-manufacturing` | Global Manufacturing (map of HQ, offices and manufacturing countries) |
-| `/innovation-technology` | Innovation & Technology (`#rfid`, `#variable-data`, `#material-innovation`, `#dpp`, `#guides`) |
-| `/inspiration` | Inspiration (`#collections`, `#materials`, `#sample-books`, `#connected`, `#bespoke`) |
+| `/innovation-technology` | Innovation & Technology overview, linking to every solution page (`#rfid`, `#dpp`, `#nfc`, `#guides` still work) |
+| `/innovation-technology/:slug` | Solution pages: `digital-product-passport`, `nfc`, `rfid-360`, `rfid-labels`, `rfid-hardware`, `rfid-software`, `guides` |
+| `/inspiration` | Inspiration, laid out like JFZ's: creative partner, creative & custom solutions, `#collections` (12), `#showrooms` |
+| `/inspiration/:slug` | One creative collection: story, samples, materials and technology |
 | `/sustainability` | Sustainability |
 | `/quality-compliance` | Quality & Compliance (`#certifications`) |
 | `/contact` | Contact Us (`?product=<slug>`, `?type=samples`, `?subject=` and `?design=` pre-fill the form) |
@@ -33,7 +35,9 @@ Old addresses redirect: `/global-network`, `/creative-solutions`, `/certificates
 ## Where things live
 
 - `src/index.css`: design tokens (palette from the approved homepage concept, Cormorant Garamond + Jost) and shared classes (`.btn`, `.eyebrow`, `.title`, …).
-- `src/data/`: all editable content: `site.ts` (contact details, navigation, AIDMA principles), `menus.ts` (dropdowns), `products.ts`, `certificates.ts`, `locations.json`.
+- `src/data/`: all editable content: `site.ts` (contact details, navigation, AIDMA principles), `menus.ts` (dropdowns), `products.ts`, `certificates.ts`, `locations.json`, `solutions.ts` (solution names and order).
+- `src/data/content/pages.json` + `src/data/pages.ts`: product, solution and inspiration content adapted from jfzlp.com (AIDMA has JFZ's permission to reuse its text and photos; JFZ's name is replaced by AIDMA and JFZ-only facts are removed). Edit the JSON to change the wording. Photos are in `src/assets/images/jfz/` and looked up by file name with `photo()`.
+- `src/components/doc/DocBody.tsx`: renders a page document; each section gets an anchor from its title (e.g. `#choose-your-passport-label`).
 - `src/motion/usePageMotion.ts`: scroll animations, switched on with data attributes (`data-reveal`, `data-wipe`, `data-count`, `data-draw`, …).
 - `src/components/ui/`: Rail (self-moving card strip), Marquee, PageHero, Ledger, Steps, Faq, WorldMap, CtaBand, Media (photo or "image to come" placeholder).
 
@@ -44,11 +48,11 @@ When a real photo arrives, put it in `src/assets/images/`, import it in the data
 - Opening hours and company number: `src/data/site.ts`
 - Which manufacturing locations are owned facilities and which are partners (the map shows one marker type until confirmed): `src/data/locations.json`
 - Product detail lists (materials, finishes, options, FAQs) are drafts; minimum order quantities: `src/data/products.ts`
-- Certification and audit scope (shown "where applicable", no numbers): `src/data/certificates.ts`
+- Certificates (DRAFT, the owner is confirming the list): `src/data/certificates.ts`. Logos are in `src/assets/images/certificates/`; SMETA and Higg Index have no logo yet and show a text seal. "RAIN Alliance member" is JFZ's wording: confirm AIDMA's own membership.
+- Many JFZ photos show the JFZ name or logo on the product (labels, tags, passport labels): replace them with AIDMA photos over time.
 - Dropdown menu links and descriptions: `src/data/menus.ts`
-- Inspiration collection and sample book names; AIDMA-owned or authorised imagery and catalogues
 - Product photography for categories still showing "Image to come" (Heat Transfers, Sublimation & DTF, Polybags, Self-Adhesive, RFID, and some menu previews)
-- Photo rights, from the image library (`../index.html`): check the source of `embossed-a-hang-tag`, `trims-branded`, `packaging-boxes` (mailer boxes), `label-collar`, `label-jacket` and both `printed-label-*` photos. `foil-hang-tag-knit` is not used, because its source is another brand's photo. `hang-tag` and `foil-hang-tag-red-dark` are stock photos: keep the licence note.
+- Photo rights, from the image library (`../index.html`): check the source of `embossed-a-hang-tag`, `trims-branded`, `packaging-boxes` (mailer boxes), `label-collar`, `label-jacket` and both `printed-label-*` photos. `foil-hang-tag-knit` is kept in `src/assets/images` but not used, because its source is another brand's photo. All photos live in `src/assets/images`; the parent folder holds no image copies. `hang-tag` and `foil-hang-tag-red-dark` are stock photos: keep the licence note.
 - Environmental claims must be verified before publication; legal pages are drafts and need review
 - "Brands we work with" logos (`src/data/brands.ts`) are cut from AIDMA's screenshot in `modifications.docx`: replace with the official artwork, and confirm AIDMA may show each brand
 - RFID hardware/software and NFC wording on Innovation & Technology is a draft (supplied with technology partners): `src/pages/Innovation.tsx`

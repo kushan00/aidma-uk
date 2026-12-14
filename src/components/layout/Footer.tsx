@@ -1,7 +1,7 @@
 import { ArrowUpRight, Mail, MapPin, Phone } from 'lucide-react'
 import { Link } from 'react-router'
 import logoLight from '../../assets/images/logo-light.png'
-import { products } from '../../data/products'
+import { mainProducts } from '../../data/products'
 import { company, footerPages, mainNav } from '../../data/site'
 
 const companyLinks = [...mainNav.filter((n) => !['/', '/products', '/contact'].includes(n.to)), { label: 'Design your label', to: '/design-your-label' }]
@@ -38,7 +38,7 @@ export function Footer() {
         <div data-reveal>
           <h2 className="mb-5 text-[12px] font-normal uppercase tracking-[0.2em] text-gold-soft">Products & Solutions</h2>
           <ul className="space-y-2.5 text-[15px]">
-            {products.map((p) => (
+            {mainProducts.map((p) => (
               <li key={p.slug}>
                 <Link to={`/products/${p.slug}`} className="transition-colors hover:text-cream hover:underline hover:underline-offset-4">
                   {p.name}
@@ -87,14 +87,7 @@ export function Footer() {
         </div>
       </div>
 
-      {/* Oversized wordmark */}
-      <div aria-hidden="true" className="wrap select-none overflow-hidden">
-        <p className="translate-y-[18%] whitespace-nowrap text-center font-serif text-[clamp(52px,15vw,280px)] font-light leading-none tracking-[-0.02em] text-navy-soft">
-          AIDMA <em>UK</em>
-        </p>
-      </div>
-
-      <div className="relative border-t border-navy-line bg-navy-deep">
+      <div className="relative mt-16 border-t border-navy-line bg-navy-deep">
         <div className="wrap flex flex-col gap-4 py-6 text-[13px] text-dusk md:flex-row md:items-center md:justify-between">
           <p>
             © {new Date().getFullYear()} {company.name}. {company.companyNumber}. Registered in England and Wales.

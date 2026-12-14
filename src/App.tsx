@@ -1,6 +1,7 @@
 import { Navigate, Route, Routes } from 'react-router'
 import { Layout } from './components/layout/Layout'
 import About from './pages/About'
+import CollectionDetail from './pages/CollectionDetail'
 import Contact from './pages/Contact'
 import DesignLabel from './pages/DesignLabel'
 import GlobalManufacturing from './pages/GlobalManufacturing'
@@ -14,6 +15,7 @@ import NotFound from './pages/NotFound'
 import ProductDetail from './pages/ProductDetail'
 import Products from './pages/Products'
 import Quality from './pages/Quality'
+import SolutionDetail from './pages/SolutionDetail'
 import Sitemap from './pages/Sitemap'
 import Sustainability from './pages/Sustainability'
 
@@ -27,7 +29,9 @@ export default function App() {
         <Route path="products/:slug" element={<ProductDetail />} />
         <Route path="global-manufacturing" element={<GlobalManufacturing />} />
         <Route path="innovation-technology" element={<Innovation />} />
+        <Route path="innovation-technology/:slug" element={<SolutionDetail />} />
         <Route path="inspiration" element={<Inspiration />} />
+        <Route path="inspiration/:slug" element={<CollectionDetail />} />
         <Route path="sustainability" element={<Sustainability />} />
         <Route path="quality-compliance" element={<Quality />} />
         <Route path="contact" element={<Contact />} />

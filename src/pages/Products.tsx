@@ -118,7 +118,7 @@ export default function Products() {
 
       {/* Product development & consultancy */}
       <section id="development" className="scroll-mt-24 bg-sand">
-        <div className="wrap section grid gap-14 lg:grid-cols-[minmax(0,1fr)_minmax(0,1.4fr)] lg:gap-20">
+        <div className="wrap section grid grid-cols-[minmax(0,1fr)] gap-14 lg:grid-cols-[minmax(0,1fr)_minmax(0,1.4fr)] lg:gap-20">
           <div className="flex flex-col gap-8">
             <SectionHead
               eyebrow="Product development & consultancy"

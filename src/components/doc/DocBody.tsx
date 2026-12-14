@@ -1,0 +1,403 @@
+import { ArrowRight, Check, ChevronLeft, ChevronRight } from 'lucide-react'
+import { useEffect, useState, type ReactNode } from 'react'
+import { Link } from 'react-router'
+import { photo, type DocBlock, type DocCard, type DocImage, type DocLink, type PageDoc } from '../../data/pages'
+import { ButtonLink } from '../ui/Button'
+import { SectionHead } from '../ui/SectionHead'
+
+/*
+ * Renders a page document (data/pages.ts) the way jfzlp.com lays its pages out: an intro with a photo slider,
+ * then each section in the shape its content suggests (numbered cards, image cards, steps, chips, checklist,
+ * gallery, materials table), alternating cream and sand.
+ */
+
+const n2 = (i: number) => String(i + 1).padStart(2, '0')
+
+function Img({ img, className = '', eager }: { img: DocImage | { src?: string; alt?: string }; className?: string; eager?: boolean }) {
+  const src = photo(img.src)
+  if (!src) return <div className={`bg-oat ${className}`} />
+  return <img src={src} alt={img.alt ?? ''} loading={eager ? 'eager' : 'lazy'} decoding="async" className={`object-cover ${className}`} />
+}
+
+/** Photos with captions, one at a time; steps by itself until touched. */
+export function Slides({ slides }: { slides: DocImage[] }) {
+  const [i, setI] = useState(0)
+  const [rest, setRest] = useState(false)
+  useEffect(() => {
+    if (rest || slides.length < 2 || window.matchMedia('(prefers-reduced-motion: reduce)').matches) return
+    const t = window.setInterval(() => setI((n) => (n + 1) % slides.length), 4200)
+    return () => window.clearInterval(t)
+  }, [rest, slides.length])
+  const go = (d: number) => {
+    setRest(true)
+    setI((n) => (n + d + slides.length) % slides.length)
+  }
+  const s = slides[i]
+  return (
+    <figure className="flex flex-col gap-3" onMouseEnter={() => setRest(true)}>
+      <div className="relative aspect-[16/10] overflow-hidden bg-oat">
+        {slides.map((x, n) => (
+          <Img key={x.src} img={x} className={`absolute inset-0 h-full w-full transition-opacity duration-700 ${n === i ? 'opacity-100' : 'opacity-0'}`} eager={n === 0} />
+        ))}
+        {slides.length > 1 && (
+          <div className="absolute right-4 bottom-4 flex gap-2">
+            <button type="button" onClick={() => go(-1)} aria-label="Previous photo" className="grid size-10 place-items-center rounded-full bg-cream/90 text-navy transition-colors hover:bg-navy hover:text-cream">
+              <ChevronLeft size={18} strokeWidth={1.5} />
+            </button>
+            <button type="button" onClick={() => go(1)} aria-label="Next photo" className="grid size-10 place-items-center rounded-full bg-cream/90 text-navy transition-colors hover:bg-navy hover:text-cream">
+              <ChevronRight size={18} strokeWidth={1.5} />
+            </button>
+          </div>
+        )}
+      </div>
+      <figcaption className="flex items-center justify-between gap-4 text-[14px] text-muted">
+        <span>{s.cap ?? s.alt}</span>
+        {slides.length > 1 && (
+          <span className="flex gap-1.5" aria-hidden="true">
+            {slides.map((x, n) => (
+              <span key={x.src} className={`h-[2px] w-6 transition-colors ${n === i ? 'bg-crimson' : 'bg-gold-soft'}`} />
+            ))}
+          </span>
+        )}
+      </figcaption>
+    </figure>
+  )
+}
+
+function Bullets({ items, cols = 1 }: { items: string[]; cols?: number }) {
+  return (
+    <ul className={`grid gap-x-8 gap-y-3 ${cols > 1 ? 'sm:grid-cols-2' : ''}`}>
+      {items.map((b, j) => (
+        <li key={b + j} className="flex gap-3 text-body">
+          <Check size={18} strokeWidth={1.5} className="mt-1 shrink-0 text-gold" aria-hidden="true" />
+          <span>{b}</span>
+        </li>
+      ))}
+    </ul>
+  )
+}
+
+function Paras({ paras, lead }: { paras?: string[]; lead?: boolean }) {
+  if (!paras?.length) return null
+  return (
+    <div className={`flex max-w-[760px] flex-col gap-4 ${lead ? 'lead' : 'text-body'}`}>
+      {paras.map((p, j) => (
+        <p key={p + j}>{p}</p>
+      ))}
+    </div>
+  )
+}
+
+export function LinkCards({ links }: { links: DocLink[] }) {
+  return (
+    <ul className="grid gap-5 sm:grid-cols-2 lg:grid-cols-3" data-reveal-group>
+      {links.map((l) => (
+        <li key={l.label + l.to}>
+          <Link to={l.to} className="group flex h-full flex-col border border-gold-soft bg-cream transition-colors duration-500 hover:border-gold">
+            {l.image && (
+              <div className="aspect-[4/3] overflow-hidden">
+                <Img img={{ src: l.image, alt: '' }} className="h-full w-full transition-transform duration-[900ms] ease-silk group-hover:scale-[1.04]" />
+              </div>
+            )}
+            <span className="flex flex-1 flex-col gap-2 p-6">
+              <span className="flex items-center justify-between gap-3 font-serif text-[24px] leading-tight text-navy">
+                {l.label}
+                <ArrowRight size={18} strokeWidth={1.25} className="shrink-0 text-gold transition-transform duration-300 group-hover:translate-x-1" aria-hidden="true" />
+              </span>
+              {l.text && <span className="text-[15px] text-body">{l.text}</span>}
+            </span>
+          </Link>
+        </li>
+      ))}
+    </ul>
+  )
+}
+
+/** Split a flat list evenly between the cards it belongs to (e.g. three facts per passport label). */
+const share = <T,>(items: T[] | undefined, parts: number): T[][] | undefined =>
+  items && parts && items.length >= parts && items.length % parts === 0 ? Array.from({ length: parts }, (_, i) => items.slice((i * items.length) / parts, ((i + 1) * items.length) / parts)) : undefined
+
+/** Table rows that restart with the same first key belong to the next card. */
+function tableFor(rows: string[][] | undefined, parts: number): string[][][] | undefined {
+  if (!rows?.length || parts < 2) return undefined
+  const key = rows[0][0]
+  const groups: string[][][] = []
+  rows.forEach((r) => {
+    if (r[0] === key || !groups.length) groups.push([])
+    groups[groups.length - 1].push(r)
+  })
+  return groups.length === parts ? groups : undefined
+}
+
+function NumberedCards({ cards, lists, dark }: { cards: DocCard[]; lists?: string[][]; dark?: boolean }) {
+  const cols = cards.length % 3 === 0 && cards.length !== 6 ? 'lg:grid-cols-3' : cards.length >= 4 ? 'lg:grid-cols-4' : cards.length === 2 ? 'lg:grid-cols-2' : 'lg:grid-cols-3'
+  return (
+    <ol className={`grid gap-4 sm:grid-cols-2 ${cols}`} data-reveal-group>
+      {cards.map((c, i) => {
+        const inner = (
+          <>
+            <span className="font-serif text-[18px] text-gold">{n2(i)}</span>
+            <h3 className="font-serif text-[26px] leading-tight text-navy">{c.title}</h3>
+            {c.text && <p className="text-[15px] leading-relaxed text-body">{c.text}</p>}
+            {lists?.[i] && (
+              <ol className="mt-1 flex flex-col gap-2.5 border-t border-gold-soft pt-4">
+                {lists[i].map((s, k) => (
+                  <li key={s + k} className="flex gap-3 text-[15px] text-body">
+                    <span className="grid size-6 shrink-0 place-items-center rounded-full border border-gold text-[12px] text-gold">{k + 1}</span>
+                    {s}
+                  </li>
+                ))}
+              </ol>
+            )}
+            {c.to && (
+              <span className="mt-auto flex items-center gap-2 pt-2 text-[13px] uppercase tracking-[0.14em] text-navy">
+                Learn more <ArrowRight size={14} strokeWidth={1.5} aria-hidden="true" />
+              </span>
+            )}
+          </>
+        )
+        const cls = `group flex h-full flex-col gap-3 border p-7 transition-colors duration-500 ${dark ? 'border-gold-soft bg-cream' : 'border-gold-soft bg-white/40'} hover:border-gold`
+        return <li key={c.title}>{c.to ? <Link to={c.to} className={cls}>{inner}</Link> : <div className={cls}>{inner}</div>}</li>
+      })}
+    </ol>
+  )
+}
+
+function ImageCards({ cards, images, lists, tables }: { cards: DocCard[]; images: DocImage[]; lists?: string[][]; tables?: string[][][] }) {
+  return (
+    <ul className={`grid gap-6 sm:grid-cols-2 ${cards.length === 4 ? 'lg:grid-cols-4' : 'lg:grid-cols-3'}`} data-reveal-group>
+      {cards.map((c, i) => {
+        const body = (
+          <>
+            <div className="aspect-square overflow-hidden bg-oat">
+              <Img img={images[i]} className="h-full w-full transition-transform duration-[900ms] ease-silk group-hover:scale-[1.04]" />
+            </div>
+            <div className="flex flex-1 flex-col gap-3 p-6">
+              <h3 className="flex items-center justify-between gap-3 font-serif text-[26px] leading-tight text-navy">
+                {c.title}
+                {c.to && <ArrowRight size={18} strokeWidth={1.25} className="shrink-0 text-gold transition-transform duration-300 group-hover:translate-x-1" aria-hidden="true" />}
+              </h3>
+              {c.text && <p className="text-[15px] leading-relaxed text-body">{c.text}</p>}
+              {lists?.[i] && (
+                <ul className="flex flex-wrap gap-2">
+                  {lists[i].map((t, j) => (
+                    <li key={t + j} className="border border-gold-soft bg-white/60 px-2.5 py-1 text-[12px] text-muted">
+                      {t}
+                    </li>
+                  ))}
+                </ul>
+              )}
+              {tables?.[i] && (
+                <details className="group/spec mt-auto border-t border-gold-soft pt-3">
+                  <summary className="cursor-pointer list-none text-[13px] uppercase tracking-[0.14em] text-navy">
+                    Full specification <span className="text-gold group-open/spec:hidden">+</span>
+                    <span className="hidden text-gold group-open/spec:inline">−</span>
+                  </summary>
+                  <dl className="mt-3 flex flex-col gap-2.5 text-[14px]">
+                    {tables[i].map(([k, v], j) => (
+                      <div key={k + j}>
+                        <dt className="text-[11px] uppercase tracking-[0.14em] text-muted">{k}</dt>
+                        <dd className="text-body">{v}</dd>
+                      </div>
+                    ))}
+                  </dl>
+                </details>
+              )}
+            </div>
+          </>
+        )
+        const cls = 'group flex h-full flex-col border border-gold-soft bg-cream transition-colors duration-500 hover:border-gold'
+        return <li key={c.title}>{c.to ? <Link to={c.to} className={cls}>{body}</Link> : <div className={cls}>{body}</div>}</li>
+      })}
+    </ul>
+  )
+}
+
+export function Gallery({ images }: { images: DocImage[] }) {
+  const cols = images.length === 2 ? 'sm:grid-cols-2' : images.length === 4 || images.length >= 8 ? 'sm:grid-cols-2 lg:grid-cols-4' : 'sm:grid-cols-2 lg:grid-cols-3'
+  return (
+    <ul className={`grid gap-5 ${cols}`} data-reveal-group>
+      {images.map((im, j) => (
+        <li key={im.src + j}>
+          <figure className="group flex flex-col gap-3">
+            <div className="aspect-[4/5] overflow-hidden bg-oat">
+              <Img img={im} className="h-full w-full transition-transform duration-[900ms] ease-silk group-hover:scale-[1.04]" />
+            </div>
+            {im.cap && <figcaption className="text-[14px] text-muted">{im.cap}</figcaption>}
+          </figure>
+        </li>
+      ))}
+    </ul>
+  )
+}
+
+function Table({ rows }: { rows: string[][] }) {
+  const [head, ...body] = rows
+  return (
+    <div className="overflow-x-auto border border-gold-soft">
+      <table className="w-full min-w-[480px] text-left text-[15px]">
+        <thead className="bg-sand">
+          <tr>
+            {head.map((h) => (
+              <th key={h} scope="col" className="px-5 py-3 text-[11px] font-normal uppercase tracking-[0.16em] text-muted">
+                {h}
+              </th>
+            ))}
+          </tr>
+        </thead>
+        <tbody>
+          {body.map((r, j) => (
+            <tr key={r.join('|') + j} className="border-t border-gold-soft">
+              {r.map((c, i) => (
+                <td key={i} className={`px-5 py-3.5 ${i === 0 ? 'font-serif text-[19px] text-navy' : 'text-body'}`}>
+                  {c}
+                </td>
+              ))}
+            </tr>
+          ))}
+        </tbody>
+      </table>
+    </div>
+  )
+}
+
+function Block({ b, alt, enquiry }: { b: DocBlock; alt: boolean; enquiry: string }) {
+  const title = b.title ?? ''
+  const t = title.toLowerCase()
+  const cards = b.cards ?? []
+  const images = b.images ?? []
+  const paired = cards.length > 0 && images.length === cards.length
+  const lists = share(b.bullets, cards.length)
+  const tables = tableFor(b.table, cards.length)
+  const loose = images.length && !paired ? images : []
+
+  let content: ReactNode = null
+  if (t === 'made for') {
+    content = (
+      <ul className="flex flex-wrap gap-3" data-reveal-group>
+        {b.bullets?.map((x, j) => (
+          <li key={x + j} className="border border-gold-soft bg-white/50 px-5 py-2.5 font-serif text-[20px] text-navy">
+            {x}
+          </li>
+        ))}
+      </ul>
+    )
+  } else if (t.startsWith('planning your order')) {
+    content = (
+      <div className="grid gap-10 lg:grid-cols-[minmax(0,1.4fr)_minmax(0,1fr)] lg:items-end">
+        <Bullets items={b.bullets ?? []} cols={2} />
+        <div className="flex flex-col gap-4 border border-gold-soft bg-cream p-7" data-reveal>
+          <p className="font-serif text-[24px] leading-tight text-navy">Ready when you are.</p>
+          <p className="text-[15px] text-body">Send us the details and our team will recommend the right option and quote it.</p>
+          <div>
+            <ButtonLink to={enquiry} arrow>
+              Send an enquiry
+            </ButtonLink>
+          </div>
+        </div>
+      </div>
+    )
+  } else if (paired) {
+    content = <ImageCards cards={cards} images={images} lists={lists} tables={tables} />
+  } else if (cards.length) {
+    content = <NumberedCards cards={cards} lists={lists} dark={alt} />
+  }
+
+  const splitImage = !cards.length && loose.length === 1 && (b.paras?.length ?? 0) > 0
+  const id = t.replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '') || undefined
+  return (
+    <section id={id} className={`scroll-mt-24 ${alt ? 'bg-sand' : ''}`}>
+      <div className="wrap section flex flex-col gap-10">
+        {splitImage ? (
+          <div className="grid items-center gap-12 lg:grid-cols-2 lg:gap-16">
+            <div className="flex flex-col gap-6">
+              <SectionHead title={title} />
+              <div data-reveal>
+                <Paras paras={b.paras} lead />
+              </div>
+              {b.bullets?.length ? <Bullets items={b.bullets} /> : null}
+            </div>
+            <div data-wipe className="aspect-[4/3] overflow-hidden">
+              <Img img={loose[0]} className="h-full w-full" />
+            </div>
+          </div>
+        ) : (
+          <>
+            {title && <SectionHead title={title} />}
+            {b.paras?.length ? (
+              <div data-reveal>
+                <Paras paras={b.paras} lead={!cards.length && !images.length} />
+              </div>
+            ) : null}
+            {content}
+            {!content && b.bullets?.length ? (
+              <div data-reveal>
+                <Bullets items={b.bullets} cols={b.bullets.length > 4 ? 2 : 1} />
+              </div>
+            ) : null}
+            {!lists && content && b.bullets?.length && t !== 'made for' && !t.startsWith('planning') ? (
+              <div data-reveal>
+                <Bullets items={b.bullets} cols={2} />
+              </div>
+            ) : null}
+            {loose.length > 0 && <Gallery images={loose} />}
+            {b.table?.length && !tables ? <Table rows={b.table} /> : null}
+          </>
+        )}
+        {b.links?.length ? (
+          b.links.some((l) => l.image) ? (
+            <LinkCards links={b.links} />
+          ) : (
+            <div className="flex flex-wrap gap-5" data-reveal>
+              {b.links.map((l) => (
+                <ButtonLink key={l.to + l.label} to={l.to} variant="line" arrow>
+                  {l.label}
+                </ButtonLink>
+              ))}
+            </div>
+          )
+        ) : null}
+      </div>
+    </section>
+  )
+}
+
+/** The intro (text with slider or photo) and every section of a page document. */
+export function DocBody({ doc, enquiry = '/contact#enquiry', skip = [] }: { doc: PageDoc; enquiry?: string; skip?: string[] }) {
+  const { intro } = doc
+  const slides = doc.slides?.length ? doc.slides : intro.image ? [intro.image] : []
+  const blocks = (doc.blocks ?? []).filter((b) => !skip.includes(b.title ?? ''))
+  const hasIntro = intro.paras?.length || intro.bullets?.length
+  return (
+    <>
+      {hasIntro || slides.length ? (
+        <section className={`wrap section grid items-center gap-12 ${slides.length ? 'lg:grid-cols-2 lg:gap-16' : ''}`}>
+          <div className={`flex flex-col gap-7 ${slides.length ? '' : 'lg:max-w-[880px] [&_.lead]:text-[clamp(20px,1.6vw,24px)]'}`}>
+            <div data-reveal>
+              <Paras paras={intro.paras} lead />
+            </div>
+            {intro.bullets?.length ? (
+              <div data-reveal>
+                <Bullets items={intro.bullets} />
+              </div>
+            ) : null}
+            {intro.cards?.length ? <NumberedCards cards={intro.cards} /> : null}
+          </div>
+          {slides.length ? (
+            <div data-reveal>
+              <Slides slides={slides} />
+            </div>
+          ) : null}
+        </section>
+      ) : null}
+      {intro.links?.length ? (
+        <section className="wrap pb-[clamp(64px,8vw,104px)]">
+          <LinkCards links={intro.links} />
+        </section>
+      ) : null}
+      {blocks.map((b, i) => (
+        <Block key={(b.title ?? '') + i} b={b} alt={i % 2 === 0} enquiry={enquiry} />
+      ))}
+    </>
+  )
+}
