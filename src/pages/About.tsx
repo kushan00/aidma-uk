@@ -136,7 +136,7 @@ export default function About() {
             Who we are
           </p>
           <h2 className="title" data-reveal>
-            Over 25 years of <em>industry experience.</em>
+            Over 25 years of <em>industry experience</em>
           </h2>
           <div className="lead flex flex-col gap-5" data-reveal>
             <p>

@@ -3,10 +3,11 @@ import { useEffect, useState, type ReactNode } from 'react'
 import { Link } from 'react-router'
 import { photo, type DocBlock, type DocCard, type DocImage, type DocLink, type PageDoc } from '../../data/pages'
 import { ButtonLink } from '../ui/Button'
+import { Media } from '../ui/Media'
 import { SectionHead } from '../ui/SectionHead'
 
 /*
- * Renders a page document (data/pages.ts) the way jfzlp.com lays its pages out: an intro with a photo slider,
+ * Renders a page document (data/pages.ts): an intro with a photo slider,
  * then each section in the shape its content suggests (numbered cards, image cards, steps, chips, checklist,
  * gallery, materials table), alternating cream and sand.
  */
@@ -15,7 +16,7 @@ const n2 = (i: number) => String(i + 1).padStart(2, '0')
 
 function Img({ img, className = '', eager }: { img: DocImage | { src?: string; alt?: string }; className?: string; eager?: boolean }) {
   const src = photo(img.src)
-  if (!src) return <div className={`bg-oat ${className}`} />
+  if (!src) return <Media picture={{ alt: img.alt ?? '', tone: 'oat' }} compact className={className} />
   return <img src={src} alt={img.alt ?? ''} loading={eager ? 'eager' : 'lazy'} decoding="async" className={`object-cover ${className}`} />
 }
 
@@ -287,7 +288,7 @@ function Block({ b, alt, enquiry }: { b: DocBlock; alt: boolean; enquiry: string
       <div className="grid gap-10 lg:grid-cols-[minmax(0,1.4fr)_minmax(0,1fr)] lg:items-end">
         <Bullets items={b.bullets ?? []} cols={2} />
         <div className="flex flex-col gap-4 border border-gold-soft bg-cream p-7" data-reveal>
-          <p className="font-serif text-[24px] leading-tight text-navy">Ready when you are.</p>
+          <p className="font-serif text-[24px] leading-tight text-navy">Ready when you are</p>
           <p className="text-[15px] text-body">Send us the details and our team will recommend the right option and quote it.</p>
           <div>
             <ButtonLink to={enquiry} arrow>

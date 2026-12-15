@@ -32,11 +32,10 @@ export default function Home() {
       <HeroSlider />
 
       {/* Brands we work with, moving */}
-      <section aria-labelledby="brands-title" className="relative border-y border-gold-soft bg-white/45 pt-10 pb-12">
-        <div className="wrap mb-8 flex flex-col items-center gap-2 text-center">
-          <p className="eyebrow">Brands we work with</p>
-          <h2 id="brands-title" className="font-serif text-[clamp(26px,2.6vw,36px)] font-light leading-tight text-navy">
-            Trusted by leading fashion brands.
+      <section aria-labelledby="brands-title" className="relative border-y border-gold-soft bg-white/45 pt-9 pb-10">
+        <div className="wrap mb-6 flex justify-center">
+          <h2 id="brands-title" className="eyebrow">
+            Brands we work with
           </h2>
         </div>
         <Marquee duration={55} itemClass="flex h-[92px] items-center">
@@ -70,7 +69,7 @@ export default function Home() {
         </div>
         <div className="flex flex-col gap-7 lg:col-start-2 lg:row-span-2 lg:row-start-1 lg:self-center">
           <h2 className="title" data-reveal>
-            From concept to delivery, we help brands <em>bring their identity to life.</em>
+            From concept to delivery, we help brands <em>bring their identity to life</em>
           </h2>
           <p className="lead max-w-[680px]" data-reveal>
             With over 25 years of industry experience, our own manufacturing facilities and strategic manufacturing partners, we deliver innovative, commercially competitive solutions
@@ -144,7 +143,7 @@ export default function Home() {
                 Global reach. <em>Local expertise.</em>
               </>
             }
-            intro={`Headquarters in the United Kingdom, international offices in Sri Lanka, Spain and Australia, and manufacturing across ${networkStats.manufacturing} countries, with our own facilities in Bangladesh and Pakistan coming soon.`}
+            intro={`Headquarters in the United Kingdom, international offices in Sri Lanka, Spain and Australia, and manufacturing across ${networkStats.manufacturing} countries.`}
             action={
               <ButtonLink to="/global-manufacturing" variant="line" arrow>
                 Our global network

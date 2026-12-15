@@ -4,6 +4,7 @@ import { Link } from 'react-router'
 import type { Picture } from '../../data/products'
 import { HeroPhoto, HeroRule } from './HeroFrame'
 import { Media } from './Media'
+import { noStop } from '../../lib/noStop'
 
 export type Crumb = { label: string; to?: string }
 
@@ -54,7 +55,7 @@ function Copy({ eyebrow, title, intro, trail, actions, compact }: Omit<Props, 'p
       </div>
       <p className="eyebrow !text-midnight animate-rise [animation-delay:80ms]">{eyebrow}</p>
       <h1 className={`display mt-6 !text-[clamp(44px,5.2vw,76px)] !leading-[1.04] !text-midnight animate-rise [animation-delay:160ms] ${compact ? 'max-w-[16ch]' : ''}`}>
-        {title}
+        {noStop(title)}
       </h1>
       {intro && <div className={`lead mt-7 animate-rise [animation-delay:240ms] ${compact ? 'max-w-[600px]' : 'max-w-[540px]'}`}>{intro}</div>}
       {actions && <div className="mt-9 flex flex-wrap items-center gap-5 animate-rise [animation-delay:320ms]">{actions}</div>}

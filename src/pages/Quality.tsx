@@ -158,7 +158,7 @@ export default function Quality() {
       <section className="bg-sand">
         <div className="wrap section-sm text-center">
           <p className="mx-auto max-w-[1000px] font-serif text-[clamp(30px,4vw,52px)] font-light leading-[1.12] text-navy" data-reveal>
-            Global standards. Manufacturing excellence. <em>Responsible practices.</em>
+            Global standards. Manufacturing excellence. <em>Responsible practices</em>
           </p>
         </div>
       </section>

@@ -77,7 +77,7 @@ export default function GlobalManufacturing() {
                 One global network. <em>One commitment to excellence.</em>
               </>
             }
-            intro="Point at a place on the map or in the list. Our own facilities in Bangladesh and Pakistan are coming soon."
+            intro="Point at a place on the map or in the list to see what we do there."
             className="mb-12"
           />
           <div data-reveal>

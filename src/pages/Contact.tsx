@@ -133,7 +133,7 @@ export default function Contact() {
               <span className="grid size-16 place-items-center rounded-full border border-gold text-gold" style={{ animation: 'rise 0.7s var(--ease-silk) both' }}>
                 <Check size={28} strokeWidth={1.25} />
               </span>
-              <h2 className="font-serif text-[40px] font-light text-navy">Thank you.</h2>
+              <h2 className="font-serif text-[40px] font-light text-navy">Thank you</h2>
               <p className="max-w-[420px] text-body">Your enquiry has reached our team. We will be in touch soon.</p>
               <button type="button" onClick={() => setSent(false)} className="link-line mt-2">
                 Send another enquiry

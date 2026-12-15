@@ -1,16 +1,15 @@
 import raw from './content/pages.json'
 
 /*
- * Page content adapted from jfzlp.com (AIDMA has JFZ's permission to reuse its text and photos):
- * every product, solution and inspiration page, generated into content/pages.json from the live JFZ pages
- * (JFZ's name replaced by AIDMA; JFZ-only facts such as its head office removed).
- * Photos live in assets/images/jfz and are looked up by file name.
+ * Page content for products, solutions and inspiration (text adapted from jfzlp.com with JFZ's permission;
+ * JFZ's name replaced by AIDMA, JFZ-only facts removed). JFZ's photos are NOT used: image references in
+ * content/pages.json that are not AIDMA photos resolve to nothing and show an "Image to come" placeholder.
  */
 
-const files = import.meta.glob('../assets/images/jfz/*', { eager: true, import: 'default' }) as Record<string, string>
+const files = import.meta.glob('../assets/images/aidma/*', { eager: true, import: 'default' }) as Record<string, string>
 
-/** URL of a photo in assets/images/jfz, by file name. */
-export const photo = (name?: string | null) => (name ? files[`../assets/images/jfz/${name}`] : undefined)
+/** URL of an AIDMA photo in assets/images/aidma, by file name (with or without .webp); undefined for anything else. */
+export const photo = (name?: string | null) => (name ? (files[`../assets/images/aidma/${name}`] ?? files[`../assets/images/aidma/${name}.webp`]) : undefined)
 
 export type DocImage = { src: string; alt?: string; cap?: string }
 export type DocCard = { title: string; text?: string; to?: string }
@@ -26,6 +25,8 @@ export type DocBlock = {
 }
 export type DocKind = 'product' | 'solution' | 'inspiration' | 'collection'
 export type PageDoc = {
+  /** Colour palette (collections). */
+  colors?: string[]
   kind: DocKind
   slug: string
   name: string
@@ -52,7 +53,9 @@ export const collections: Collection[] = (() => {
   ;(block?.cards ?? []).forEach((c, i) => {
     const slug = c.to?.split('/').pop() ?? ''
     const d = docs[`collection:${slug}`] ?? Object.values(docs).find((x) => x.kind === 'collection' && x.name === c.title)
-    if (d) list.push({ ...d, line: c.text ?? d.tagline ?? '', cover: block?.images?.[i]?.src ?? d.hero })
+    // Short display lines carry no closing full stop (client request).
+    const bare = (s?: string) => s?.trim().replace(/\.$/, '')
+    if (d) list.push({ ...d, tagline: bare(d.tagline), line: bare(c.text ?? d.tagline) ?? '', cover: block?.images?.[i]?.src ?? d.hero })
   })
   return list
 })()

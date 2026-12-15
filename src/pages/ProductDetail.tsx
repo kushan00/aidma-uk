@@ -1,17 +1,12 @@
 import { Check } from 'lucide-react'
-import { Link, Navigate, useParams } from 'react-router'
-import { DocBody } from '../components/doc/DocBody'
+import { Navigate, useParams } from 'react-router'
 import { ButtonLink } from '../components/ui/Button'
-import { CertSeal } from '../components/ui/CertSeal'
-import { CtaBand } from '../components/ui/CtaBand'
-import { Faq } from '../components/ui/Faq'
 import { Media } from '../components/ui/Media'
 import { PageHero } from '../components/ui/PageHero'
 import { ProductCard } from '../components/ui/ProductCard'
 import { Rail } from '../components/ui/Rail'
 import { SectionHead } from '../components/ui/SectionHead'
-import { certificates } from '../data/certificates'
-import { getDoc } from '../data/pages'
+import { productPages, type ProductPage } from '../data/productPages'
 import { getProduct, productRedirects, products, type Product } from '../data/products'
 import { useTitle } from '../lib/useTitle'
 
@@ -28,124 +23,30 @@ const designerFor: Record<string, string> = {
   'trims-and-accessories': 'metal',
 }
 
-/** The page as it was before the JFZ content: overview, at a glance, enquiry strip. */
-function ClassicBody({ product, enquiry }: { product: Product; enquiry: string }) {
-  const glance = (
-    [
-      ['Available materials', product.materials],
-      ['Finishes', product.finishes],
-      ['Customisation', product.customisation],
-      ['Typical uses', product.uses],
-    ] as const
-  ).filter(([, list]) => list?.length)
-  const family = (product.family ?? []).map((s) => getProduct(s)).filter((p): p is Product => !!p)
+const defaultWhy = ['Development with your team, from brief to sample', 'Consistent quality across production', 'Manufacturing across our global network', 'Attention to every detail']
 
+/** The page copy: from changes.docx where the client wrote it, otherwise built from the product data. */
+function pageFor(p: Product): ProductPage {
   return (
-    <>
-      {product.gallery?.length ? (
-        <section aria-label={`${product.name} gallery`} className="pt-[clamp(56px,7vw,96px)]">
-          <Rail label={`${product.name} gallery`} speed={30} controls={false} itemClass="w-[72vw] sm:w-[420px]">
-            {product.gallery.map((g, i) => (
-              <figure key={i}>
-                <Media picture={g} className="aspect-[4/3]" />
-                <figcaption className="mt-3 text-[13px] text-muted">{g.alt}</figcaption>
-              </figure>
-            ))}
-          </Rail>
-        </section>
-      ) : null}
-
-      {product.whatIs && (
-        <section className="wrap section grid gap-12 lg:grid-cols-[minmax(0,1fr)_minmax(0,1.4fr)] lg:gap-20">
-          <div data-reveal>
-            <p className="eyebrow">Overview</p>
-            {product.note && <p className="mt-6 max-w-[320px] border-l-2 border-gold pl-4 text-[14px] text-muted">{product.note}</p>}
-          </div>
-          <div className="flex flex-col gap-6">
-            <h2 className="title" data-reveal>
-              {product.whatIs.title}
-            </h2>
-            {product.whatIs.body.map((p) => (
-              <p key={p} className="lead" data-reveal>
-                {p}
-              </p>
-            ))}
-          </div>
-        </section>
-      )}
-
-      {family.length > 0 && (
-        <section className="bg-sand">
-          <div className="wrap section">
-            <SectionHead
-              eyebrow="The range"
-              title={
-                <>
-                  Choose the right <em>{product.name.toLowerCase()}.</em>
-                </>
-              }
-              className="mb-14"
-            />
-            <ul className="grid gap-6 sm:grid-cols-2 lg:grid-cols-4" data-reveal-group>
-              {family.map((p) => (
-                <li key={p.slug}>
-                  <ProductCard product={p} />
-                </li>
-              ))}
-            </ul>
-          </div>
-        </section>
-      )}
-
-      {glance.length > 0 && (
-        <section className={family.length ? '' : 'bg-sand'}>
-          <div className="wrap section">
-            <SectionHead
-              eyebrow="At a glance"
-              title={
-                <>
-                  Materials, finishes <em>and options.</em>
-                </>
-              }
-              className="mb-14"
-            />
-            <div className="grid gap-px border border-gold-soft bg-gold-soft md:grid-cols-2 lg:grid-cols-4" data-reveal-group>
-              {glance.map(([title, list]) => (
-                <div key={title} className="bg-cream p-8">
-                  <h3 className="font-serif text-[26px] leading-tight text-navy">{title}</h3>
-                  <ul className="mt-5 grid gap-2.5">
-                    {list!.map((item) => (
-                      <li key={item} className="flex gap-3 text-[15px] text-body">
-                        <Check size={16} strokeWidth={1.5} className="mt-1 shrink-0 text-gold" aria-hidden="true" />
-                        {item}
-                      </li>
-                    ))}
-                  </ul>
-                </div>
-              ))}
-            </div>
-          </div>
-        </section>
-      )}
-
-      <section className="wrap section-sm">
-        <div className="grid items-center gap-8 border border-gold p-8 md:grid-cols-[minmax(0,1fr)_auto] md:p-12" data-reveal>
-          <div>
-            <p className="eyebrow">Product enquiry</p>
-            <p className="mt-4 font-serif text-[clamp(28px,3vw,38px)] font-light leading-tight text-navy">
-              Tell us about your {product.name.toLowerCase()}: quantity, size and artwork. <em>We’ll come back with options.</em>
-            </p>
-          </div>
-          <div className="flex flex-wrap gap-4">
-            <ButtonLink to={enquiry} arrow>
-              Send an enquiry
-            </ButtonLink>
-          </div>
-        </div>
-      </section>
-    </>
+    productPages[p.slug] ?? {
+      question: p.whatIs?.title ?? p.name,
+      intro: p.whatIs?.body.join(' ') ?? p.summary,
+      glanceTitle: `${p.name} at a glance`,
+      glance: (p.customisation ?? p.materials ?? []).slice(0, 4),
+      why: defaultWhy,
+      madeFor: (p.uses ?? []).join(', '),
+      cta: p.closing ?? 'Your brand, our expertise',
+    }
   )
 }
+
+/** "Fashion apparel, denim and premium collections" → ["Fashion apparel", "Denim", "Premium collections"]. */
+const chips = (text: string) =>
+  text
+    .split(/,\s*|\s+and\s+/)
+    .map((s) => s.trim())
+    .filter(Boolean)
+    .map((s) => s[0].toUpperCase() + s.slice(1))
 
 export default function ProductDetail() {
   const { slug } = useParams()
@@ -158,16 +59,21 @@ export default function ProductDetail() {
     return <Navigate to="/products" replace />
   }
 
-  const doc = getDoc('product', product.slug)
-  const related = products.filter((p) => p.slug !== product.slug)
+  const page = pageFor(product)
   const enquiry = `/contact?type=product&product=${product.slug}#enquiry`
   const designFor = designerFor[product.slug]
-  const faqs = doc?.faqs?.length ? doc.faqs : product.faqs
+  const related = products.filter((p) => p.slug !== product.slug)
+  const family = (product.family ?? []).map((s) => getProduct(s)).filter((p): p is Product => !!p)
+  // Simple images: the gallery without the hero photo.
+  const imgs = (product.gallery ?? []).filter((g) => !g.src || g.src !== product.cover.src)
+  const whatImg = imgs[0] ?? product.cover
+  const strip = imgs.slice(1, 4)
+  const whyImg = imgs[4]
 
   return (
     <>
       <PageHero
-        eyebrow={doc?.tagline ?? product.group}
+        eyebrow={product.group}
         title={product.name}
         intro={product.summary}
         trail={[{ label: 'Products & Solutions', to: '/products' }, { label: product.name }]}
@@ -180,54 +86,147 @@ export default function ProductDetail() {
             <ButtonLink to="/contact?type=samples#enquiry" variant="line">
               Request samples
             </ButtonLink>
-            {designFor && (
-              <ButtonLink to={`/design-your-label?product=${designFor}`} variant="line">
-                Design your label
-              </ButtonLink>
-            )}
           </>
         }
       />
 
-      {doc ? <DocBody doc={doc} enquiry={enquiry} /> : <ClassicBody product={product} enquiry={enquiry} />}
+      {/* What is it? */}
+      <section className="wrap section grid items-center gap-12 lg:grid-cols-2 lg:gap-20">
+        <div className="flex flex-col gap-6">
+          <SectionHead eyebrow="Overview" title={page.question} />
+          <p className="lead" data-reveal>
+            {page.intro}
+          </p>
+          {product.note && <p className="max-w-[420px] border-l-2 border-gold pl-4 text-[14px] text-muted">{product.note}</p>}
+        </div>
+        <div data-wipe>
+          <Media picture={whatImg} className="aspect-[4/3]" />
+        </div>
+      </section>
 
-      {/* FAQ and certifications */}
-      {faqs?.length ? (
-        <section className="wrap section grid gap-14 lg:grid-cols-[minmax(0,1fr)_minmax(0,1.6fr)]">
-          <div className="flex flex-col gap-8">
-            <SectionHead eyebrow="Questions" title={<>Frequently asked <em>questions.</em></>} />
-            <div className="flex flex-wrap gap-3" data-reveal>
-              {certificates.slice(0, 4).map((c) => (
-                <CertSeal key={c.id} cert={c} size="sm" />
+      {/* At a glance */}
+      <section className="bg-sand">
+        <div className="wrap section flex flex-col gap-12">
+          <SectionHead eyebrow="At a glance" title={page.glanceTitle} />
+          <ul className="grid gap-px border border-gold-soft bg-gold-soft sm:grid-cols-2 lg:grid-cols-4" data-reveal-group>
+            {page.glance.map((g, i) => (
+              <li key={g} className="flex flex-col gap-4 bg-cream p-7">
+                <span className="font-serif text-[22px] text-gold">{String(i + 1).padStart(2, '0')}</span>
+                <span className="font-serif text-[24px] leading-tight text-navy">{g}</span>
+              </li>
+            ))}
+          </ul>
+          {strip.length >= 2 && (
+            <ul className={`grid gap-5 ${strip.length === 2 ? 'sm:grid-cols-2' : 'sm:grid-cols-3'}`} data-reveal-group>
+              {strip.map((g, i) => (
+                <li key={i}>
+                  <Media picture={g} compact className="aspect-[4/3]" />
+                </li>
               ))}
-            </div>
-            <p className="text-[14px] text-muted" data-reveal>
-              Certification and audit status depends on the product, facility and scope.{' '}
-              <Link to="/quality-compliance#certifications" className="text-navy underline underline-offset-2">
-                Quality & compliance
-              </Link>
-              .
-            </p>
+            </ul>
+          )}
+        </div>
+      </section>
+
+      {/* Why choose AIDMA? */}
+      <section className={`wrap section grid items-center gap-12 ${whyImg ? 'lg:grid-cols-[minmax(0,1fr)_minmax(0,1fr)] lg:gap-20' : ''}`}>
+        <div className="flex flex-col gap-10">
+          <SectionHead eyebrow="Why AIDMA" title="Why choose AIDMA?" />
+          <ul className="grid gap-x-10 gap-y-1 sm:grid-cols-2" data-reveal-group>
+            {page.why.map((w) => (
+              <li key={w} className="flex gap-4 border-t border-gold-soft py-5">
+                <span className="grid size-8 shrink-0 place-items-center rounded-full border border-gold text-crimson">
+                  <Check size={15} strokeWidth={1.75} aria-hidden="true" />
+                </span>
+                <span className="pt-1 text-[17px] text-ink">{w}</span>
+              </li>
+            ))}
+          </ul>
+        </div>
+        {whyImg && (
+          <div data-wipe>
+            <Media picture={whyImg} className="aspect-[4/3]" />
           </div>
-          <Faq items={faqs} />
+        )}
+      </section>
+
+      {/* Made for */}
+      {page.madeFor && (
+        <section className="principles relative isolate overflow-hidden">
+          <div className="wrap section flex flex-col items-center gap-8 text-center">
+            <p className="eyebrow" data-reveal>
+              Made for
+            </p>
+            <ul className="flex max-w-[980px] flex-wrap justify-center gap-3" data-reveal-group>
+              {chips(page.madeFor).map((c) => (
+                <li key={c} className="border border-gold-soft bg-white/60 px-5 py-2.5 font-serif text-[clamp(19px,1.6vw,23px)] text-navy">
+                  {c}
+                </li>
+              ))}
+            </ul>
+          </div>
         </section>
-      ) : null}
+      )}
+
+      {/* Types that belong to this product */}
+      {family.length > 0 && (
+        <section className="wrap section">
+          <SectionHead eyebrow="The range" title={`More ${product.name.toLowerCase()}`} className="mb-12" />
+          <ul className="grid gap-6 sm:grid-cols-2 lg:grid-cols-4" data-reveal-group>
+            {family.map((p) => (
+              <li key={p.slug}>
+                <ProductCard product={p} />
+              </li>
+            ))}
+          </ul>
+        </section>
+      )}
+
+      {/* Brand-focused contact */}
+      <section className="wrap section-sm">
+        <div className="relative isolate grid overflow-hidden border border-gold bg-cream lg:grid-cols-[minmax(0,1.3fr)_minmax(0,1fr)]" data-reveal>
+          <div className="flex flex-col gap-6 p-8 md:p-12">
+            <p className="eyebrow">Your brand, our expertise</p>
+            <h2 className="title">{page.cta}</h2>
+            <p className="lead max-w-[560px]">
+              Tell us about your brand and your {product.name.toLowerCase()}: the garment, quantities and artwork. Our team will come back with options, samples and a quote.
+            </p>
+            <div className="flex flex-wrap gap-4">
+              <ButtonLink to={enquiry} arrow>
+                Send an enquiry
+              </ButtonLink>
+              <ButtonLink to="/contact?type=samples#enquiry" variant="line">
+                Request samples
+              </ButtonLink>
+              {designFor && (
+                <ButtonLink to={`/design-your-label?product=${designFor}`} variant="line">
+                  Design your label
+                </ButtonLink>
+              )}
+            </div>
+          </div>
+          <div className="flex flex-col justify-center gap-4 border-t border-gold-soft bg-sand p-8 md:p-12 lg:border-t-0 lg:border-l">
+            <p className="text-[12px] uppercase tracking-[0.18em] text-muted">Helpful to send us</p>
+            <ul className="flex flex-col gap-3">
+              {['Your logo or artwork (PDF, AI, EPS or PNG)', 'Quantities and sizes', 'Materials, colours and finishes, if known', 'When you need delivery'].map((x) => (
+                <li key={x} className="flex gap-3 text-[15px] text-body">
+                  <Check size={16} strokeWidth={1.5} className="mt-1 shrink-0 text-gold" aria-hidden="true" />
+                  {x}
+                </li>
+              ))}
+            </ul>
+          </div>
+        </div>
+      </section>
 
       {/* Related products */}
       <section className="bg-sand py-[clamp(80px,10vw,128px)]">
-        <Rail
-          label="More products"
-          speed={30}
-          itemClass="w-[70vw] sm:w-[300px]"
-          head={<SectionHead eyebrow="Products" title={<>Explore more <em>products.</em></>} />}
-        >
+        <Rail label="More products" speed={30} itemClass="w-[70vw] sm:w-[300px]" head={<SectionHead eyebrow="Products" title="Explore more products" />}>
           {related.map((p) => (
             <ProductCard key={p.slug} product={p} />
           ))}
         </Rail>
       </section>
-
-      <CtaBand title={doc?.closing ?? product.closing ?? 'Let’s create something distinctive.'} primary={{ label: 'Start a project', to: enquiry }} />
     </>
   )
 }

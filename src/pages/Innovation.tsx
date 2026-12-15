@@ -31,7 +31,7 @@ const technologies = [
     title: 'RFID technology',
     text: 'Intelligent tags and labels to support product identification, stock visibility and inventory management.',
     points: ['RFID labels and tags', 'Product identification', 'Stock visibility', 'Inventory management'],
-    picture: { src: photo('solutions-rfid-label-1.webp'), alt: 'RFID labels and tags', tone: 'navy' as const },
+    picture: { src: photo('rfid-care-label'), alt: 'RFID labels and tags', tone: 'navy' as const },
   },
   {
     id: 'variable-data',
@@ -94,7 +94,7 @@ export default function Innovation() {
             <li key={s.slug} className={i === 0 ? 'sm:col-span-2' : ''}>
               <Link to={`/innovation-technology/${s.slug}`} className="group flex h-full flex-col border border-gold-soft bg-white/40 transition-colors duration-500 hover:border-gold">
                 <span className={`block overflow-hidden bg-oat ${i === 0 ? 'aspect-[16/9] sm:aspect-[2/1]' : 'aspect-[16/9]'}`}>
-                  {s.image && <img src={s.image} alt="" loading="lazy" className="h-full w-full object-cover transition-transform duration-[900ms] ease-silk group-hover:scale-[1.04]" />}
+                  <Media picture={{ src: s.image, alt: s.name, tone: 'oat' }} compact className="h-full w-full" imgClassName="transition-transform duration-[900ms] ease-silk group-hover:scale-[1.04]" />
                 </span>
                 <span className="flex flex-1 flex-col gap-2 p-6">
                   <span className="font-serif text-[18px] text-gold">{String(i + 1).padStart(2, '0')}</span>

@@ -49,7 +49,7 @@ export const processes: Process[] = [
   },
   {
     id: 'printing',
-    name: 'Offset and digital printing',
+    name: 'Offset & digital printing',
     making: 'Hang tags',
     stages: ['Plate', 'Print', 'Stack'],
     feed: { kind: 'sheets', colours: ['#ffffff', '#f1ebe0'] },
@@ -72,7 +72,7 @@ export const processes: Process[] = [
   },
   {
     id: 'fabric-printing',
-    name: 'Fabric label printing',
+    name: 'Fabric printing',
     making: 'Care labels',
     stages: ['Print', 'Cure', 'Cut'],
     feed: { kind: 'roll', colours: ['#fbfaf5'] },
@@ -89,7 +89,7 @@ export const processes: Process[] = [
   },
   {
     id: 'foil',
-    name: 'Foil stamping and hole punching',
+    name: 'Foil stamping & finishing',
     making: 'Foil tags',
     stages: ['Foil', 'Emboss', 'Punch'],
     feed: { kind: 'sheets', colours: ['#1f1c19', '#0b1f52', '#f7f2e8'] },
@@ -106,7 +106,7 @@ export const processes: Process[] = [
   },
   {
     id: 'transfers',
-    name: 'Heat transfer printing',
+    name: 'Heat transfer labels',
     making: 'Transfers',
     stages: ['Print', 'Powder', 'Cure'],
     feed: { kind: 'roll', colours: ['#ffffff'] },
@@ -139,7 +139,7 @@ export const processes: Process[] = [
   },
   {
     id: 'rfid',
-    name: 'Variable data and RFID',
+    name: 'Smart labels & RFID',
     making: 'Smart tags',
     stages: ['Print', 'Encode', 'Verify'],
     feed: { kind: 'roll', colours: ['#ffffff'] },
@@ -156,7 +156,7 @@ export const processes: Process[] = [
   },
   {
     id: 'packaging',
-    name: 'Packaging and die cutting',
+    name: 'Packaging & die-cutting',
     making: 'Packaging',
     stages: ['Print', 'Die-cut', 'Fold'],
     feed: { kind: 'sheets', colours: ['#c39e6d', '#f3ede2', '#0b1f52'] },

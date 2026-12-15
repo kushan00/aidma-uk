@@ -19,7 +19,7 @@ export default function NotFound() {
       <div className="flex flex-col gap-6">
         <p className="eyebrow">Page not found</p>
         <h1 className="display">
-          This page has <em>come loose.</em>
+          This page has <em>come loose</em>
         </h1>
         <p className="lead max-w-[460px]">The page you are looking for has moved or no longer exists. Let’s get you back to something useful.</p>
         <div className="flex flex-wrap gap-4">

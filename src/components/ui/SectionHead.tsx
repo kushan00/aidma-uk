@@ -1,4 +1,5 @@
 import type { ReactNode } from 'react'
+import { noStop } from '../../lib/noStop'
 
 type Props = {
   eyebrow?: string
@@ -18,7 +19,7 @@ export function SectionHead({ eyebrow, title, intro, action, light, center, clas
     >
       <div className={`flex max-w-[720px] flex-col gap-5 ${center ? 'items-center' : ''}`} data-reveal>
         {eyebrow && <p className={`eyebrow ${light ? 'eyebrow-light' : ''}`}>{eyebrow}</p>}
-        <h2 className={`title ${light ? '!text-cream' : ''}`}>{title}</h2>
+        <h2 className={`title ${light ? '!text-cream' : ''}`}>{noStop(title)}</h2>
         {intro && <div className={`lead max-w-[620px] ${light ? '!text-mist' : ''}`}>{intro}</div>}
       </div>
       {action && <div data-reveal>{action}</div>}

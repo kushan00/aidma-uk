@@ -308,6 +308,14 @@ html.lenis body {
   .btn-ghost-light:hover {
     color: var(--color-navy);
   }
+  /* Gold outline on light panels (Design it yourself). */
+  .btn-gold {
+    border: 1px solid var(--color-gold);
+    color: var(--color-navy);
+  }
+  .btn-gold::before {
+    background: var(--color-gold-soft);
+  }
   .btn-red {
     background: var(--color-crimson);
     color: #fff;
@@ -469,7 +477,7 @@ html.lenis body {
 @media (min-width: 1024px) {
   .factory-stage {
     --hm: 300px;
-    --ml: max(24px, calc((100% - 1320px) / 2 + 24px));
+    --ml: 40px;
   }
 }
 .factory-machine {
@@ -485,8 +493,7 @@ html.lenis body {
 }
 .factory-floor {
   top: calc(var(--mt) + var(--hm) * 0.6);
-  background: linear-gradient(180deg, #ebe3d5 0%, #e5dccc 100%);
-  box-shadow: inset 0 1px 0 rgb(255 255 255 / 0.7);
+  background: none;
 }
 .factory-track {
   animation: f-drift var(--drift, 40s) linear infinite;
@@ -811,5 +818,24 @@ html.lenis body {
     animation-duration: 0.01ms !important;
     animation-iteration-count: 1 !important;
     transition-duration: 0.01ms !important;
+  }
+}
+
+/* Soft natural decorations (components/ui/Nature.tsx): a leaf shadow that moves like a light breeze. */
+.nature-sway {
+  transform-origin: 0 0;
+  animation: nature-sway 9s ease-in-out infinite alternate;
+}
+@keyframes nature-sway {
+  from {
+    transform: rotate(-1.5deg) translateY(0);
+  }
+  to {
+    transform: rotate(2deg) translateY(6px);
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .nature-sway {
+    animation: none;
   }
 }

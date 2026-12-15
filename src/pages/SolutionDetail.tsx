@@ -6,7 +6,8 @@ import { CtaBand } from '../components/ui/CtaBand'
 import { Faq } from '../components/ui/Faq'
 import { PageHero } from '../components/ui/PageHero'
 import { SectionHead } from '../components/ui/SectionHead'
-import { getDoc, photo } from '../data/pages'
+import { Media } from '../components/ui/Media'
+import { getDoc } from '../data/pages'
 import { solutions } from '../data/solutions'
 import { useTitle } from '../lib/useTitle'
 
@@ -27,7 +28,7 @@ export default function SolutionDetail() {
         title={doc.name}
         intro={doc.tagline}
         trail={[{ label: 'Innovation & Technology', to: '/innovation-technology' }, { label: doc.name }]}
-        picture={{ src: photo(doc.hero), alt: doc.name }}
+        picture={{ src: solutions.find((s) => s.slug === slug)?.image, alt: doc.name, tone: 'oat' }}
         actions={
           <>
             <ButtonLink to={enquiry} arrow>
@@ -58,7 +59,7 @@ export default function SolutionDetail() {
               <li key={s.slug}>
                 <Link to={`/innovation-technology/${s.slug}`} className="group flex h-full items-center gap-5 bg-cream p-5 transition-colors duration-500 hover:bg-white">
                   <span className="size-20 shrink-0 overflow-hidden bg-oat">
-                    {s.image && <img src={s.image} alt="" loading="lazy" className="h-full w-full object-cover transition-transform duration-[900ms] ease-silk group-hover:scale-[1.06]" />}
+                    <Media picture={{ src: s.image, alt: s.name, tone: 'oat' }} bare className="h-full w-full" />
                   </span>
                   <span className="flex min-w-0 flex-1 flex-col gap-1">
                     <span className="font-serif text-[22px] leading-tight text-navy">{s.name}</span>

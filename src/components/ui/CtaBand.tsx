@@ -1,5 +1,6 @@
 import type { ReactNode } from 'react'
 import { ButtonLink } from './Button'
+import { noStop } from '../../lib/noStop'
 
 type Props = {
   title?: ReactNode
@@ -29,7 +30,7 @@ export function CtaBand({
             <path d="M-20 80 C 200 140, 380 20, 640 90 S 1040 60, 1240 20" fill="none" stroke="#C60504" strokeWidth="1" opacity="0.35" vectorEffect="non-scaling-stroke" />
           </svg>
           <div className="mx-auto flex max-w-[820px] flex-col items-center gap-7">
-            <h2 className="font-serif text-[clamp(40px,5.4vw,68px)] font-light leading-[1.04] text-cream">{title}</h2>
+            <h2 className="font-serif text-[clamp(40px,5.4vw,68px)] font-light leading-[1.04] text-cream">{noStop(title)}</h2>
             <p className="lead max-w-[520px] !text-mist">{text}</p>
             <div className="mt-2 flex flex-wrap justify-center gap-4">
               <ButtonLink to={primary.to} variant="light" arrow>

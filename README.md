@@ -18,12 +18,12 @@ Page list and copy follow `Aidma_Website_Content_With_Inspiration.docx` (9 Decem
 | `/` | Home |
 | `/about` | About Us (AIDMA philosophy, vision, mission) |
 | `/products` | Products & Solutions (categories, product development & consultancy) |
-| `/products/:slug` | One page per product (16, incl. care, rotary, screen and thermal transfer labels, silicone patches and price tickets). Products with JFZ content (`src/data/content/pages.json`) render it through `DocBody`; the rest use the original template. |
+| `/products/:slug` | One page per product. Every page has the same sections from `changes.docx`: What is …?, … at a glance, Why choose AIDMA?, Made for, and a brand-focused contact card. The copy for the 13 products in that document is in `src/data/productPages.ts`; the other products build the same sections from `src/data/products.ts`. |
 | `/global-manufacturing` | Global Manufacturing (map of HQ, offices and manufacturing countries) |
 | `/innovation-technology` | Innovation & Technology overview, linking to every solution page (`#rfid`, `#dpp`, `#nfc`, `#guides` still work) |
 | `/innovation-technology/:slug` | Solution pages: `digital-product-passport`, `nfc`, `rfid-360`, `rfid-labels`, `rfid-hardware`, `rfid-software`, `guides` |
-| `/inspiration` | Inspiration, laid out like JFZ's: creative partner, creative & custom solutions, `#collections` (12), `#showrooms` |
-| `/inspiration/:slug` | One creative collection: story, samples, materials and technology |
+| `/inspiration` | Inspiration (AIDMA's own layout): intro, creative collections (`#collections`, 12 cards), materials & finishes, trend & sample books, connected product inspiration, bespoke design & development |
+| `/inspiration/:slug` | One creative collection: one image, the story, colour code (the `colors` in `pages.json`) and materials list |
 | `/sustainability` | Sustainability |
 | `/quality-compliance` | Quality & Compliance (`#certifications`) |
 | `/contact` | Contact Us (`?product=<slug>`, `?type=samples`, `?subject=` and `?design=` pre-fill the form) |
@@ -36,7 +36,7 @@ Old addresses redirect: `/global-network`, `/creative-solutions`, `/certificates
 
 - `src/index.css`: design tokens (palette from the approved homepage concept, Cormorant Garamond + Jost) and shared classes (`.btn`, `.eyebrow`, `.title`, …).
 - `src/data/`: all editable content: `site.ts` (contact details, navigation, AIDMA principles), `menus.ts` (dropdowns), `products.ts`, `certificates.ts`, `locations.json`, `solutions.ts` (solution names and order).
-- `src/data/content/pages.json` + `src/data/pages.ts`: product, solution and inspiration content adapted from jfzlp.com (AIDMA has JFZ's permission to reuse its text and photos; JFZ's name is replaced by AIDMA and JFZ-only facts are removed). Edit the JSON to change the wording. Photos are in `src/assets/images/jfz/` and looked up by file name with `photo()`.
+- `src/data/content/pages.json` + `src/data/pages.ts`: solution and inspiration content adapted from jfzlp.com (JFZ's name replaced by AIDMA, JFZ-only facts removed). Edit the JSON to change the wording. JFZ's photos are not used: `photo(name)` only finds AIDMA photos in `src/assets/images/aidma/`, and any other name shows the "Image to come" placeholder. To add a collection or solution image, put `<name>.webp` in that folder and use that name in the JSON.
 - `src/components/doc/DocBody.tsx`: renders a page document; each section gets an anchor from its title (e.g. `#choose-your-passport-label`).
 - `src/motion/usePageMotion.ts`: scroll animations, switched on with data attributes (`data-reveal`, `data-wipe`, `data-count`, `data-draw`, …).
 - `src/components/ui/`: Rail (self-moving card strip), Marquee, PageHero, Ledger, Steps, Faq, WorldMap, CtaBand, Media (photo or "image to come" placeholder).
@@ -49,7 +49,9 @@ When a real photo arrives, put it in `src/assets/images/`, import it in the data
 - Which manufacturing locations are owned facilities and which are partners (the map shows one marker type until confirmed): `src/data/locations.json`
 - Product detail lists (materials, finishes, options, FAQs) are drafts; minimum order quantities: `src/data/products.ts`
 - Certificates (DRAFT, the owner is confirming the list): `src/data/certificates.ts`. Logos are in `src/assets/images/certificates/`; SMETA and Higg Index have no logo yet and show a text seal. "RAIN Alliance member" is JFZ's wording: confirm AIDMA's own membership.
-- Many JFZ photos show the JFZ name or logo on the product (labels, tags, passport labels): replace them with AIDMA photos over time.
+- `src/assets/images/aidma/` holds AIDMA's own product photos, copied from `../AIDMA Website/` as webp (max 1600 px). `Care labels/carelabel.png` and `crlbl.png` were left out because they show another brand's name.
+- Images still to come: the 12 creative collections (one image each), solution pages, some menu previews.
+- Colour codes for Ajrakh and Celestial were chosen by us (the source page shows none): confirm them.
 - Dropdown menu links and descriptions: `src/data/menus.ts`
 - Product photography for categories still showing "Image to come" (Heat Transfers, Sublimation & DTF, Polybags, Self-Adhesive, RFID, and some menu previews)
 - Photo rights, from the image library (`../index.html`): check the source of `embossed-a-hang-tag`, `trims-branded`, `packaging-boxes` (mailer boxes), `label-collar`, `label-jacket` and both `printed-label-*` photos. `foil-hang-tag-knit` is kept in `src/assets/images` but not used, because its source is another brand's photo. All photos live in `src/assets/images`; the parent folder holds no image copies. `hang-tag` and `foil-hang-tag-red-dark` are stock photos: keep the licence note.
@@ -60,7 +62,9 @@ When a real photo arrives, put it in `src/assets/images/`, import it in the data
 ## Design rules from AIDMA's feedback
 
 - No italics anywhere (`em` is upright in `index.css`; don't add `italic` classes).
-- Page banners have no satin waves and no gold strip on the diagonal photo edge; no wave dividers between sections.
+- Page banners have no satin waves and no gold strip on the diagonal photo edge; no wave dividers between sections. (The one exception is the navy wave inside the Home "Design it yourself" panel, drawn to AIDMA's mock-up.)
+- Headings and short display lines have no closing full stop (`src/lib/noStop.ts` strips it in SectionHead, PageHero, CtaBand and the hero slider).
+- Bangladesh and Pakistan are shown on the map as ordinary manufacturing locations; there are no "upcoming" markers.
 
 ## Not wired up yet
 

@@ -2,7 +2,7 @@ import { useEffect, useMemo, useRef, useState } from 'react'
 import locationsData from '../../data/locations.json'
 import map from '../../data/world-map.json'
 
-type Location = { id: string; name: string; role: string; label: string; detail: string; upcoming?: boolean }
+type Location = { id: string; name: string; role: string; label: string; detail: string }
 type Filter = 'all' | 'offices' | 'manufacturing'
 
 const locations = locationsData.locations as Location[]
@@ -14,8 +14,7 @@ const matches = (role: string, f: Filter) => f === 'all' || (f === 'offices' ? r
 const groups: { title: string; test: (l: Location) => boolean }[] = [
   { title: 'Headquarters', test: (l) => l.role === 'hq' },
   { title: 'International offices', test: (l) => l.role === 'office' },
-  { title: 'Our upcoming facilities', test: (l) => !!l.upcoming },
-  { title: 'Manufacturing', test: (l) => l.role === 'manufacturing' && !l.upcoming },
+  { title: 'Manufacturing', test: (l) => l.role === 'manufacturing' },
 ]
 
 const TOUR = 3400 // ms per stop while the map shows itself
@@ -165,9 +164,6 @@ export function WorldMap({ filters = false, list = true }: { filters?: boolean; 
                   >
                     <circle cx={p[0]} cy={p[1]} r={2.6} fill="transparent" />
                     <circle cx={p[0]} cy={p[1]} r={1.4} fill={colour} opacity={0.3} className="animate-pulse-ring [transform-box:fill-box] [transform-origin:center]" />
-                    {l.upcoming && (
-                      <circle cx={p[0]} cy={p[1]} r={1.75} fill="none" stroke="#B90C10" strokeWidth={0.18} strokeDasharray="0.5 0.45" className="map-spin [transform-box:fill-box] [transform-origin:center]" />
-                    )}
                     <circle cx={p[0]} cy={p[1]} r={(l.role === 'hq' ? 0.25 : 0) + (on ? 1.1 : 0.8)} fill={colour} stroke="#FFFFFF" strokeWidth={0.28} style={{ transition: 'r .3s' }} />
                   </g>
                 )
@@ -219,7 +215,7 @@ export function WorldMap({ filters = false, list = true }: { filters?: boolean; 
                       >
                         <span aria-hidden="true" className={`size-2 shrink-0 rounded-full transition-transform duration-300 ${active === l.id ? 'scale-150' : ''}`} style={{ background: roleColour(l.role) }} />
                         <span className="truncate font-serif text-[18px] leading-tight">{l.name}</span>
-                        {l.upcoming && <span className="ml-auto text-[10px] uppercase tracking-[0.16em] text-crimson">Upcoming</span>}
+                        
                       </button>
                     </li>
                   ))}
@@ -237,7 +233,7 @@ function Card({ l }: { l: Location }) {
   return (
     <>
       <p className="flex items-center gap-2 text-[11px] uppercase tracking-[0.18em] text-gold">
-        <span aria-hidden="true" className="size-1.5 rounded-full" style={{ background: l.upcoming ? '#B90C10' : roleColour(l.role) }} />
+        <span aria-hidden="true" className="size-1.5 rounded-full" style={{ background: roleColour(l.role) }} />
         {l.label}
       </p>
       <p className="mt-1 font-serif text-[23px] leading-tight text-navy">{l.name}</p>
@@ -265,10 +261,6 @@ export function MapLegend({ className = '' }: { className?: string }) {
           {label}
         </li>
       ))}
-      <li className="flex items-center gap-2">
-        <span aria-hidden="true" className="size-3 rounded-full border border-dashed border-crimson" />
-        Upcoming AIDMA facilities
-      </li>
     </ul>
   )
 }

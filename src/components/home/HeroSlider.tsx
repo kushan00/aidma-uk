@@ -7,6 +7,7 @@ import collar from '../../assets/images/label-collar.jpg'
 import jacket from '../../assets/images/label-jacket.jpg'
 import boxes from '../../assets/images/packaging-boxes.jpg'
 import type { Picture } from '../../data/products'
+import { noStop } from '../../lib/noStop'
 import { prefersReducedMotion } from '../../motion/SmoothScroll'
 import { ButtonLink } from '../ui/Button'
 import { HeroPhoto, HeroRule } from '../ui/HeroFrame'
@@ -163,7 +164,7 @@ export function HeroSlider() {
               >
                 <div key={active ? `on-${index}` : 'off'} className="flex flex-col gap-6" onMouseEnter={() => setResting(true)} onMouseLeave={() => setResting(false)}>
                   <p className={`eyebrow !text-midnight ${active ? 'animate-rise' : ''}`}>{s.eyebrow}</p>
-                  <h1 className={`display !text-[clamp(42px,4.5vw,66px)] !leading-[1.04] !text-midnight ${active ? 'animate-rise [animation-delay:90ms]' : ''}`}>{s.title}</h1>
+                  <h1 className={`display !text-[clamp(42px,4.5vw,66px)] !leading-[1.04] !text-midnight ${active ? 'animate-rise [animation-delay:90ms]' : ''}`}>{noStop(s.title)}</h1>
                   <p className={`lead max-w-[480px] ${active ? 'animate-rise [animation-delay:180ms]' : ''}`}>{s.text}</p>
                   <div className={`mt-1 flex flex-wrap items-center gap-x-6 gap-y-4 ${active ? 'animate-rise [animation-delay:270ms]' : ''}`}>
                     {s.actions.map((a, n) =>

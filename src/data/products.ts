@@ -1,16 +1,7 @@
 import hangTag from '../assets/images/hang-tag.jpg'
-import collar from '../assets/images/label-collar.jpg'
-import jacket from '../assets/images/label-jacket.jpg'
 import boxes from '../assets/images/packaging-boxes.jpg'
 import embossedTag from '../assets/images/embossed-a-hang-tag.jpg'
-import foilTagDark from '../assets/images/foil-hang-tag-red-dark.jpg'
 import packagingCompliance from '../assets/images/packaging-compliance.jpg'
-import printedJacket from '../assets/images/printed-label-jacket.jpg'
-import printedCollar from '../assets/images/printed-label-shirt-collar.jpg'
-import qrTag from '../assets/images/qr-hang-tag.jpg'
-import creativeCollections from '../assets/images/creative-collections.jpg'
-import recycled from '../assets/images/recycled-materials.jpg'
-import sustainableTrims from '../assets/images/sustainable-trims.jpg'
 import trimsBranded from '../assets/images/trims-branded.jpg'
 import { photo } from './pages'
 
@@ -28,8 +19,8 @@ export const productGroups = ['Garment Labelling', 'Hangtags & Packaging', 'Trim
 export type ProductGroup = (typeof productGroups)[number]
 
 /**
- * A product category. Pages with JFZ-based content (data/pages.ts, matched by slug) take their body,
- * FAQs and closing line from there; the fields below then only feed cards, menus and the hero.
+ * A product category. The page copy (What is, At a glance, Why choose AIDMA, Made for) is in productPages.ts;
+ * products not listed there build those sections from the detail fields below.
  */
 export type Product = {
   slug: string
@@ -62,13 +53,14 @@ export const products: Product[] = [
     group: 'Garment Labelling',
     tagline: 'Brand, size and decorative labels',
     summary: 'Brand, size and decorative labels in a range of yarns, textures, colours and finishes.',
-    cover: { src: jacket, alt: 'Ivory woven AIDMA label stitched into a wool jacket', position: '50% 40%' },
+    cover: { src: photo('woven-labels-set'), alt: 'AIDMA woven labels in white, navy and black' },
     gallery: [
-      { src: jacket, alt: 'Woven label on a wool jacket' },
-      { alt: 'Damask main label, close up', tone: 'navy' },
-      { src: collar, alt: 'Satin label inside a shirt collar' },
-      { src: recycled, alt: 'Navy and ivory woven labels with recycled yarn', position: '30% 50%' },
-      { alt: 'Woven size tabs', tone: 'taupe' },
+      { src: photo('woven-labels-set'), alt: 'AIDMA woven labels in white, navy and black' },
+      { src: photo('woven-label-white'), alt: 'White woven AIDMA UK LTD label' },
+      { src: photo('woven-label-brown-collection'), alt: 'Brown woven collection label with a size tab' },
+      { src: photo('woven-label-black-premium'), alt: 'Black woven premium collection label' },
+      { src: photo('woven-label-teal'), alt: 'Teal woven label patch' },
+      { src: photo('woven-label-navy-border'), alt: 'Woven labels with a navy border' },
     ],
     whatIs: {
       title: 'Your identity, woven into the garment',
@@ -94,13 +86,12 @@ export const products: Product[] = [
     group: 'Garment Labelling',
     tagline: 'Branding, care, composition and size',
     summary: 'Custom printed branding, care, composition and size labels, tailored to customer specifications.',
-    cover: { src: printedCollar, alt: 'Printed AIDMA satin label inside a shirt collar', position: '50% 50%' },
+    cover: { src: photo('care-labels-set'), alt: 'A set of printed AIDMA care and size labels' },
     gallery: [
-      { src: printedCollar, alt: 'Printed satin brand label in a shirt collar' },
-      { src: printedJacket, alt: 'Printed brand label inside a wool jacket' },
-      { alt: 'Care labels with washing symbols', tone: 'oat' },
-      { alt: 'Composition and size labels on a roll', tone: 'sand' },
-      { alt: 'Multi-language care label', tone: 'taupe' },
+      { src: photo('care-labels-set'), alt: 'A set of printed AIDMA care and size labels' },
+      { src: photo('rotary-satin-roll'), alt: 'Printed care labels on satin tape' },
+      { src: photo('rotary-pink-satin'), alt: 'Printed labels on pink satin' },
+      { src: photo('care-label-long'), alt: 'Long printed care label with barcode' },
     ],
     whatIs: {
       title: 'Clear information, printed to your specification',
@@ -127,7 +118,14 @@ export const products: Product[] = [
     group: 'Garment Labelling',
     tagline: 'Clear information. Built to last.',
     summary: 'Care, composition, origin, size and product identification, printed to stay clear through the life of the garment.',
-    cover: { src: photo('jfz-photo-care-05.webp'), alt: 'A set of printed care labels' },
+    cover: { src: photo('care-labels-denim'), alt: 'Printed AIDMA care labels on denim' },
+    gallery: [
+      { src: photo('care-labels-denim'), alt: 'Printed AIDMA care labels on denim' },
+      { src: photo('care-label-black'), alt: 'Black printed care label' },
+      { src: photo('care-labels-cotton'), alt: 'Care labels with composition and symbols' },
+      { src: photo('care-labels-made-in-europe'), alt: 'Care labels made in Europe' },
+      { src: photo('care-label-on-fabric'), alt: 'Care label with barcode on fabric' },
+    ],
   },
   {
     slug: 'rotary-printed-labels',
@@ -135,7 +133,14 @@ export const products: Product[] = [
     group: 'Garment Labelling',
     tagline: 'Clear care information, at volume',
     summary: 'Fast, sharp rotary printing on satin, nylon and polyester tapes for large runs.',
-    cover: { src: photo('jfz-photo-cover-rotary.webp'), alt: 'Rotary printed labels on satin tape' },
+    cover: { src: photo('rotary-satin-roll'), alt: 'Rotary printed labels on a satin roll' },
+    gallery: [
+      { src: photo('rotary-satin-roll'), alt: 'Rotary printed labels on a satin roll' },
+      { src: photo('rotary-pink-satin'), alt: 'Rotary printed labels on pink satin' },
+      { src: photo('rotary-canvas-care-label'), alt: 'Printed canvas care label' },
+      { src: photo('rotary-black-labels'), alt: 'Black printed labels on grey fabric' },
+      { src: photo('rotary-care-label-roll'), alt: 'Printed care labels on a roll' },
+    ],
   },
   {
     slug: 'screen-printed-labels',
@@ -143,7 +148,14 @@ export const products: Product[] = [
     group: 'Garment Labelling',
     tagline: 'Bold colour, lasting finish',
     summary: 'Rich, opaque colour on cotton, canvas and synthetic tapes, consistent across materials.',
-    cover: { src: photo('jfz-photo-cover-screen.webp'), alt: 'Screen printed labels in bold colours' },
+    cover: { src: photo('screen-printing-press'), alt: 'AIDMA labels on a screen printing press' },
+    gallery: [
+      { src: photo('screen-printing-press'), alt: 'AIDMA labels on a screen printing press' },
+      { src: photo('screen-printed-satin-labels'), alt: 'Screen printed labels on cream satin' },
+      { src: photo('screen-printed-black-labels'), alt: 'Screen printed black labels' },
+      { src: photo('screen-printed-canvas-labels'), alt: 'Screen printed canvas labels' },
+      { src: photo('screen-printed-brown-label'), alt: 'Screen printed brown label' },
+    ],
   },
   {
     slug: 'thermal-transfer-labels',
@@ -151,19 +163,25 @@ export const products: Product[] = [
     group: 'Garment Labelling',
     tagline: 'Barcodes and variable data that last',
     summary: 'Sizes, barcodes and batch data printed on demand, accurate from the factory to the shelf.',
-    cover: { src: photo('jfz-cat-thermal-01.webp'), alt: 'Thermal transfer printed labels with barcodes' },
+    cover: { src: photo('thermal-transfer-printer'), alt: 'Care label coming off a thermal transfer printer' },
+    gallery: [
+      { src: photo('thermal-transfer-printer'), alt: 'Care label coming off a thermal transfer printer' },
+      { src: photo('thermal-transfer-tags'), alt: 'Thermal transfer printed tags with sizes and prices' },
+      { src: photo('thermal-transfer-tags-beige'), alt: 'Thermal transfer printed tags on beige fabric' },
+    ],
   },
   {
     slug: 'heat-transfers',
-    name: 'Heat Transfers',
+    name: 'Heat Transfer Labels',
     group: 'Garment Labelling',
     tagline: 'Low-profile garment branding',
     summary: 'Functional, low-profile garment branding for activewear, childrenswear, underwear and other apparel categories.',
-    cover: { alt: 'Heat transfer logo applied inside a garment neckline', tone: 'taupe' },
+    cover: { src: photo('heat-transfer-tagless'), alt: 'Tagless heat transfer label being applied' },
     gallery: [
-      { alt: 'Tagless heat transfer neck label', tone: 'taupe' },
-      { alt: 'Heat transfer logo on activewear', tone: 'navy' },
-      { alt: 'Heat transfer sheets ready for application', tone: 'stone' },
+      { src: photo('heat-transfer-tagless'), alt: 'Tagless heat transfer label being applied' },
+      { src: photo('heat-transfer-collection'), alt: 'Heat transfer label collection' },
+      { src: photo('heat-transfer-premium-wear'), alt: 'Heat transfer premium wear labels' },
+      { src: photo('screen-printed-neck-label'), alt: 'Printed neck label inside a T-shirt' },
     ],
     whatIs: {
       title: 'Branding without a label to feel',
@@ -184,7 +202,7 @@ export const products: Product[] = [
   },
   {
     slug: 'leather-and-rubber-labels',
-    name: 'Leather & Rubber Labels',
+    name: 'Leather, Jacron & PU Patches',
     group: 'Garment Labelling',
     tagline: 'Distinctive patches and branding',
     summary: 'Distinctive patches and decorative branding in a variety of textures, shapes and finishes.',
@@ -192,8 +210,7 @@ export const products: Product[] = [
     family: ['silicone-patches'],
     gallery: [
       { src: trimsBranded, alt: 'AIDMA logo debossed, printed, embossed and moulded on patches', position: '30% 50%' },
-      { alt: 'Rubber badge with raised logo', tone: 'navy' },
-      { alt: 'PU patch with printed details', tone: 'stone' },
+      { src: photo('rubber-patch-performance'), alt: 'AIDMA patch on performance wear' },
     ],
     whatIs: {
       title: 'Branding with texture and depth',
@@ -215,7 +232,11 @@ export const products: Product[] = [
     group: 'Garment Labelling',
     tagline: 'Flexible, soft-touch, three-dimensional',
     summary: 'Soft, raised silicone badges in colours matched to your brand, made for performance and sportswear.',
-    cover: { src: photo('jfz-silicone-patches.webp'), alt: 'Raised silicone patches in brand colours' },
+    cover: { src: photo('silicone-patches-colours'), alt: 'Raised AIDMA silicone patches in colours' },
+    gallery: [
+      { src: photo('silicone-patches-colours'), alt: 'Raised AIDMA silicone patches in colours' },
+      { src: photo('rubber-patch-performance'), alt: 'AIDMA patch on performance wear' },
+    ],
   },
   {
     slug: 'sublimation-and-dtf-printing',
@@ -250,19 +271,21 @@ export const products: Product[] = [
   /* ---------------- Hangtags & Packaging ---------------- */
   {
     slug: 'hangtags-and-swing-tickets',
-    name: 'Hangtags & Swing Tickets',
+    name: 'Hang Tags',
     family: ['price-tickets'],
     group: 'Hangtags & Packaging',
     tagline: 'Paperboards, printing and finishes',
     summary:
       'Custom paperboards, printing and finishes, including embossing, foil stamping and die-cutting. Barcode, QR and variable data options are available according to requirements.',
-    cover: { src: hangTag, alt: 'AIDMA hang tag with gold foil logo on a rust jumper', position: '50% 55%' },
+    cover: { src: photo('hang-tag-black'), alt: 'Black AIDMA hang tag with gold logo' },
     gallery: [
-      { src: hangTag, alt: 'Gold foil hang tag on a rust jumper' },
+      { src: photo('hang-tag-black'), alt: 'Black AIDMA hang tag with gold logo' },
+      { src: photo('hang-tag-scalloped'), alt: 'Scalloped ivory AIDMA UK hang tag' },
+      { src: photo('hang-tag-kraft'), alt: 'Kraft AIDMA premium hang tag' },
+      { src: photo('hang-tag-burgundy'), alt: 'Burgundy AIDMA hang tag with ribbon' },
+      { src: photo('hang-tags-collection'), alt: 'A collection of AIDMA hang tags and labels' },
+      { src: hangTag, alt: 'Gold foil AIDMA hang tag on a rust jumper', position: '50% 55%' },
       { src: embossedTag, alt: 'Ivory hang tag with a blind embossed A' },
-      { src: foilTagDark, alt: 'Gold foil hang tag against a dark backdrop' },
-      { src: qrTag, alt: 'Swing ticket with a printed QR code', position: '50% 42%' },
-      { alt: 'Die-cut tag shapes', tone: 'stone' },
     ],
     whatIs: {
       title: 'The first thing a customer touches',
@@ -288,11 +311,15 @@ export const products: Product[] = [
     group: 'Hangtags & Packaging',
     tagline: 'Accurate data, every ticket',
     summary: 'Variable data price tickets printed to retailer templates: prices, sizes, barcodes and SKUs.',
-    cover: { src: photo('jfz-cat-price-ticket-04.webp'), alt: 'Variable data price tickets with barcodes' },
+    cover: { src: photo('price-tickets-beige'), alt: 'AIDMA price tickets with barcodes' },
+    gallery: [
+      { src: photo('price-tickets-beige'), alt: 'AIDMA price tickets with barcodes' },
+      { src: photo('price-ticket-black'), alt: 'Black AIDMA price ticket' },
+    ],
   },
   {
     slug: 'paper-and-cardboard-packaging',
-    name: 'Paper & Cardboard Packaging',
+    name: 'Packaging & Shopping Bags',
     group: 'Hangtags & Packaging',
     tagline: 'Boxes, sleeves, bags and cartons',
     summary: 'Retail boxes, gift boxes, sleeves, inserts, hosiery and underwear packaging, paper bags and garment cartons.',
@@ -356,11 +383,10 @@ export const products: Product[] = [
     group: 'Hangtags & Packaging',
     tagline: 'Retail identification',
     summary: 'Barcode labels, size strips, price and hygiene stickers and other retail identification products.',
-    cover: { alt: 'Rolls of barcode and size stickers', tone: 'sand' },
+    cover: { src: photo('adhesive-labels-denim'), alt: 'Self-adhesive size labels on folded jeans' },
     gallery: [
-      { alt: 'Barcode labels on a roll', tone: 'sand' },
-      { alt: 'Size strips', tone: 'stone' },
-      { alt: 'Hygiene stickers', tone: 'oat' },
+      { src: photo('adhesive-labels-denim'), alt: 'Self-adhesive size labels on folded jeans' },
+      { src: photo('adhesive-size-labels'), alt: 'Self-adhesive size labels on polo shirts' },
     ],
     whatIs: {
       title: 'The details retail depends on',
@@ -383,18 +409,16 @@ export const products: Product[] = [
   /* ---------------- Trims & Accessories ---------------- */
   {
     slug: 'trims-and-accessories',
-    name: 'Trims & Accessories',
+    name: 'Complete Your Product',
     group: 'Trims & Accessories',
     tagline: 'Details that complete the garment',
     summary:
       'Metal plates and badges, cords, ribbons, buttons, tag fasteners, seals, woven tapes, webbing and decorative patches designed to complement the garment and brand identity.',
-    cover: { src: sustainableTrims, alt: 'Kraft tags, cotton cord and woven tape trims', position: '40% 50%' },
+    cover: { src: photo('labels-tags-flat-lay'), alt: 'AIDMA labels and tags laid out together' },
     gallery: [
-      { src: sustainableTrims, alt: 'Tags, cotton cord and woven tape' },
-      { src: trimsBranded, alt: 'Branded leather, woven and embossed patches', position: '50% 50%' },
-      { src: creativeCollections, alt: 'Coordinated tag, label and navy ribbon' },
-      { alt: 'Metal plates and badges', tone: 'navy' },
-      { alt: 'Buttons and tag fasteners', tone: 'taupe' },
+      { src: photo('labels-tags-flat-lay'), alt: 'AIDMA labels and tags laid out together' },
+      { src: photo('hang-tags-collection'), alt: 'Hang tags, labels and size tabs' },
+      { src: photo('woven-labels-flat-lay'), alt: 'Woven labels and size tabs' },
     ],
     whatIs: {
       title: 'Consistent details, one partner',
