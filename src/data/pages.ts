@@ -63,7 +63,9 @@ export const collections: Collection[] = (() => {
     const d = docs[`collection:${slug}`] ?? Object.values(docs).find((x) => x.kind === 'collection' && x.name === c.title)
     // Short display lines carry no closing full stop (client request).
     const bare = (s?: string) => s?.trim().replace(/\.$/, '')
-    if (d) list.push({ ...d, tagline: bare(d.tagline), line: bare(c.text ?? d.tagline) ?? '', cover: block?.images?.[i]?.src ?? d.hero })
+    // AIDMA's own collection photo (assets/images/aidma/collection-<slug>.webp) when there is one.
+    const own = d && photo(`collection-${d.slug}`) ? `collection-${d.slug}` : undefined
+    if (d) list.push({ ...d, hero: own ?? d.hero, tagline: bare(d.tagline), line: bare(c.text ?? d.tagline) ?? '', cover: own ?? block?.images?.[i]?.src ?? d.hero })
   })
   return list
 })()

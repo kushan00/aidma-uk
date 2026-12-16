@@ -50,7 +50,8 @@ When a real photo arrives, put it in `src/assets/images/`, import it in the data
 - Product detail lists (materials, finishes, options, FAQs) are drafts; minimum order quantities: `src/data/products.ts`
 - Certificates (DRAFT, the owner is confirming the list): `src/data/certificates.ts`. Logos are in `src/assets/images/certificates/`; SMETA and Higg Index have no logo yet and show a text seal. "RAIN Alliance member" is JFZ's wording: confirm AIDMA's own membership.
 - `src/assets/images/aidma/` holds AIDMA's own product photos as webp (max 1600 px), copied from `../AIDMA Website/`, `../More New images/` and the pictures in `new changes.docx`. The eight RFID format photos (`rfid-*`, `nfc-*`) came from the document at about 320 px: ask for larger originals. `Care labels/carelabel.png` and `crlbl.png` were left out because they show another brand's name.
-- Images still to come: the 12 creative collections (one image each), solution pages, some menu previews.
+- Creative collection photos are `src/assets/images/aidma/collection-<slug>.webp` (from `../creative collection/`); `collections` in `src/data/pages.ts` picks them up by slug for the cards, the collection pages and the Home rail.
+- Images still to come: some solution pages and menu previews.
 - Colour codes for Ajrakh and Celestial were chosen by us (the source page shows none): confirm them.
 - Dropdown menu links and descriptions: `src/data/menus.ts`
 - Product photography for categories still showing "Image to come" (Heat Transfers, Sublimation & DTF, Polybags, Self-Adhesive, RFID, and some menu previews)
