@@ -149,16 +149,15 @@ html.lenis body {
 
 /* ---------- Components ---------- */
 @layer components {
-  /* Page width: 1320px like the concept, 40px side padding on desktop. */
+  /* Page width: full screen width (client request), with side padding that grows with the screen. */
   .wrap {
     width: 100%;
-    max-width: 1320px;
     margin-inline: auto;
     padding-inline: 20px;
   }
   @media (min-width: 768px) {
     .wrap {
-      padding-inline: 40px;
+      padding-inline: clamp(40px, 3.6vw, 80px);
     }
   }
 

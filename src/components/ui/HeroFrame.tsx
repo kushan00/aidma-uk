@@ -7,7 +7,7 @@ import type { ReactNode } from 'react'
  */
 
 /** Diagonal on wide screens, a gentle slope along the top on phones. */
-// The photo grows with the screen but stops short of the 1320px copy column on very wide screens.
+// The photo grows with the screen but leaves the left half to the copy.
 const cut = 'lg:absolute lg:inset-y-0 lg:right-0 lg:left-auto lg:w-[min(59%,calc(50%_+_90px))] [clip-path:polygon(0_9%,100%_0,100%_100%,0_100%)] lg:[clip-path:polygon(23%_0,100%_0,100%_100%,0_100%)]'
 
 /** The photo area. Children fill it (an image, or a stack of slides). */
