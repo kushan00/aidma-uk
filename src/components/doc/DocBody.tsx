@@ -2,6 +2,7 @@ import { ArrowRight, Check, ChevronLeft, ChevronRight } from 'lucide-react'
 import { useEffect, useState, type ReactNode } from 'react'
 import { Link } from 'react-router'
 import { photo, type DocBlock, type DocCard, type DocImage, type DocLink, type PageDoc } from '../../data/pages'
+import { noStop } from '../../lib/noStop'
 import { ButtonLink } from '../ui/Button'
 import { Media } from '../ui/Media'
 import { SectionHead } from '../ui/SectionHead'
@@ -305,7 +306,7 @@ function Block({ b, alt, enquiry }: { b: DocBlock; alt: boolean; enquiry: string
   }
 
   const splitImage = !cards.length && loose.length === 1 && (b.paras?.length ?? 0) > 0
-  const id = t.replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '') || undefined
+  const id = anchor(title)
   return (
     <section id={id} className={`scroll-mt-24 ${alt ? 'bg-sand' : ''}`}>
       <div className="wrap section flex flex-col gap-10">
@@ -363,12 +364,50 @@ function Block({ b, alt, enquiry }: { b: DocBlock; alt: boolean; enquiry: string
   )
 }
 
+const anchor = (title?: string) => (title ?? '').toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '') || undefined
+
+/** A section with only text (no cards, images, links or table): these sit side by side when they follow each other. */
+const isPlain = (b: DocBlock) => {
+  const t = (b.title ?? '').toLowerCase()
+  return !!b.title && !b.cards?.length && !b.images?.length && !b.links?.length && !b.table?.length && t !== 'made for' && !t.startsWith('planning')
+}
+
+/** Short text-only sections in one row of columns, so each one does not leave an empty half page. */
+function TextRow({ blocks, alt }: { blocks: DocBlock[]; alt: boolean }) {
+  const cols = blocks.length === 3 ? 'lg:grid-cols-3' : blocks.length === 2 ? 'lg:grid-cols-2' : 'lg:grid-cols-2 2xl:grid-cols-4'
+  return (
+    <section className={alt ? 'bg-sand' : ''}>
+      <div className={`wrap section grid gap-12 ${cols} lg:gap-0`} data-reveal-group>
+        {blocks.map((b, i) => (
+          <div
+            key={(b.title ?? '') + i}
+            id={anchor(b.title)}
+            className={`flex scroll-mt-24 flex-col gap-6 lg:px-[clamp(28px,3vw,56px)] ${i === 0 ? 'lg:pl-0' : 'lg:border-l lg:border-gold-soft'} ${i === blocks.length - 1 ? 'lg:pr-0' : ''}`}
+          >
+            <span className="font-serif text-[18px] text-gold">{n2(i)}</span>
+            <h2 className="font-serif text-[clamp(28px,2.4vw,40px)] font-light leading-[1.12] text-navy">{noStop(b.title)}</h2>
+            <Paras paras={b.paras} />
+            {b.bullets?.length ? <Bullets items={b.bullets} cols={b.bullets.length > 4 ? 2 : 1} /> : null}
+          </div>
+        ))}
+      </div>
+    </section>
+  )
+}
+
 /** The intro (text with slider or photo) and every section of a page document. */
 export function DocBody({ doc, enquiry = '/contact#enquiry', skip = [] }: { doc: PageDoc; enquiry?: string; skip?: string[] }) {
   const { intro } = doc
   const slides = doc.slides?.length ? doc.slides : intro.image ? [intro.image] : []
   const blocks = (doc.blocks ?? []).filter((b) => !skip.includes(b.title ?? ''))
   const hasIntro = intro.paras?.length || intro.bullets?.length
+  // Consecutive text-only sections share one row (up to four).
+  const rows: DocBlock[][] = []
+  blocks.forEach((b) => {
+    const last = rows[rows.length - 1]
+    if (last && isPlain(b) && isPlain(last[0]) && last.length < 4) last.push(b)
+    else rows.push([b])
+  })
   return (
     <>
       {hasIntro || slides.length ? (
@@ -396,9 +435,13 @@ export function DocBody({ doc, enquiry = '/contact#enquiry', skip = [] }: { doc:
           <LinkCards links={intro.links} />
         </section>
       ) : null}
-      {blocks.map((b, i) => (
-        <Block key={(b.title ?? '') + i} b={b} alt={i % 2 === 0} enquiry={enquiry} />
-      ))}
+      {rows.map((r, i) =>
+        r.length > 1 ? (
+          <TextRow key={(r[0].title ?? '') + i} blocks={r} alt={i % 2 === 0} />
+        ) : (
+          <Block key={(r[0].title ?? '') + i} b={r[0]} alt={i % 2 === 0} enquiry={enquiry} />
+        ),
+      )}
     </>
   )
 }

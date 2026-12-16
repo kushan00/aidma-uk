@@ -36,7 +36,7 @@ Old addresses redirect: `/global-network`, `/creative-solutions`, `/certificates
 
 - `src/index.css`: design tokens (palette from the approved homepage concept, Cormorant Garamond + Jost) and shared classes (`.btn`, `.eyebrow`, `.title`, …).
 - `src/data/`: all editable content: `site.ts` (contact details, navigation, AIDMA principles), `menus.ts` (dropdowns), `products.ts`, `certificates.ts`, `locations.json`, `solutions.ts` (solution names and order).
-- `src/data/content/pages.json` + `src/data/pages.ts`: solution and inspiration content adapted from jfzlp.com (JFZ's name replaced by AIDMA, JFZ-only facts removed). Edit the JSON to change the wording. JFZ's photos are not used: `photo(name)` only finds AIDMA photos in `src/assets/images/aidma/`, and any other name shows the "Image to come" placeholder. To add a collection or solution image, put `<name>.webp` in that folder and use that name in the JSON.
+- `src/data/content/pages.json` + `src/data/pages.ts`: solution and inspiration content adapted from jfzlp.com (JFZ's name replaced by AIDMA, JFZ-only facts removed). Edit the JSON to change the wording. JFZ's photos are not used, except the six passport label photos in "Choose your passport label" (client request, `src/assets/images/jfz-passport/`): `photo(name)` finds photos in those two folders, and any other name shows the "Image to come" placeholder. To add a collection or solution image, put `<name>.webp` in that folder and use that name in the JSON.
 - `src/components/doc/DocBody.tsx`: renders a page document; each section gets an anchor from its title (e.g. `#choose-your-passport-label`).
 - `src/motion/usePageMotion.ts`: scroll animations, switched on with data attributes (`data-reveal`, `data-wipe`, `data-count`, `data-draw`, …).
 - `src/components/ui/`: Rail (self-moving card strip), Marquee, PageHero, Ledger, Steps, Faq, WorldMap, CtaBand, Media (photo or "image to come" placeholder).
@@ -49,7 +49,7 @@ When a real photo arrives, put it in `src/assets/images/`, import it in the data
 - Which manufacturing locations are owned facilities and which are partners (the map shows one marker type until confirmed): `src/data/locations.json`
 - Product detail lists (materials, finishes, options, FAQs) are drafts; minimum order quantities: `src/data/products.ts`
 - Certificates (DRAFT, the owner is confirming the list): `src/data/certificates.ts`. Logos are in `src/assets/images/certificates/`; SMETA and Higg Index have no logo yet and show a text seal. "RAIN Alliance member" is JFZ's wording: confirm AIDMA's own membership.
-- `src/assets/images/aidma/` holds AIDMA's own product photos, copied from `../AIDMA Website/` as webp (max 1600 px). `Care labels/carelabel.png` and `crlbl.png` were left out because they show another brand's name.
+- `src/assets/images/aidma/` holds AIDMA's own product photos as webp (max 1600 px), copied from `../AIDMA Website/`, `../More New images/` and the pictures in `new changes.docx`. The eight RFID format photos (`rfid-*`, `nfc-*`) came from the document at about 320 px: ask for larger originals. `Care labels/carelabel.png` and `crlbl.png` were left out because they show another brand's name.
 - Images still to come: the 12 creative collections (one image each), solution pages, some menu previews.
 - Colour codes for Ajrakh and Celestial were chosen by us (the source page shows none): confirm them.
 - Dropdown menu links and descriptions: `src/data/menus.ts`

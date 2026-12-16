@@ -1,9 +1,3 @@
-import hangTag from '../assets/images/hang-tag.jpg'
-import collar from '../assets/images/label-collar.jpg'
-import jacket from '../assets/images/label-jacket.jpg'
-import boxes from '../assets/images/packaging-boxes.jpg'
-import sustainableTrims from '../assets/images/sustainable-trims.jpg'
-import trimsBranded from '../assets/images/trims-branded.jpg'
 import { photo } from './pages'
 import type { Picture } from './products'
 
@@ -34,7 +28,7 @@ export const productsMenu: Menu = {
     title: 'Products',
     text: 'Everything your garment carries, from the label in the collar to the box it arrives in.',
     to: '/products',
-    picture: { src: boxes, alt: 'Stack of AIDMA branded mailer boxes', position: '30% 40%' },
+    picture: { src: photo('cover-hero-coat-shirt'), alt: 'Coat and shirt with AIDMA labels and hang tags beside branded boxes', position: '50% 55%' },
   },
   columns: [
     {
@@ -44,7 +38,7 @@ export const productsMenu: Menu = {
           label: 'Woven Labels',
           to: '/products/woven-labels',
           text: 'Damask, satin and taffeta labels woven in fine detail.',
-          picture: { src: jacket, alt: 'Ivory woven AIDMA label in a wool jacket', position: '50% 40%' },
+          picture: { src: photo('woven-labels-trio'), alt: 'Cream, sand and navy AIDMA woven labels' },
         },
         {
           label: 'Care Labels',
@@ -91,7 +85,7 @@ export const productsMenu: Menu = {
           label: 'Hang Tags',
           to: '/products/hangtags-and-swing-tickets',
           text: 'Embossed, foiled and textured tags on premium boards.',
-          picture: { src: hangTag, alt: 'AIDMA hang tag with gold foil logo', position: '50% 55%' },
+          picture: { src: photo('hang-tags-cream-pair'), alt: 'Two AIDMA hang tags with cotton strings', position: '50% 55%' },
         },
         {
           label: 'Price Tickets',
@@ -108,13 +102,13 @@ export const productsMenu: Menu = {
           label: 'Leather, Jacron & PU',
           to: '/products/leather-and-rubber-labels',
           text: 'Debossed and printed patches for denim and outerwear.',
-          picture: { src: trimsBranded, alt: 'Debossed leather and printed AIDMA patches', position: '12% 50%' },
+          picture: { src: photo('leather-patch-denim-tags'), alt: 'Debossed leather AIDMA patch on denim jeans' },
         },
         {
           label: 'Silicone Patches',
           to: '/products/silicone-patches',
           text: 'Soft, raised badges in colours matched to your brand.',
-          picture: { src: photo('silicone-patches-colours'), alt: 'Silicone patches' },
+          picture: { src: photo('silicone-patches-bars'), alt: 'AIDMA silicone patches in soft colours' },
         },
       ],
     },
@@ -125,13 +119,13 @@ export const productsMenu: Menu = {
           label: 'Packaging & Shopping Bags',
           to: '/products/paper-and-cardboard-packaging',
           text: 'Boxes, mailers, carrier bags and dust bags.',
-          picture: { src: boxes, alt: 'AIDMA branded mailer boxes', position: '30% 40%' },
+          picture: { src: photo('packaging-taupe-gift-set'), alt: 'AIDMA shopping bag and gift box', position: '50% 60%' },
         },
         {
           label: 'Complete Your Product',
           to: '/products/trims-and-accessories',
           text: 'Drawcords, tapes, seals and the finishing trims.',
-          picture: { src: sustainableTrims, alt: 'Tags, cotton cord and woven tape trims', position: '40% 50%' },
+          picture: { src: photo('cover-option-sewing-boxes'), alt: 'An AIDMA label sewn in beside a hang tag and boxes' },
         },
       ],
     },
@@ -147,7 +141,7 @@ export const solutionsMenu: Menu = {
     title: 'Solutions',
     text: 'RFID, variable data and Digital Product Passport support that connect physical products with digital information.',
     to: '/innovation-technology',
-    picture: { src: collar, alt: 'AIDMA satin label in a shirt collar' },
+    picture: { src: photo('hero-connected-label'), alt: 'AIDMA label in a navy garment with a connected signal' },
   },
   columns: [
     {
@@ -157,7 +151,7 @@ export const solutionsMenu: Menu = {
           label: 'Passport Overview',
           to: '/innovation-technology/digital-product-passport',
           text: 'What a Digital Product Passport is and how to prepare for it.',
-          picture: { alt: 'Digital Product Passport labels' },
+          picture: { src: photo('dpp-passport-overview'), alt: 'Digital Product Passport labels and app' },
         },
         {
           label: 'Labels & Specifications',
@@ -174,7 +168,7 @@ export const solutionsMenu: Menu = {
           label: 'RFID Overview',
           to: '/innovation-technology/rfid-360',
           text: 'Labels, hardware and software from one partner.',
-          picture: { src: photo('rfid-care-label'), alt: 'RFID 360°', tone: 'stone' },
+          picture: { src: photo('rfid-tags-roll'), alt: 'RFID 360°', tone: 'stone' },
         },
         {
           label: 'RFID Labels & Tags',

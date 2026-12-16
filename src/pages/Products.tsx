@@ -1,6 +1,5 @@
 import { useState } from 'react'
 import bespoke from '../assets/images/bespoke-design.jpg'
-import boxes from '../assets/images/packaging-boxes.jpg'
 import { ButtonLink } from '../components/ui/Button'
 import { CtaBand } from '../components/ui/CtaBand'
 import { Marquee } from '../components/ui/Marquee'
@@ -8,6 +7,7 @@ import { Media } from '../components/ui/Media'
 import { PageHero } from '../components/ui/PageHero'
 import { ProductCard } from '../components/ui/ProductCard'
 import { SectionHead } from '../components/ui/SectionHead'
+import { photo } from '../data/pages'
 import { productGroups, products } from '../data/products'
 import { useTitle } from '../lib/useTitle'
 
@@ -69,7 +69,7 @@ export default function Products() {
         }
         intro="We develop and manufacture customised solutions that combine creativity, functionality, quality and commercial performance. Each product is tailored to the brand’s identity, technical requirements and intended application."
         trail={[{ label: 'Products & Solutions' }]}
-        picture={{ src: boxes, alt: 'Stack of AIDMA branded boxes', position: '30% 40%' }}
+        picture={{ src: photo('cover-hero-shirt-shadow'), alt: 'Shirt with an AIDMA label and hang tag in front of branded boxes and a pouch', position: '50% 60%' }}
         actions={
           <>
             <ButtonLink to={requirementsLink} arrow>

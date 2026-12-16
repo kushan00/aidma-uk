@@ -2,10 +2,7 @@ import { useGSAP } from '@gsap/react'
 import gsap from 'gsap'
 import { ArrowLeft, ArrowRight, Pause, Play } from 'lucide-react'
 import { useCallback, useEffect, useRef, useState, type KeyboardEvent, type ReactNode, type TouchEvent } from 'react'
-import hangTag from '../../assets/images/hang-tag.jpg'
-import collar from '../../assets/images/label-collar.jpg'
-import jacket from '../../assets/images/label-jacket.jpg'
-import boxes from '../../assets/images/packaging-boxes.jpg'
+import { photo } from '../../data/pages'
 import type { Picture } from '../../data/products'
 import { noStop } from '../../lib/noStop'
 import { prefersReducedMotion } from '../../motion/SmoothScroll'
@@ -36,7 +33,7 @@ const slides: Slide[] = [
       { label: 'Our global network', to: '/global-manufacturing' },
       { label: 'Contact us', to: '/contact' },
     ],
-    main: { src: collar, alt: 'Satin shirt collar with an AIDMA woven label' },
+    main: { src: photo('hero-packaging-set'), alt: 'AIDMA shopping bag, gift boxes, pouch and tissue', position: '50% 55%' },
   },
   {
     eyebrow: 'Products & solutions',
@@ -50,7 +47,7 @@ const slides: Slide[] = [
       { label: 'Explore our solutions', to: '/products' },
       { label: 'Discuss your requirements', to: '/contact?type=product#enquiry' },
     ],
-    main: { src: hangTag, alt: 'AIDMA hang tag with gold foil logo on a rust jumper', position: '50% 58%' },
+    main: { src: photo('hero-branding-flatlay'), alt: 'AIDMA woven labels, hang tags, pouch and gift box laid out together', position: '50% 50%' },
   },
   {
     eyebrow: 'Global manufacturing',
@@ -64,7 +61,7 @@ const slides: Slide[] = [
       { label: 'Our global network', to: '/global-manufacturing' },
       { label: 'Contact us', to: '/contact' },
     ],
-    main: { src: boxes, alt: 'Stack of AIDMA branded boxes', position: '30% 40%' },
+    main: { src: photo('cover-hero-unboxing-hands'), alt: 'Hands fixing an AIDMA label beside an open branded box and hang tag', position: '50% 55%' },
   },
   {
     eyebrow: 'Innovation & technology',
@@ -78,7 +75,7 @@ const slides: Slide[] = [
       { label: 'Innovation & technology', to: '/innovation-technology' },
       { label: 'Digital Product Passport', to: '/innovation-technology/digital-product-passport' },
     ],
-    main: { src: jacket, alt: 'Ivory woven AIDMA label inside a wool jacket', position: '50% 40%' },
+    main: { src: photo('hero-connected-label'), alt: 'AIDMA label in a navy garment with a connected signal', position: '50% 45%' },
   },
 ]
 

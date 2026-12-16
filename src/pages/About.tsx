@@ -3,7 +3,6 @@ import { useEffect, useState } from 'react'
 import bdLtd from '../assets/images/companies/aidma-bangladesh-ltd.jpg'
 import pkLtd from '../assets/images/companies/aidma-pakistan-ltd.jpg'
 import ukLtd from '../assets/images/companies/aidma-uk-ltd.jpg'
-import collar from '../assets/images/label-collar.jpg'
 import jacket from '../assets/images/label-jacket.jpg'
 import { ButtonLink } from '../components/ui/Button'
 import { CtaBand } from '../components/ui/CtaBand'
@@ -12,6 +11,7 @@ import { Media } from '../components/ui/Media'
 import { PageHero } from '../components/ui/PageHero'
 import { SectionHead } from '../components/ui/SectionHead'
 import { networkStats } from '../components/ui/WorldMap'
+import { photo } from '../data/pages'
 import { aidma, company } from '../data/site'
 import { useTitle } from '../lib/useTitle'
 
@@ -123,7 +123,7 @@ export default function About() {
         }
         intro="AIDMA is a UK-based global manufacturer specialising in garment labelling, packaging, trims and intelligent product identification solutions for the fashion and apparel industry."
         trail={[{ label: 'About Us' }]}
-        picture={{ src: collar, alt: 'AIDMA satin label inside a shirt collar' }}
+        picture={{ src: photo('cover-hero-coat-shirt'), alt: 'Coat and shirt with AIDMA labels and hang tags beside branded boxes', position: '50% 55%' }}
       />
 
       {/* Company profile */}

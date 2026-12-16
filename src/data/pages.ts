@@ -2,14 +2,22 @@ import raw from './content/pages.json'
 
 /*
  * Page content for products, solutions and inspiration (text adapted from jfzlp.com with JFZ's permission;
- * JFZ's name replaced by AIDMA, JFZ-only facts removed). JFZ's photos are NOT used: image references in
- * content/pages.json that are not AIDMA photos resolve to nothing and show an "Image to come" placeholder.
+ * JFZ's name replaced by AIDMA, JFZ-only facts removed). JFZ's photos are NOT used, with one exception the client
+ * asked for: the six passport label photos in "Choose your passport label" (assets/images/jfz-passport).
+ * Any other image reference that is not an AIDMA photo resolves to nothing and shows an "Image to come" placeholder.
  */
 
-const files = import.meta.glob('../assets/images/aidma/*', { eager: true, import: 'default' }) as Record<string, string>
+const files = import.meta.glob(['../assets/images/aidma/*', '../assets/images/jfz-passport/*'], { eager: true, import: 'default' }) as Record<string, string>
 
-/** URL of an AIDMA photo in assets/images/aidma, by file name (with or without .webp); undefined for anything else. */
-export const photo = (name?: string | null) => (name ? (files[`../assets/images/aidma/${name}`] ?? files[`../assets/images/aidma/${name}.webp`]) : undefined)
+/** URL of a photo by file name (with or without .webp); undefined for anything that is not in our folders. */
+export const photo = (name?: string | null) => {
+  if (!name) return undefined
+  for (const dir of ['aidma', 'jfz-passport']) {
+    const url = files[`../assets/images/${dir}/${name}`] ?? files[`../assets/images/${dir}/${name}.webp`]
+    if (url) return url
+  }
+  return undefined
+}
 
 export type DocImage = { src: string; alt?: string; cap?: string }
 export type DocCard = { title: string; text?: string; to?: string }

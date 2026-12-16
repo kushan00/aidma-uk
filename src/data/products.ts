@@ -1,8 +1,6 @@
-import hangTag from '../assets/images/hang-tag.jpg'
-import boxes from '../assets/images/packaging-boxes.jpg'
 import embossedTag from '../assets/images/embossed-a-hang-tag.jpg'
-import packagingCompliance from '../assets/images/packaging-compliance.jpg'
-import trimsBranded from '../assets/images/trims-branded.jpg'
+import printedJacket from '../assets/images/printed-label-jacket.jpg'
+import printedCollar from '../assets/images/printed-label-shirt-collar.jpg'
 import { photo } from './pages'
 
 /*
@@ -53,14 +51,13 @@ export const products: Product[] = [
     group: 'Garment Labelling',
     tagline: 'Brand, size and decorative labels',
     summary: 'Brand, size and decorative labels in a range of yarns, textures, colours and finishes.',
-    cover: { src: photo('woven-labels-set'), alt: 'AIDMA woven labels in white, navy and black' },
+    cover: { src: photo('woven-labels-trio'), alt: 'Cream, sand and navy AIDMA woven labels' },
     gallery: [
-      { src: photo('woven-labels-set'), alt: 'AIDMA woven labels in white, navy and black' },
-      { src: photo('woven-label-white'), alt: 'White woven AIDMA UK LTD label' },
-      { src: photo('woven-label-brown-collection'), alt: 'Brown woven collection label with a size tab' },
-      { src: photo('woven-label-black-premium'), alt: 'Black woven premium collection label' },
-      { src: photo('woven-label-teal'), alt: 'Teal woven label patch' },
-      { src: photo('woven-label-navy-border'), alt: 'Woven labels with a navy border' },
+      { src: photo('woven-labels-collection'), alt: 'AIDMA woven labels in cream, sand and navy on knitwear' },
+      { src: printedJacket, alt: 'Ivory AIDMA label inside a wool jacket' },
+      { src: printedCollar, alt: 'Satin AIDMA label inside a shirt collar' },
+      { src: photo('woven-label-sewing'), alt: 'An AIDMA label being sewn into a garment by hand' },
+      { src: photo('camel-coat-woven-label'), alt: 'AIDMA woven label inside a camel coat' },
     ],
     whatIs: {
       title: 'Your identity, woven into the garment',
@@ -206,11 +203,10 @@ export const products: Product[] = [
     group: 'Garment Labelling',
     tagline: 'Distinctive patches and branding',
     summary: 'Distinctive patches and decorative branding in a variety of textures, shapes and finishes.',
-    cover: { src: trimsBranded, alt: 'Debossed leather, woven and embossed AIDMA patches', position: '10% 50%' },
+    cover: { src: photo('leather-patch-denim-tags'), alt: 'Debossed leather AIDMA patch on denim jeans, with swing tags', position: '50% 60%' },
     family: ['silicone-patches'],
     gallery: [
-      { src: trimsBranded, alt: 'AIDMA logo debossed, printed, embossed and moulded on patches', position: '30% 50%' },
-      { src: photo('rubber-patch-performance'), alt: 'AIDMA patch on performance wear' },
+      { src: photo('leather-patch-back-pocket'), alt: 'AIDMA leather patch on the back of a pair of jeans' },
     ],
     whatIs: {
       title: 'Branding with texture and depth',
@@ -232,9 +228,8 @@ export const products: Product[] = [
     group: 'Garment Labelling',
     tagline: 'Flexible, soft-touch, three-dimensional',
     summary: 'Soft, raised silicone badges in colours matched to your brand, made for performance and sportswear.',
-    cover: { src: photo('silicone-patches-colours'), alt: 'Raised AIDMA silicone patches in colours' },
+    cover: { src: photo('silicone-patches-bars'), alt: 'Raised AIDMA silicone patches in soft colours' },
     gallery: [
-      { src: photo('silicone-patches-colours'), alt: 'Raised AIDMA silicone patches in colours' },
       { src: photo('rubber-patch-performance'), alt: 'AIDMA patch on performance wear' },
     ],
   },
@@ -277,15 +272,13 @@ export const products: Product[] = [
     tagline: 'Paperboards, printing and finishes',
     summary:
       'Custom paperboards, printing and finishes, including embossing, foil stamping and die-cutting. Barcode, QR and variable data options are available according to requirements.',
-    cover: { src: photo('hang-tag-black'), alt: 'Black AIDMA hang tag with gold logo' },
+    cover: { src: photo('hang-tags-cream-pair'), alt: 'Two AIDMA hang tags with cotton strings', position: '50% 55%' },
     gallery: [
-      { src: photo('hang-tag-black'), alt: 'Black AIDMA hang tag with gold logo' },
+      { src: photo('hang-tag-gold-foil-knit'), alt: 'White AIDMA hang tag with a gold foil logo on knitwear' },
       { src: photo('hang-tag-scalloped'), alt: 'Scalloped ivory AIDMA UK hang tag' },
       { src: photo('hang-tag-kraft'), alt: 'Kraft AIDMA premium hang tag' },
-      { src: photo('hang-tag-burgundy'), alt: 'Burgundy AIDMA hang tag with ribbon' },
-      { src: photo('hang-tags-collection'), alt: 'A collection of AIDMA hang tags and labels' },
-      { src: hangTag, alt: 'Gold foil AIDMA hang tag on a rust jumper', position: '50% 55%' },
       { src: embossedTag, alt: 'Ivory hang tag with a blind embossed A' },
+      { src: photo('hang-tags-collection'), alt: 'A collection of AIDMA hang tags and labels' },
     ],
     whatIs: {
       title: 'The first thing a customer touches',
@@ -323,13 +316,13 @@ export const products: Product[] = [
     group: 'Hangtags & Packaging',
     tagline: 'Boxes, sleeves, bags and cartons',
     summary: 'Retail boxes, gift boxes, sleeves, inserts, hosiery and underwear packaging, paper bags and garment cartons.',
-    cover: { src: boxes, alt: 'Stack of AIDMA branded boxes', position: '30% 40%' },
+    cover: { src: photo('packaging-taupe-gift-set'), alt: 'Taupe AIDMA shopping bag and gift box with tissue', position: '50% 60%' },
     gallery: [
-      { src: boxes, alt: 'Branded boxes' },
-      { src: packagingCompliance, alt: 'Navy gift bag with ribbon, recyclable box and specification sheet' },
-      { alt: 'Paper carrier bags', tone: 'oat' },
-      { alt: 'Hosiery packaging with insert', tone: 'sand' },
-      { alt: 'Garment cartons', tone: 'stone' },
+      { src: photo('packaging-shell-bags'), alt: 'Cream and green AIDMA paper bags with ribbon handles' },
+      { src: photo('packaging-brown-bag-set'), alt: 'Brown AIDMA shopping bag, box and thank-you card' },
+      { src: photo('packaging-gold-bags'), alt: 'Cream AIDMA shopping bags with gold rope handles' },
+      { src: photo('packaging-brown-tissue-box'), alt: 'Brown AIDMA gift box with printed tissue and a seal' },
+      { src: photo('packaging-cream-gift-box'), alt: 'Cream AIDMA gift box, bag, tissue and swing tag' },
     ],
     whatIs: {
       title: 'Packaging that carries your brand',
@@ -416,9 +409,10 @@ export const products: Product[] = [
       'Metal plates and badges, cords, ribbons, buttons, tag fasteners, seals, woven tapes, webbing and decorative patches designed to complement the garment and brand identity.',
     cover: { src: photo('labels-tags-flat-lay'), alt: 'AIDMA labels and tags laid out together' },
     gallery: [
-      { src: photo('labels-tags-flat-lay'), alt: 'AIDMA labels and tags laid out together' },
+      { src: photo('cover-option-sewing-boxes'), alt: 'An AIDMA label sewn into a garment beside a hang tag and branded boxes' },
       { src: photo('hang-tags-collection'), alt: 'Hang tags, labels and size tabs' },
       { src: photo('woven-labels-flat-lay'), alt: 'Woven labels and size tabs' },
+      { src: photo('cover-option-unboxing-flatlay'), alt: 'Open AIDMA box with a labelled garment, hang tag and trims' },
     ],
     whatIs: {
       title: 'Consistent details, one partner',

@@ -14,7 +14,11 @@ const order: [slug: string, name: string][] = [
 export type Solution = { slug: string; name: string; line: string; image?: string }
 
 /** AIDMA photos for solutions that have one; the rest show an "Image to come" placeholder. */
-const images: Record<string, string> = { 'rfid-360': 'rfid-care-label', 'rfid-labels': 'rfid-care-label' }
+const images: Record<string, string> = {
+  'digital-product-passport': 'dpp-passport-overview',
+  'rfid-360': 'rfid-tags-roll',
+  'rfid-labels': 'rfid-care-label',
+}
 
 export const solutions: Solution[] = order.map(([slug, name]) => {
   const doc = getDoc('solution', slug)
