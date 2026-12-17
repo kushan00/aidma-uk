@@ -1,4 +1,4 @@
-import { ArrowRight, Check, ChevronLeft, ChevronRight } from 'lucide-react'
+import { ArrowRight, Barcode, Check, ChevronLeft, ChevronRight, Nfc } from 'lucide-react'
 import { useEffect, useState, type ReactNode } from 'react'
 import { Link } from 'react-router'
 import { photo, type DocBlock, type DocCard, type DocImage, type DocLink, type PageDoc } from '../../data/pages'
@@ -222,7 +222,7 @@ export function Gallery({ images }: { images: DocImage[] }) {
       {images.map((im, j) => (
         <li key={im.src + j}>
           <figure className="group flex flex-col gap-3">
-            <div className="aspect-[4/5] overflow-hidden bg-oat">
+            <div className={`${images.length <= 3 ? 'aspect-[4/3]' : 'aspect-[4/5]'} overflow-hidden bg-oat`}>
               <Img img={im} className="h-full w-full transition-transform duration-[900ms] ease-silk group-hover:scale-[1.04]" />
             </div>
             {im.cap && <figcaption className="text-[14px] text-muted">{im.cap}</figcaption>}
@@ -230,6 +230,38 @@ export function Gallery({ images }: { images: DocImage[] }) {
         </li>
       ))}
     </ul>
+  )
+}
+
+/** Two options side by side with what is being compared between them (e.g. Barcode vs RFID). */
+function Compare({ rows }: { rows: string[][] }) {
+  const [[left, , right], ...body] = rows
+  const cell = 'flex items-center justify-center px-4 py-4 text-center text-[15px]'
+  return (
+    <div className="mx-auto flex w-full max-w-[1040px] flex-col" data-reveal>
+      <div className="grid grid-cols-2 sm:grid-cols-[minmax(0,1fr)_150px_minmax(0,1fr)]">
+        <div className="flex flex-col items-center gap-3 border border-b-0 border-gold-soft bg-white px-4 pt-8 pb-6 text-navy">
+          <Barcode size={34} strokeWidth={1.25} aria-hidden="true" />
+          <span className="font-serif text-[24px]">{left}</span>
+        </div>
+        <div className="hidden items-center justify-center sm:flex">
+          <span className="grid size-14 place-items-center rounded-full border border-gold bg-cream font-serif text-[20px] text-crimson">VS</span>
+        </div>
+        <div className="flex flex-col items-center gap-3 bg-gradient-to-b from-crimson to-wine px-4 pt-8 pb-6 text-cream">
+          <Nfc size={34} strokeWidth={1.25} aria-hidden="true" />
+          <span className="font-serif text-[24px]">{right}</span>
+        </div>
+      </div>
+      {body.map(([a, label, b], i) => (
+        <div key={label + i} className="grid grid-cols-2 sm:grid-cols-[minmax(0,1fr)_150px_minmax(0,1fr)]">
+          <div className={`${cell} border-x border-t border-gold-soft bg-white text-body ${i === body.length - 1 ? 'border-b' : ''}`}>{a}</div>
+          <div className="order-first col-span-2 flex items-center justify-center py-3 sm:order-none sm:col-span-1 sm:py-0">
+            <span className="rounded-full border border-gold-soft bg-cream px-3 py-1 text-[11px] uppercase tracking-[0.16em] text-navy">{label}</span>
+          </div>
+          <div className={`${cell} border-t border-white/15 bg-wine text-cream`}>{b}</div>
+        </div>
+      ))}
+    </div>
   )
 }
 
@@ -299,6 +331,8 @@ function Block({ b, alt, enquiry }: { b: DocBlock; alt: boolean; enquiry: string
         </div>
       </div>
     )
+  } else if (t.startsWith('barcode and rfid') && b.table?.[0]?.length === 3) {
+    content = <Compare rows={b.table} />
   } else if (paired) {
     content = <ImageCards cards={cards} images={images} lists={lists} tables={tables} />
   } else if (cards.length) {
@@ -343,7 +377,7 @@ function Block({ b, alt, enquiry }: { b: DocBlock; alt: boolean; enquiry: string
               </div>
             ) : null}
             {loose.length > 0 && <Gallery images={loose} />}
-            {b.table?.length && !tables ? <Table rows={b.table} /> : null}
+            {b.table?.length && !tables && !t.startsWith('barcode and rfid') ? <Table rows={b.table} /> : null}
           </>
         )}
         {b.links?.length ? (

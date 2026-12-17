@@ -16,8 +16,12 @@ export type Solution = { slug: string; name: string; line: string; image?: strin
 /** AIDMA photos for solutions that have one; the rest show an "Image to come" placeholder. */
 const images: Record<string, string> = {
   'digital-product-passport': 'dpp-passport-overview',
+  nfc: 'nfc-tag-phone',
   'rfid-360': 'rfid-tags-roll',
   'rfid-labels': 'rfid-care-label',
+  'rfid-hardware': 'rfid-hardware-set',
+  'rfid-software': 'rfid-software-laptop',
+  guides: 'guides-tablet',
 }
 
 export const solutions: Solution[] = order.map(([slug, name]) => {
