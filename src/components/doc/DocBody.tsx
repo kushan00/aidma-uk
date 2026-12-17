@@ -1,5 +1,5 @@
-import { ArrowRight, Barcode, Check, ChevronLeft, ChevronRight, Nfc } from 'lucide-react'
-import { useEffect, useState, type ReactNode } from 'react'
+import { ArrowRight, Boxes, Check, ChevronLeft, ChevronRight, Database, Nfc, ScanLine, Zap } from 'lucide-react'
+import { Fragment, useEffect, useState, type ReactNode } from 'react'
 import { Link } from 'react-router'
 import { photo, type DocBlock, type DocCard, type DocImage, type DocLink, type PageDoc } from '../../data/pages'
 import { noStop } from '../../lib/noStop'
@@ -233,34 +233,128 @@ export function Gallery({ images }: { images: DocImage[] }) {
   )
 }
 
-/** Two options side by side with what is being compared between them (e.g. Barcode vs RFID). */
-function Compare({ rows }: { rows: string[][] }) {
-  const [[left, , right], ...body] = rows
-  const cell = 'flex items-center justify-center px-4 py-4 text-center text-[15px]'
+/** Icon for a comparison point, by its name. */
+const compareIcon = (label: string) => {
+  const t = label.toLowerCase()
+  if (t.includes('scan')) return ScanLine
+  if (t.includes('speed')) return Zap
+  if (t.includes('data')) return Database
+  if (t.includes('count') || t.includes('stock')) return Boxes
+  return Check
+}
+
+/** A drawn barcode: bars of varying width. */
+function BarcodeArt() {
+  const bars = [2, 1, 3, 1, 1, 2, 1, 3, 2, 1, 1, 3, 1, 2, 2, 1, 3, 1, 1, 2]
+  let x = 0
   return (
-    <div className="mx-auto flex w-full max-w-[1040px] flex-col" data-reveal>
-      <div className="grid grid-cols-2 sm:grid-cols-[minmax(0,1fr)_150px_minmax(0,1fr)]">
-        <div className="flex flex-col items-center gap-3 border border-b-0 border-gold-soft bg-white px-4 pt-8 pb-6 text-navy">
-          <Barcode size={34} strokeWidth={1.25} aria-hidden="true" />
-          <span className="font-serif text-[24px]">{left}</span>
+    <svg viewBox="0 0 64 36" className="h-9 w-16 text-navy" aria-hidden="true">
+      {bars.map((w, k) => {
+        const r = <rect key={k} x={x} y={0} width={w} height={k % 5 === 0 ? 36 : 30} fill="currentColor" />
+        x += w + 1.2
+        return r
+      })}
+    </svg>
+  )
+}
+
+/** Two options side by side with what is being compared between them (e.g. Barcode vs RFID). */
+function Compare({ rows, enquiry }: { rows: string[][]; enquiry: string }) {
+  const [[left, , right], ...body] = rows
+  const span = { gridRow: `1 / ${body.length + 2}` }
+  return (
+    <div className="flex flex-col gap-10" data-reveal>
+      {/* Wide screens: two continuous cards with the points of comparison on a gold line between them */}
+      <div className="hidden grid-cols-[minmax(0,1fr)_200px_minmax(0,1.08fr)] sm:grid" style={{ gridTemplateRows: `repeat(${body.length + 1}, auto)` }}>
+        <div aria-hidden="true" className="border border-gold-soft bg-white/75 shadow-[0_24px_50px_-40px_rgba(11,22,96,0.45)]" style={{ ...span, gridColumn: 1 }} />
+        <div aria-hidden="true" className="flex justify-center" style={{ ...span, gridColumn: 2 }}>
+          <span className="w-px bg-gradient-to-b from-transparent via-gold to-transparent" />
         </div>
-        <div className="hidden items-center justify-center sm:flex">
-          <span className="grid size-14 place-items-center rounded-full border border-gold bg-cream font-serif text-[20px] text-crimson">VS</span>
+        <div
+          aria-hidden="true"
+          className="-my-5 border-t-2 border-gold bg-[linear-gradient(165deg,var(--color-crimson)_0%,var(--color-wine)_48%,#2a0509_100%)] shadow-[0_40px_70px_-35px_rgba(76,11,18,0.75)]"
+          style={{ ...span, gridColumn: 3 }}
+        />
+
+        {/* Headers */}
+        <div className="relative flex flex-col items-center gap-3 px-6 pt-10 pb-8 text-center" style={{ gridColumn: 1, gridRow: 1 }}>
+          <BarcodeArt />
+          <span className="font-serif text-[30px] leading-none text-navy">{left}</span>
+          <span className="text-[12px] uppercase tracking-[0.18em] text-muted">The familiar standard</span>
         </div>
-        <div className="flex flex-col items-center gap-3 bg-gradient-to-b from-crimson to-wine px-4 pt-8 pb-6 text-cream">
-          <Nfc size={34} strokeWidth={1.25} aria-hidden="true" />
-          <span className="font-serif text-[24px]">{right}</span>
+        <div className="relative z-10 flex items-center justify-center" style={{ gridColumn: 2, gridRow: 1 }}>
+          <span className="grid size-16 place-items-center rounded-full bg-navy font-serif text-[22px] text-gold-soft ring-[6px] ring-sand">VS</span>
         </div>
+        <div className="relative flex flex-col items-center gap-3 px-6 pt-10 pb-8 text-center text-cream" style={{ gridColumn: 3, gridRow: 1 }}>
+          <span className="absolute -top-5 left-1/2 -translate-x-1/2 -translate-y-1/2 bg-gold px-4 py-1.5 text-[11px] uppercase tracking-[0.2em] text-navy">Recommended</span>
+          <span className="relative grid size-12 place-items-center">
+            <span aria-hidden="true" className="absolute inset-0 rounded-full border border-gold-soft/60 motion-safe:animate-ping" />
+            <span className="grid size-12 place-items-center rounded-full border border-gold-soft/70 bg-white/5">
+              <Nfc size={24} strokeWidth={1.4} className="text-gold-soft" aria-hidden="true" />
+            </span>
+          </span>
+          <span className="font-serif text-[30px] leading-none">{right}</span>
+          <span className="text-[12px] uppercase tracking-[0.18em] text-gold-soft">The connected choice</span>
+        </div>
+
+        {/* Rows */}
+        {body.map(([a, label, b], i) => {
+          const Icon = compareIcon(label)
+          const row = i + 2
+          return (
+            <Fragment key={label + i}>
+              <div className="relative flex items-center gap-3 border-t border-gold-soft/70 px-8 py-5 text-[15px] text-body" style={{ gridColumn: 1, gridRow: row }}>
+                <span aria-hidden="true" className="size-1.5 shrink-0 rounded-full bg-mist" />
+                {a}
+              </div>
+              <div className="relative z-10 flex items-center justify-center" style={{ gridColumn: 2, gridRow: row }}>
+                <span className="flex items-center gap-2 rounded-full border border-gold-soft bg-cream px-3.5 py-1.5 text-[11px] uppercase tracking-[0.16em] text-navy shadow-[0_6px_14px_-10px_rgba(11,22,96,0.5)]">
+                  <Icon size={14} strokeWidth={1.5} className="text-gold" aria-hidden="true" />
+                  {label}
+                </span>
+              </div>
+              <div className="relative flex items-center gap-3 border-t border-white/12 px-8 py-5 text-[15px] text-cream" style={{ gridColumn: 3, gridRow: row }}>
+                <span className="grid size-6 shrink-0 place-items-center rounded-full bg-gold/90 text-wine">
+                  <Check size={14} strokeWidth={2.25} aria-hidden="true" />
+                </span>
+                {b}
+              </div>
+            </Fragment>
+          )
+        })}
       </div>
-      {body.map(([a, label, b], i) => (
-        <div key={label + i} className="grid grid-cols-2 sm:grid-cols-[minmax(0,1fr)_150px_minmax(0,1fr)]">
-          <div className={`${cell} border-x border-t border-gold-soft bg-white text-body ${i === body.length - 1 ? 'border-b' : ''}`}>{a}</div>
-          <div className="order-first col-span-2 flex items-center justify-center py-3 sm:order-none sm:col-span-1 sm:py-0">
-            <span className="rounded-full border border-gold-soft bg-cream px-3 py-1 text-[11px] uppercase tracking-[0.16em] text-navy">{label}</span>
-          </div>
-          <div className={`${cell} border-t border-white/15 bg-wine text-cream`}>{b}</div>
-        </div>
-      ))}
+
+      {/* Phones: one point at a time */}
+      <ul className="flex flex-col gap-4 sm:hidden">
+        {body.map(([a, label, b], i) => {
+          const Icon = compareIcon(label)
+          return (
+            <li key={label + i} className="flex flex-col overflow-hidden border border-gold-soft bg-white/75">
+              <span className="flex items-center gap-2 border-b border-gold-soft bg-cream px-4 py-2.5 text-[11px] uppercase tracking-[0.16em] text-navy">
+                <Icon size={14} strokeWidth={1.5} className="text-gold" aria-hidden="true" />
+                {label}
+              </span>
+              <span className="grid grid-cols-2">
+                <span className="flex flex-col gap-1 px-4 py-3.5 text-[14px] text-body">
+                  <span className="text-[11px] uppercase tracking-[0.14em] text-muted">{left}</span>
+                  {a}
+                </span>
+                <span className="flex flex-col gap-1 bg-[linear-gradient(165deg,var(--color-crimson),var(--color-wine))] px-4 py-3.5 text-[14px] text-cream">
+                  <span className="text-[11px] uppercase tracking-[0.14em] text-gold-soft">{right}</span>
+                  {b}
+                </span>
+              </span>
+            </li>
+          )
+        })}
+      </ul>
+
+      <div className="flex flex-wrap items-center justify-center gap-x-6 gap-y-3 text-center">
+        <span className="font-serif text-[22px] text-navy">Ready to move from barcode to RFID?</span>
+        <ButtonLink to={enquiry} arrow>
+          Talk to our RFID team
+        </ButtonLink>
+      </div>
     </div>
   )
 }
@@ -332,7 +426,7 @@ function Block({ b, alt, enquiry }: { b: DocBlock; alt: boolean; enquiry: string
       </div>
     )
   } else if (t.startsWith('barcode and rfid') && b.table?.[0]?.length === 3) {
-    content = <Compare rows={b.table} />
+    content = <Compare rows={b.table} enquiry={enquiry} />
   } else if (paired) {
     content = <ImageCards cards={cards} images={images} lists={lists} tables={tables} />
   } else if (cards.length) {
