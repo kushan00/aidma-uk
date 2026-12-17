@@ -201,10 +201,10 @@ function Feed({ p }: { p: Process }) {
         ].map(([fx, fy], i) => (
           <path key={i} d={`M${fx + 4} ${fy - 22} C 52 ${fy - 40} 60 ${214} 76 ${214}`} stroke={c[i % c.length]} strokeWidth={0.9} fill="none" className="f-thread" />
         ))}
-        <rect x={6} y={228} width={52} height={4} rx={1} fill="#7d8594" />
-        <rect x={6} y={264} width={52} height={4} rx={1} fill="#7d8594" />
-        <rect x={8} y={228} width={3} height={68} fill="#7d8594" />
-        <rect x={53} y={228} width={3} height={68} fill="#7d8594" />
+        <rect x={6} y={228} width={52} height={4} rx={1} fill="#1f2a44" />
+        <rect x={6} y={264} width={52} height={4} rx={1} fill="#1f2a44" />
+        <rect x={8} y={228} width={3} height={68} fill="#1f2a44" />
+        <rect x={53} y={228} width={3} height={68} fill="#1f2a44" />
         {[
           [16, 226],
           [44, 226],
@@ -234,9 +234,9 @@ function Feed({ p }: { p: Process }) {
     )
   return (
     <g>
-      <rect x={6} y={288} width={52} height={6} rx={2} fill="#7d8594" />
-      <circle cx={14} cy={297} r={3.5} fill="#7d8594" />
-      <circle cx={50} cy={297} r={3.5} fill="#7d8594" />
+      <rect x={6} y={288} width={52} height={6} rx={2} fill="#1f2a44" />
+      <circle cx={14} cy={297} r={3.5} fill="#1f2a44" />
+      <circle cx={50} cy={297} r={3.5} fill="#1f2a44" />
       {Array.from({ length: 12 }, (_, i) => (
         <rect key={i} x={9} y={284 - i * 4} width={46} height={3.6} fill={c[i % c.length]} stroke="#000" strokeOpacity={0.1} strokeWidth={0.6} />
       ))}
@@ -249,15 +249,13 @@ export function Machine({ process: p, stage, lineNo }: { process: Process; stage
   return (
     <svg viewBox="0 0 480 320" className="block h-full w-auto overflow-visible" aria-hidden="true">
       <defs>
-        <linearGradient id="fm-cab" x1="0" y1="0" x2="1" y2="1">
-          <stop offset="0" stopColor="#3a5694" />
-          <stop offset="0.45" stopColor="#223b78" />
-          <stop offset="1" stopColor="#15285c" />
+        <linearGradient id="fm-cab" x1="0" y1="0" x2="0" y2="1">
+          <stop offset="0" stopColor="#1b3a7a" />
+          <stop offset="1" stopColor="#0a1c4a" />
         </linearGradient>
         <linearGradient id="fm-body" x1="0" y1="0" x2="0" y2="1">
-          <stop offset="0" stopColor="#2c4684" />
-          <stop offset="0.5" stopColor="#1a2f68" />
-          <stop offset="1" stopColor="#111f4c" />
+          <stop offset="0" stopColor="#12295f" />
+          <stop offset="1" stopColor="#071636" />
         </linearGradient>
         <linearGradient id="fm-steel" x1="0" y1="0" x2="1" y2="1">
           <stop offset="0" stopColor="#eef0f4" />
@@ -282,46 +280,45 @@ export function Machine({ process: p, stage, lineNo }: { process: Process; stage
       <Feed p={p} />
 
       {/* Control console */}
-      <rect x={37} y={164} width={4} height={70} fill="#7d8594" />
-      <rect x={14} y={118} width={50} height={46} rx={6} fill="#f6f1e8" stroke="#cdbb98" />
-      <rect x={19} y={123} width={30} height={20} rx={2} fill="#1d3a35" />
+      <rect x={37} y={164} width={4} height={70} fill="#1f2a44" />
+      <rect x={14} y={118} width={50} height={46} rx={5} fill="#0b1230" stroke={GOLD_LIGHT} strokeOpacity={0.5} />
+      <rect x={19} y={123} width={30} height={20} rx={2} fill="#0d2a26" />
       {[0, 1, 2, 3, 4].map((i) => (
         <rect key={i} x={22 + i * 5} y={128} width={3} height={13} fill="#5fd38a" className="f-bar" style={{ animationDelay: `${i * -0.23}s` }} />
       ))}
       <circle cx={56} cy={128} r={3} fill="#b90c10" />
       <circle cx={56} cy={138} r={3} fill={GOLD_LIGHT} />
       <circle cx={30} cy={154} r={4} fill="url(#fm-steel)" />
-      <rect x={40} y={151} width={18} height={5} rx={2.5} fill="#e3ac52" />
+      <rect x={40} y={151} width={18} height={5} rx={2.5} fill="#22386e" />
 
       {/* Signal tower */}
-      <rect x={117} y={84} width={3} height={22} fill="#7d8594" />
+      <rect x={117} y={84} width={3} height={22} fill="#1f2a44" />
       <rect x={112} y={56} width={13} height={9} rx={2} fill="#b90c10" opacity={0.55} />
       <rect x={112} y={66} width={13} height={9} rx={2} fill="#e3ac52" opacity={0.55} />
       <rect x={112} y={76} width={13} height={9} rx={2} fill="#5fd38a" className="f-blink" />
 
       {/* "Now making" board */}
-      <rect x={190} y={60} width={3} height={46} fill="#7d8594" />
-      <rect x={290} y={60} width={3} height={46} fill="#7d8594" />
-      <rect x={146} y={16} width={186} height={46} rx={8} fill="#fbf8f2" stroke="#c9973a" strokeOpacity={0.8} />
-      <text x={160} y={32} fontFamily={sans} fontSize={7.5} fontWeight={500} letterSpacing={1.8} fill="#a87a2a">
+      <rect x={190} y={60} width={3} height={46} fill="#1f2a44" />
+      <rect x={290} y={60} width={3} height={46} fill="#1f2a44" />
+      <rect x={146} y={16} width={186} height={46} rx={6} fill="#0b1230" stroke={GOLD_LIGHT} strokeOpacity={0.6} />
+      <text x={160} y={32} fontFamily={sans} fontSize={7.5} fontWeight={500} letterSpacing={1.8} fill={GOLD_LIGHT}>
         NOW MAKING
       </text>
-      <text x={160} y={52} fontFamily={sans} fontSize={15} fontWeight={500} letterSpacing={1.4} fill="#0b1660">
+      <text x={160} y={52} fontFamily={sans} fontSize={15} fontWeight={500} letterSpacing={1.4} fill="#f4f0e9">
         {p.making.toUpperCase()}
       </text>
       <circle cx={318} cy={29} r={3.2} fill="#5fd38a" className="f-blink" />
 
       {/* Brand flag */}
-      <rect x={375} y={90} width={3} height={16} fill="#7d8594" />
+      <rect x={375} y={90} width={3} height={16} fill="#1f2a44" />
       <rect x={344} y={64} width={66} height={28} rx={4} fill="#b90c10" />
       <image href={logoIvory} x={348} y={67} width={58} height={22} preserveAspectRatio="xMidYMid meet" />
 
       {/* Body */}
-      <rect x={88} y={284} width={10} height={12} fill="#7d8594" />
-      <rect x={394} y={284} width={10} height={12} fill="#7d8594" />
+      <rect x={88} y={284} width={10} height={12} fill="#1f2a44" />
+      <rect x={394} y={284} width={10} height={12} fill="#1f2a44" />
       <rect x={70} y={202} width={352} height={84} rx={8} fill="url(#fm-body)" />
-      <rect x={70} y={202} width={352} height={6} rx={3} fill="#ffffff" opacity={0.12} />
-      <rect x={70} y={238} width={352} height={5} fill="url(#fm-gold)" />
+      <line x1={76} x2={416} y1={232} y2={232} stroke={GOLD_LIGHT} strokeOpacity={0.4} />
       <text x={90} y={268} fontFamily={sans} fontSize={8.5} fontWeight={500} letterSpacing={2.2} fill={GOLD_LIGHT}>
         AIDMA · LINE {String(lineNo).padStart(2, '0')}
       </text>
