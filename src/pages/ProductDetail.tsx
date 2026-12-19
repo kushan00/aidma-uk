@@ -108,7 +108,7 @@ export default function ProductDetail() {
       <section className="bg-sand">
         <div className="wrap section flex flex-col gap-12">
           <SectionHead eyebrow="At a glance" title={page.glanceTitle} />
-          <ul className="grid gap-px border border-gold-soft bg-gold-soft sm:grid-cols-2 lg:grid-cols-4" data-reveal-group>
+          <ul className={`grid gap-px border border-gold-soft bg-gold-soft sm:grid-cols-2 ${page.glance.length === 3 ? 'lg:grid-cols-3' : 'lg:grid-cols-4'}`} data-reveal-group>
             {page.glance.map((g, i) => (
               <li key={g} className="flex flex-col gap-4 bg-cream p-7">
                 <span className="font-serif text-[22px] text-gold">{String(i + 1).padStart(2, '0')}</span>
@@ -120,7 +120,7 @@ export default function ProductDetail() {
             <ul className={`grid gap-5 ${strip.length === 2 ? 'sm:grid-cols-2' : 'sm:grid-cols-3'}`} data-reveal-group>
               {strip.map((g, i) => (
                 <li key={i}>
-                  <Media picture={g} compact className="aspect-[4/3]" />
+                  <Media picture={g} compact className={strip.every((x) => x.fit === 'contain') ? 'aspect-[4/5]' : 'aspect-[4/3]'} />
                 </li>
               ))}
             </ul>

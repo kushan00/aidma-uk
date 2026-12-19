@@ -108,7 +108,7 @@ export const productsMenu: Menu = {
           label: 'Silicone Patches',
           to: '/products/silicone-patches',
           text: 'Soft, raised badges in colours matched to your brand.',
-          picture: { src: photo('silicone-patches-bars'), alt: 'AIDMA silicone patches in soft colours' },
+          picture: { src: photo('silicone-patch-cream'), alt: 'Cream AIDMA silicone patch' },
         },
       ],
     },

@@ -16,7 +16,7 @@ import { aidma, company } from '../data/site'
 import { useTitle } from '../lib/useTitle'
 
 const expertise = [
-  { title: 'Garment labelling', text: 'Woven, printed, heat transfer, leather and rubber labels, and sublimation and DTF printing.' },
+  { title: 'Garment labelling', text: 'Woven, printed, heat transfer, leather and rubber labels.' },
   { title: 'Hangtags & packaging', text: 'Hangtags, swing tickets, paper and cardboard packaging, polybags and self-adhesive labels.' },
   { title: 'Trims & accessories', text: 'Metal badges, cords, ribbons, buttons, seals, tapes, webbing and patches.' },
   { title: 'Product development', text: 'Material selection, sampling, technical specifications and cost optimisation.' },

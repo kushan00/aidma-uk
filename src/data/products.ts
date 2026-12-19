@@ -1,4 +1,3 @@
-import embossedTag from '../assets/images/embossed-a-hang-tag.jpg'
 import printedJacket from '../assets/images/printed-label-jacket.jpg'
 import printedCollar from '../assets/images/printed-label-shirt-collar.jpg'
 import { photo } from './pages'
@@ -11,7 +10,14 @@ import { photo } from './pages'
 
 export type Tone = 'sand' | 'oat' | 'stone' | 'taupe' | 'navy'
 
-export type Picture = { src?: string; alt: string; tone?: Tone; position?: string }
+export type Picture = {
+  src?: string
+  alt: string
+  tone?: Tone
+  position?: string
+  /** 'contain' shows the whole photo (e.g. a full hang tag) on a soft blurred copy of itself instead of cropping it. */
+  fit?: 'contain'
+}
 
 export const productGroups = ['Garment Labelling', 'Hangtags & Packaging', 'Trims & Accessories'] as const
 export type ProductGroup = (typeof productGroups)[number]
@@ -130,10 +136,9 @@ export const products: Product[] = [
     group: 'Garment Labelling',
     tagline: 'Clear care information, at volume',
     summary: 'Fast, sharp rotary printing on satin, nylon and polyester tapes for large runs.',
-    cover: { src: photo('rotary-satin-roll'), alt: 'Rotary printed labels on a satin roll' },
+    cover: { src: photo('rotary-satin-ribbons'), alt: 'AIDMA rotary printed satin ribbons in cream, sand and brown' },
     gallery: [
-      { src: photo('rotary-satin-roll'), alt: 'Rotary printed labels on a satin roll' },
-      { src: photo('rotary-pink-satin'), alt: 'Rotary printed labels on pink satin' },
+      { src: photo('rotary-satin-roll'), alt: 'Rotary printed labels on a white satin roll' },
       { src: photo('rotary-canvas-care-label'), alt: 'Printed canvas care label' },
       { src: photo('rotary-black-labels'), alt: 'Black printed labels on grey fabric' },
       { src: photo('rotary-care-label-roll'), alt: 'Printed care labels on a roll' },
@@ -145,7 +150,7 @@ export const products: Product[] = [
     group: 'Garment Labelling',
     tagline: 'Bold colour, lasting finish',
     summary: 'Rich, opaque colour on cotton, canvas and synthetic tapes, consistent across materials.',
-    cover: { src: photo('screen-printing-press'), alt: 'AIDMA labels on a screen printing press' },
+    cover: { src: photo('screen-printed-labels-set'), alt: 'AIDMA printed labels in cream, navy, gold and brown' },
     gallery: [
       { src: photo('screen-printing-press'), alt: 'AIDMA labels on a screen printing press' },
       { src: photo('screen-printed-satin-labels'), alt: 'Screen printed labels on cream satin' },
@@ -177,8 +182,8 @@ export const products: Product[] = [
     gallery: [
       { src: photo('heat-transfer-tagless'), alt: 'Tagless heat transfer label being applied' },
       { src: photo('heat-transfer-collection'), alt: 'Heat transfer label collection' },
-      { src: photo('heat-transfer-premium-wear'), alt: 'Heat transfer premium wear labels' },
-      { src: photo('screen-printed-neck-label'), alt: 'Printed neck label inside a T-shirt' },
+      { src: photo('heat-transfer-navy-labels'), alt: 'Navy AIDMA Premium Wear heat transfer labels' },
+      { src: photo('heat-transfer-tee-print'), alt: 'AIDMA heat transfer neck print inside a cream T-shirt' },
     ],
     whatIs: {
       title: 'Branding without a label to feel',
@@ -228,39 +233,10 @@ export const products: Product[] = [
     group: 'Garment Labelling',
     tagline: 'Flexible, soft-touch, three-dimensional',
     summary: 'Soft, raised silicone badges in colours matched to your brand, made for performance and sportswear.',
-    cover: { src: photo('silicone-patches-bars'), alt: 'Raised AIDMA silicone patches in soft colours' },
+    cover: { src: photo('silicone-patch-cream'), alt: 'Cream AIDMA silicone patch on white fabric' },
     gallery: [
-      { src: photo('rubber-patch-performance'), alt: 'AIDMA patch on performance wear' },
+      { src: photo('silicone-patch-olive'), alt: 'AIDMA patch on an olive T-shirt' },
     ],
-  },
-  {
-    slug: 'sublimation-and-dtf-printing',
-    name: 'Sublimation & DTF Printing',
-    group: 'Garment Labelling',
-    tagline: 'Custom decorative printing',
-    summary: 'Custom decorative printing and transfers developed to suit the garment and application.',
-    cover: { alt: 'Full-colour printed transfer on fabric', tone: 'navy' },
-    gallery: [
-      { alt: 'Sublimation printed fabric detail', tone: 'navy' },
-      { alt: 'DTF transfer with full-colour artwork', tone: 'stone' },
-      { alt: 'Decorative print on sportswear', tone: 'oat' },
-    ],
-    whatIs: {
-      title: 'Full-colour artwork, developed for the garment',
-      body: [
-        'Sublimation and DTF (direct-to-film) printing reproduce detailed, full-colour artwork for decorative branding and transfers.',
-        'We develop the method and materials around your garment, fabric and application, and confirm results on samples.',
-      ],
-    },
-    materials: ['Polyester fabrics (sublimation)', 'Transfer films (DTF)', 'Labels and tapes'],
-    finishes: ['Full-colour and photographic artwork', 'Gradients and fine detail', 'Decorative transfers'],
-    customisation: ['Artwork, size and placement', 'Developed for the fabric and use', 'Short and bulk runs on request'],
-    uses: ['Decorative branding', 'Sportswear', 'Printed labels and tapes', 'Promotional garments'],
-    faqs: [
-      { q: 'Should we choose sublimation or DTF?', a: 'It depends on the fabric, artwork and how the garment will be used. Share your brief and we will recommend the right method.' },
-      sampling,
-    ],
-    closing: 'Every colour, exactly as you imagined it.',
   },
 
   /* ---------------- Hangtags & Packaging ---------------- */
@@ -272,12 +248,12 @@ export const products: Product[] = [
     tagline: 'Paperboards, printing and finishes',
     summary:
       'Custom paperboards, printing and finishes, including embossing, foil stamping and die-cutting. Barcode, QR and variable data options are available according to requirements.',
-    cover: { src: photo('hang-tags-cream-pair'), alt: 'Two AIDMA hang tags with cotton strings', position: '50% 55%' },
+    cover: { src: photo('hang-tags-pair-square'), alt: 'Two AIDMA hang tags with cotton strings', fit: 'contain', position: '100% 50%' },
     gallery: [
-      { src: photo('hang-tag-gold-foil-knit'), alt: 'White AIDMA hang tag with a gold foil logo on knitwear' },
-      { src: photo('hang-tag-scalloped'), alt: 'Scalloped ivory AIDMA UK hang tag' },
-      { src: photo('hang-tag-kraft'), alt: 'Kraft AIDMA premium hang tag' },
-      { src: embossedTag, alt: 'Ivory hang tag with a blind embossed A' },
+      { src: photo('hang-tag-knit-landscape'), alt: 'AIDMA UK LTD hang tag with a leather cord on knitwear' },
+      { src: photo('hang-tag-embossed-navy'), alt: 'Ivory AIDMA hang tag with an embossed A and a navy edge', fit: 'contain' },
+      { src: photo('hang-tag-brown-tee'), alt: 'AIDMA hang tags on a brown T-shirt with a woven size label', fit: 'contain' },
+      { src: photo('hang-tag-kraft-premium'), alt: 'Kraft AIDMA Premium hang tag on linen', fit: 'contain' },
       { src: photo('hang-tags-collection'), alt: 'A collection of AIDMA hang tags and labels' },
     ],
     whatIs: {
@@ -347,11 +323,12 @@ export const products: Product[] = [
     group: 'Hangtags & Packaging',
     tagline: 'Garment protection',
     summary: 'Garment protection solutions developed around handling, distribution and customer-specific performance requirements.',
-    cover: { alt: 'Folded garment in a protective polybag', tone: 'stone' },
+    cover: { src: photo('polybag-knit'), alt: 'Knitted jumper in a frosted AIDMA zip polybag', position: '50% 40%' },
     gallery: [
-      { alt: 'Garment polybags with printed warnings', tone: 'stone' },
-      { alt: 'Resealable polybags', tone: 'sand' },
-      { alt: 'Protective garment covers', tone: 'oat' },
+      { src: photo('polybag-frosted'), alt: 'Frosted AIDMA zip polybag with a QR code' },
+      { src: photo('polybags-stack'), alt: 'Garments packed in frosted AIDMA polybags' },
+      { src: photo('polybag-handles'), alt: 'Cream AIDMA polybags with die-cut handles' },
+      { src: photo('polybags-coloured'), alt: 'Navy, sand and brown AIDMA mailer polybags' },
     ],
     whatIs: {
       title: 'Protection that fits the journey',
@@ -376,7 +353,7 @@ export const products: Product[] = [
     group: 'Hangtags & Packaging',
     tagline: 'Retail identification',
     summary: 'Barcode labels, size strips, price and hygiene stickers and other retail identification products.',
-    cover: { src: photo('adhesive-labels-denim'), alt: 'Self-adhesive size labels on folded jeans' },
+    cover: { src: photo('adhesive-denim-stack'), alt: 'AIDMA self-adhesive size labels on a stack of folded jeans', position: '50% 45%' },
     gallery: [
       { src: photo('adhesive-labels-denim'), alt: 'Self-adhesive size labels on folded jeans' },
       { src: photo('adhesive-size-labels'), alt: 'Self-adhesive size labels on polo shirts' },
@@ -443,4 +420,5 @@ export const productRedirects: Record<string, string> = {
   patches: 'leather-and-rubber-labels',
   'complete-your-product': 'trims-and-accessories',
   packaging: 'paper-and-cardboard-packaging',
+  'sublimation-and-dtf-printing': 'heat-transfers',
 }

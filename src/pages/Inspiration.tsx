@@ -44,10 +44,10 @@ const finishes = [
   { name: 'Alternative materials', text: 'New and responsible materials, explored for the right application.', focus: '' },
 ]
 
-const books: { name: string; note: string; picture: Picture }[] = [
-  { name: '[Sample book name]', note: 'Woven and printed labels', picture: { src: recycled, alt: 'Woven and printed label samples', position: '30% 50%' } },
-  { name: '[Sample book name]', note: 'Hangtags, papers and finishes', picture: { src: foilTagDark, alt: 'Gold foil hang tag on a rust jumper', position: '50% 50%' } },
-  { name: '[Sample book name]', note: 'Colour palettes and design directions', picture: { src: sampleBook, alt: 'Open sample book of colour palette swatches', position: '50% 50%' } },
+const books: { note: string; picture: Picture }[] = [
+  { note: 'Woven and printed labels', picture: { src: recycled, alt: 'Woven and printed label samples', position: '30% 50%' } },
+  { note: 'Hangtags, papers and finishes', picture: { src: foilTagDark, alt: 'Gold foil hang tag on a rust jumper', position: '50% 50%' } },
+  { note: 'Colour palettes and design directions', picture: { src: sampleBook, alt: 'Open sample book of colour palette swatches', position: '50% 50%' } },
 ]
 
 export default function Inspiration() {
@@ -233,8 +233,7 @@ export default function Inspiration() {
                   <Media picture={b.picture} compact className="h-full w-full" imgClassName="transition-transform duration-[900ms] ease-silk group-hover:scale-[1.05]" />
                   <span aria-hidden="true" className="absolute inset-y-6 left-6 w-px bg-gold/60" />
                 </div>
-                <p className="mt-4 text-[12px] uppercase tracking-[0.18em] text-muted">{b.note}</p>
-                <h3 className="mt-1 font-serif text-[28px] font-normal text-ink transition-colors group-hover:text-navy">{b.name}</h3>
+                <h3 className="mt-4 font-serif text-[26px] font-normal leading-tight text-ink transition-colors group-hover:text-navy">{b.note}</h3>
               </Link>
             </li>
           ))}

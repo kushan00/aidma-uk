@@ -1,6 +1,6 @@
 import { BadgeCheck, Factory, Headset, Lightbulb, Scale, Zap } from 'lucide-react'
 import weaving from '../assets/images/responsible-weaving-workshop.jpg'
-import safetyBriefing from '../assets/images/safety-training-briefing.jpg'
+import { photo } from '../data/pages'
 import { ButtonLink } from '../components/ui/Button'
 import { CtaBand } from '../components/ui/CtaBand'
 import { Ledger } from '../components/ui/Ledger'
@@ -24,7 +24,7 @@ export default function GlobalManufacturing() {
         }
         intro="Through our own manufacturing facilities and strategic manufacturing partners, AIDMA supports international brands, retailers and garment manufacturers across key apparel sourcing destinations."
         trail={[{ label: 'Global Manufacturing' }]}
-        picture={{ src: safetyBriefing, alt: 'Production team briefing on a clean, modern factory floor', position: '45% 50%' }}
+        picture={{ src: photo('manufacturing-weaving-tape'), alt: 'AIDMA UK LTD labels coming off a weaving machine, with navy, white and red thread cones' }}
         actions={
           <ButtonLink to="/contact" arrow>
             Contact us

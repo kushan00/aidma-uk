@@ -2,7 +2,7 @@
  * Product page copy from the client's `changes.docx` (15 December 2026), in UK spelling.
  * Every product page has: What is [Product]?, [Product] at a glance, Why choose AIDMA?, Made for, and a
  * brand-focused contact section with the closing line (`cta`).
- * Products not listed here (Printed Labels, Sublimation & DTF, Polybags) build the same sections from products.ts.
+ * Products not listed here (Printed Labels, Polybags) build the same sections from products.ts.
  */
 
 export type ProductPage = {

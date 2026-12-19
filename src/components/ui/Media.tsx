@@ -24,6 +24,22 @@ type Props = {
  * that names the picture it is waiting for.
  */
 export function Media({ picture, className = '', imgClassName = '', eager, compact, bare }: Props) {
+  if (picture.src && picture.fit === 'contain') {
+    return (
+      <div className={`relative overflow-hidden ${className}`}>
+        <img src={picture.src} alt="" aria-hidden="true" decoding="async" className="absolute inset-0 h-full w-full scale-110 object-cover opacity-80 blur-2xl" />
+        <img
+          data-media
+          src={picture.src}
+          alt={picture.alt}
+          loading={eager ? 'eager' : 'lazy'}
+          decoding="async"
+          className={`relative block h-full w-full object-contain ${imgClassName}`}
+          style={picture.position ? { objectPosition: picture.position } : undefined}
+        />
+      </div>
+    )
+  }
   if (picture.src) {
     return (
       <div className={`overflow-hidden ${className}`}>

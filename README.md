@@ -54,7 +54,8 @@ When a real photo arrives, put it in `src/assets/images/`, import it in the data
 - Images still to come: some solution pages and menu previews.
 - Colour codes for Ajrakh and Celestial were chosen by us (the source page shows none): confirm them.
 - Dropdown menu links and descriptions: `src/data/menus.ts`
-- Product photography for categories still showing "Image to come" (Heat Transfers, Sublimation & DTF, Polybags, Self-Adhesive, RFID, and some menu previews)
+- Sublimation & DTF Printing was removed at the client's request; its old address redirects to Heat Transfers.
+- Photos showing a whole hang tag use `fit: 'contain'` on the picture (`src/data/products.ts`): the full photo on a soft blurred copy of itself, so nothing is cropped.
 - Photo rights, from the image library (`../index.html`): check the source of `embossed-a-hang-tag`, `trims-branded`, `packaging-boxes` (mailer boxes), `label-collar`, `label-jacket` and both `printed-label-*` photos. `foil-hang-tag-knit` is kept in `src/assets/images` but not used, because its source is another brand's photo. All photos live in `src/assets/images`; the parent folder holds no image copies. `hang-tag` and `foil-hang-tag-red-dark` are stock photos: keep the licence note.
 - Environmental claims must be verified before publication; legal pages are drafts and need review
 - "Brands we work with" logos (`src/data/brands.ts`) are cut from AIDMA's screenshot in `modifications.docx`: replace with the official artwork, and confirm AIDMA may show each brand
