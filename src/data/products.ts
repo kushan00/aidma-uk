@@ -248,7 +248,7 @@ export const products: Product[] = [
     tagline: 'Paperboards, printing and finishes',
     summary:
       'Custom paperboards, printing and finishes, including embossing, foil stamping and die-cutting. Barcode, QR and variable data options are available according to requirements.',
-    cover: { src: photo('hang-tags-pair-square'), alt: 'Two AIDMA hang tags with cotton strings', fit: 'contain', position: '100% 50%' },
+    cover: { src: photo('hang-tags-pair-square'), alt: 'Two AIDMA hang tags with cotton strings', position: '50% 45%' },
     gallery: [
       { src: photo('hang-tag-knit-landscape'), alt: 'AIDMA UK LTD hang tag with a leather cord on knitwear' },
       { src: photo('hang-tag-embossed-navy'), alt: 'Ivory AIDMA hang tag with an embossed A and a navy edge', fit: 'contain' },
@@ -355,7 +355,7 @@ export const products: Product[] = [
     summary: 'Barcode labels, size strips, price and hygiene stickers and other retail identification products.',
     cover: { src: photo('adhesive-denim-stack'), alt: 'AIDMA self-adhesive size labels on a stack of folded jeans', position: '50% 45%' },
     gallery: [
-      { src: photo('adhesive-labels-denim'), alt: 'Self-adhesive size labels on folded jeans' },
+      { src: photo('adhesive-tshirt-2xl'), alt: 'Brown AIDMA T-shirts with 2XL self-adhesive size strips and a hang tag' },
       { src: photo('adhesive-size-labels'), alt: 'Self-adhesive size labels on polo shirts' },
     ],
     whatIs: {

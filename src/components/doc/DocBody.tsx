@@ -1,7 +1,7 @@
-import { ArrowRight, Boxes, Check, ChevronLeft, ChevronRight, Database, Nfc, ScanLine, Zap } from 'lucide-react'
+import { ArrowRight, Boxes, Check, ChevronLeft, ChevronRight, Database, Nfc, QrCode, Radio, ScanLine, Zap } from 'lucide-react'
 import { Fragment, useEffect, useState, type ReactNode } from 'react'
 import { Link } from 'react-router'
-import { photo, type DocBlock, type DocCard, type DocImage, type DocLink, type PageDoc } from '../../data/pages'
+import { photo, type DocAside, type DocBlock, type DocCard, type DocImage, type DocLink, type PageDoc } from '../../data/pages'
 import { noStop } from '../../lib/noStop'
 import { ButtonLink } from '../ui/Button'
 import { Media } from '../ui/Media'
@@ -15,10 +15,10 @@ import { SectionHead } from '../ui/SectionHead'
 
 const n2 = (i: number) => String(i + 1).padStart(2, '0')
 
-function Img({ img, className = '', eager }: { img: DocImage | { src?: string; alt?: string }; className?: string; eager?: boolean }) {
+function Img({ img, className = '', eager }: { img: DocImage | { src?: string; alt?: string; position?: string }; className?: string; eager?: boolean }) {
   const src = photo(img.src)
   if (!src) return <Media picture={{ alt: img.alt ?? '', tone: 'oat' }} compact className={className} />
-  return <img src={src} alt={img.alt ?? ''} loading={eager ? 'eager' : 'lazy'} decoding="async" className={`object-cover ${className}`} />
+  return <img src={src} alt={img.alt ?? ''} loading={eager ? 'eager' : 'lazy'} decoding="async" className={`object-cover ${className}`} style={img.position ? { objectPosition: img.position } : undefined} />
 }
 
 /** Photos with captions, one at a time; steps by itself until touched. */
@@ -272,7 +272,7 @@ function Compare({ rows, enquiry }: { rows: string[][]; enquiry: string }) {
         </div>
         <div
           aria-hidden="true"
-          className="-my-5 border-t-2 border-gold bg-[linear-gradient(165deg,var(--color-crimson)_0%,var(--color-wine)_48%,#2a0509_100%)] shadow-[0_40px_70px_-35px_rgba(76,11,18,0.75)]"
+          className="-my-5 border-t-2 border-gold bg-[linear-gradient(165deg,var(--color-navy-soft)_0%,var(--color-navy)_45%,var(--color-navy-deep)_100%)] shadow-[0_40px_70px_-35px_rgba(7,14,69,0.7)]"
           style={{ ...span, gridColumn: 3 }}
         />
 
@@ -313,8 +313,8 @@ function Compare({ rows, enquiry }: { rows: string[][]; enquiry: string }) {
                   {label}
                 </span>
               </div>
-              <div className="relative flex items-center gap-3 border-t border-white/12 px-8 py-5 text-[15px] text-cream" style={{ gridColumn: 3, gridRow: row }}>
-                <span className="grid size-6 shrink-0 place-items-center rounded-full bg-gold/90 text-wine">
+              <div className="relative flex items-center gap-3 border-t border-navy-line px-8 py-5 text-[15px] text-cream" style={{ gridColumn: 3, gridRow: row }}>
+                <span className="grid size-6 shrink-0 place-items-center rounded-full bg-gold/90 text-navy">
                   <Check size={14} strokeWidth={2.25} aria-hidden="true" />
                 </span>
                 {b}
@@ -339,7 +339,7 @@ function Compare({ rows, enquiry }: { rows: string[][]; enquiry: string }) {
                   <span className="text-[11px] uppercase tracking-[0.14em] text-muted">{left}</span>
                   {a}
                 </span>
-                <span className="flex flex-col gap-1 bg-[linear-gradient(165deg,var(--color-crimson),var(--color-wine))] px-4 py-3.5 text-[14px] text-cream">
+                <span className="flex flex-col gap-1 bg-[linear-gradient(165deg,var(--color-navy-soft),var(--color-navy))] px-4 py-3.5 text-[14px] text-cream">
                   <span className="text-[11px] uppercase tracking-[0.14em] text-gold-soft">{right}</span>
                   {b}
                 </span>
@@ -356,6 +356,157 @@ function Compare({ rows, enquiry }: { rows: string[][]; enquiry: string }) {
         </ButtonLink>
       </div>
     </div>
+  )
+}
+
+const MONTHS = ['january', 'february', 'march', 'april', 'may', 'june', 'july', 'august', 'september', 'october', 'november', 'december']
+
+/** "December 2019 – European Green Deal" → date, text, a "planned"/"expected" note and a sortable month number. */
+function milestone(s: string) {
+  const [head, ...rest] = s.split(/\s[–—-]\s/)
+  const note = /\((planned|expected)\)/i.exec(head)?.[1]
+  const date = head.replace(/\s*\((planned|expected)\)/i, '').trim()
+  const year = Number(/\d{4}/.exec(date)?.[0] ?? 0)
+  const month = MONTHS.findIndex((m) => date.toLowerCase().includes(m))
+  return { date, note, text: rest.join(' – ') || head, key: year * 12 + Math.max(month, 0) }
+}
+
+function Milestone({ e, past }: { e: ReturnType<typeof milestone>; past: boolean }) {
+  return (
+    <div className={`flex w-full flex-col gap-2 border bg-white/70 p-5 text-center ${past ? 'border-gold-soft' : 'border-dashed border-gold'}`}>
+      <span className={`font-serif text-[22px] leading-tight ${past ? 'text-crimson' : 'text-navy'}`}>{e.date}</span>
+      {e.note && <span className="mx-auto border border-gold-soft px-2 py-0.5 text-[10px] uppercase tracking-[0.18em] text-muted">{e.note}</span>}
+      <span className="text-[14px] leading-snug text-body">{e.text}</span>
+    </div>
+  )
+}
+
+/** Dated milestones on a line, with where we are today; past dates solid, future ones dashed. */
+function Timeline({ items }: { items: string[] }) {
+  const events = items.map(milestone)
+  const now = new Date()
+  const nowKey = now.getFullYear() * 12 + now.getMonth()
+  const next = events.findIndex((e) => e.key > nowKey)
+  const today = next === -1 ? events.length : next // the marker sits before this event
+  const todayLabel = now.toLocaleString('en-GB', { month: 'long', year: 'numeric' })
+  const n = events.length
+  const pct = (today / n) * 100
+
+  return (
+    <div data-reveal>
+      {/* Wide screens: cards alternate above and below one line */}
+      <div className="hidden lg:grid" style={{ gridTemplateColumns: `repeat(${n}, minmax(0, 1fr))` }}>
+        {events.map((e, i) => (
+          <div key={'t' + i} className="flex flex-col items-center justify-end px-2.5" style={{ gridColumn: i + 1, gridRow: 1 }}>
+            {i % 2 === 0 && (
+              <>
+                <Milestone e={e} past={i < today} />
+                <span aria-hidden="true" className={`h-12 w-px ${i < today ? 'bg-crimson/50' : 'bg-gold/60'}`} />
+              </>
+            )}
+          </div>
+        ))}
+        <div aria-hidden="true" className="relative h-4" style={{ gridColumn: '1 / -1', gridRow: 2 }}>
+          <span className="absolute left-0 top-1/2 h-[2px] -translate-y-1/2 bg-crimson" style={{ width: `${pct}%` }} />
+          <span className="absolute right-0 top-1/2 -translate-y-1/2 border-t-2 border-dashed border-gold" style={{ left: `${pct}%` }} />
+          {events.map((e, i) => (
+            <span
+              key={'d' + e.key + i}
+              className={`absolute top-1/2 size-4 -translate-x-1/2 -translate-y-1/2 rounded-full ${i < today ? 'bg-crimson' : 'border-2 border-gold bg-cream'}`}
+              style={{ left: `${((i + 0.5) / n) * 100}%` }}
+            />
+          ))}
+          {/* Today */}
+          <span className="absolute top-1/2 flex -translate-x-1/2 -translate-y-1/2 flex-col items-center" style={{ left: `${pct}%` }}>
+            <span className="absolute bottom-[calc(100%+10px)] whitespace-nowrap bg-navy px-3 py-1 text-[11px] uppercase tracking-[0.2em] text-cream">Today</span>
+            <span className="relative grid size-6 place-items-center">
+              <span className="absolute inset-0 rounded-full bg-navy/25 motion-safe:animate-ping" />
+              <span className="size-3.5 rounded-full bg-navy ring-4 ring-gold-soft" />
+            </span>
+            <span className="absolute top-[calc(100%+10px)] whitespace-nowrap font-serif text-[16px] text-navy">{todayLabel}</span>
+          </span>
+        </div>
+        {events.map((e, i) => (
+          <div key={'b' + i} className="flex flex-col items-center px-2.5" style={{ gridColumn: i + 1, gridRow: 3 }}>
+            {i % 2 === 1 && (
+              <>
+                <span aria-hidden="true" className={`h-12 w-px ${i < today ? 'bg-crimson/50' : 'bg-gold/60'}`} />
+                <Milestone e={e} past={i < today} />
+              </>
+            )}
+          </div>
+        ))}
+      </div>
+
+      {/* Phones and tablets: one line down the side */}
+      <ol className="relative flex flex-col gap-5 pl-9 lg:hidden">
+        <span aria-hidden="true" className="absolute top-2 bottom-2 left-[7px] border-l-2 border-dashed border-gold" />
+        {events.map((e, i) => (
+          <Fragment key={'m' + i}>
+            {i === today && (
+              <li className="relative flex items-center gap-3">
+                <span aria-hidden="true" className="absolute top-1/2 -left-9 size-4 -translate-y-1/2 rounded-full bg-navy ring-4 ring-gold-soft" />
+                <span className="bg-navy px-3 py-1 text-[11px] uppercase tracking-[0.2em] text-cream">Today</span>
+                <span className="font-serif text-[17px] text-navy">{todayLabel}</span>
+              </li>
+            )}
+            <li className="relative">
+              <span aria-hidden="true" className={`absolute top-6 -left-9 size-4 rounded-full ${i < today ? 'bg-crimson' : 'border-2 border-gold bg-cream'}`} />
+              <Milestone e={e} past={i < today} />
+            </li>
+          </Fragment>
+        ))}
+      </ol>
+    </div>
+  )
+}
+
+/** Icon for a data carrier (QR code, NFC chip, RFID tag). */
+const carrierIcon = (label: string) => (/qr/i.test(label) ? QrCode : /nfc/i.test(label) ? Nfc : Radio)
+
+/** A short definition in a navy card beside the intro text. */
+function IntroAside({ aside }: { aside: DocAside }) {
+  return (
+    <aside className="relative flex flex-col gap-6 overflow-hidden bg-navy p-8 text-cream shadow-[0_30px_60px_-40px_rgba(7,14,69,0.8)] md:p-10" data-reveal>
+      <span aria-hidden="true" className="absolute inset-x-0 top-0 h-[3px] bg-gold" />
+      <div className="flex flex-col gap-4">
+        {aside.eyebrow && <p className="eyebrow eyebrow-light">{aside.eyebrow}</p>}
+        <h2 className="font-serif text-[clamp(28px,2.5vw,36px)] font-light leading-[1.12]">{noStop(aside.title)}</h2>
+        {aside.paras?.map((p, j) => (
+          <p key={p + j} className="text-[16px] leading-relaxed text-mist">
+            {p}
+          </p>
+        ))}
+      </div>
+      {aside.carriers?.length ? (
+        <div className="flex flex-col gap-3">
+          <p className="text-[11px] uppercase tracking-[0.2em] text-gold-soft">Linked through</p>
+          <ul className="grid grid-cols-3 gap-px border border-navy-line bg-navy-line">
+            {aside.carriers.map((c) => {
+              const Icon = carrierIcon(c)
+              return (
+                <li key={c} className="flex flex-col items-center gap-2.5 bg-navy px-2 py-4 text-center text-[13px] text-cream">
+                  <Icon size={22} strokeWidth={1.3} className="text-gold" aria-hidden="true" />
+                  {c}
+                </li>
+              )
+            })}
+          </ul>
+        </div>
+      ) : null}
+      {aside.holds?.length ? (
+        <div className="flex flex-col gap-3">
+          <p className="text-[11px] uppercase tracking-[0.2em] text-gold-soft">What it holds</p>
+          <ul className="flex flex-wrap gap-2">
+            {aside.holds.map((h) => (
+              <li key={h} className="rounded-full border border-gold-soft/40 px-3.5 py-1 text-[13px] text-mist">
+                {h}
+              </li>
+            ))}
+          </ul>
+        </div>
+      ) : null}
+    </aside>
   )
 }
 
@@ -427,6 +578,8 @@ function Block({ b, alt, enquiry }: { b: DocBlock; alt: boolean; enquiry: string
     )
   } else if (t.startsWith('barcode and rfid') && b.table?.[0]?.length === 3) {
     content = <Compare rows={b.table} enquiry={enquiry} />
+  } else if (isTimeline(b)) {
+    content = <Timeline items={b.bullets ?? []} />
   } else if (paired) {
     content = <ImageCards cards={cards} images={images} lists={lists} tables={tables} />
   } else if (cards.length) {
@@ -465,7 +618,7 @@ function Block({ b, alt, enquiry }: { b: DocBlock; alt: boolean; enquiry: string
                 <Bullets items={b.bullets} cols={b.bullets.length > 4 ? 2 : 1} />
               </div>
             ) : null}
-            {!lists && content && b.bullets?.length && t !== 'made for' && !t.startsWith('planning') ? (
+            {!lists && content && b.bullets?.length && t !== 'made for' && !t.startsWith('planning') && !isTimeline(b) ? (
               <div data-reveal>
                 <Bullets items={b.bullets} cols={2} />
               </div>
@@ -492,12 +645,15 @@ function Block({ b, alt, enquiry }: { b: DocBlock; alt: boolean; enquiry: string
   )
 }
 
+/** A "timeline" section whose points each start with a year (e.g. "EU timeline"). */
+const isTimeline = (b: DocBlock) => /timeline/i.test(b.title ?? '') && !!b.bullets?.length && b.bullets.every((x) => /\d{4}/.test(x.split(/\s[–—-]\s/)[0]))
+
 const anchor = (title?: string) => (title ?? '').toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '') || undefined
 
 /** A section with only text (no cards, images, links or table): these sit side by side when they follow each other. */
 const isPlain = (b: DocBlock) => {
   const t = (b.title ?? '').toLowerCase()
-  return !!b.title && !b.cards?.length && !b.images?.length && !b.links?.length && !b.table?.length && t !== 'made for' && !t.startsWith('planning')
+  return !!b.title && !b.cards?.length && !b.images?.length && !b.links?.length && !b.table?.length && t !== 'made for' && !t.startsWith('planning') && !isTimeline(b)
 }
 
 /** Short text-only sections in one row of columns, so each one does not leave an empty half page. */
@@ -539,8 +695,8 @@ export function DocBody({ doc, enquiry = '/contact#enquiry', skip = [] }: { doc:
   return (
     <>
       {hasIntro || slides.length ? (
-        <section className={`wrap section grid items-center gap-12 ${slides.length ? 'lg:grid-cols-2 lg:gap-16' : ''}`}>
-          <div className={`flex flex-col gap-7 ${slides.length ? '' : 'lg:max-w-[880px] [&_.lead]:text-[clamp(20px,1.6vw,24px)]'}`}>
+        <section className={`wrap section grid items-center gap-12 ${intro.aside ? 'lg:grid-cols-[minmax(0,1.15fr)_minmax(0,1fr)] lg:gap-16' : slides.length ? 'lg:grid-cols-2 lg:gap-16' : ''}`}>
+          <div className={`flex flex-col gap-7 ${slides.length || intro.aside ? '' : 'lg:max-w-[880px] [&_.lead]:text-[clamp(20px,1.6vw,24px)]'}`}>
             <div data-reveal>
               <Paras paras={intro.paras} lead />
             </div>
@@ -551,7 +707,9 @@ export function DocBody({ doc, enquiry = '/contact#enquiry', skip = [] }: { doc:
             ) : null}
             {intro.cards?.length ? <NumberedCards cards={intro.cards} /> : null}
           </div>
-          {slides.length ? (
+          {intro.aside ? (
+            <IntroAside aside={intro.aside} />
+          ) : slides.length ? (
             <div data-reveal>
               <Slides slides={slides} />
             </div>

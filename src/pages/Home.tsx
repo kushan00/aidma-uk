@@ -1,8 +1,10 @@
 import { Link } from 'react-router'
 import qualityCheck from '../assets/images/quality-control-trim-check.jpg'
 import sustainableTrims from '../assets/images/sustainable-trims.jpg'
+import { AidmaMeaning } from '../components/home/AidmaMeaning'
 import { DesignTeaser } from '../components/home/DesignTeaser'
-import { FactoryLine } from '../components/home/FactoryLine'
+// "From thread to tag" is hidden for now; restore this import with the <FactoryLine /> below.
+// import { FactoryLine } from '../components/home/FactoryLine'
 import { HeroSlider } from '../components/home/HeroSlider'
 import { ProductSphere } from '../components/home/ProductSphere'
 import { ButtonLink } from '../components/ui/Button'
@@ -127,8 +129,11 @@ export default function Home() {
         </Rail>
       </section>
 
-      {/* See it being made: production line with products drifting off it */}
-      <FactoryLine />
+      {/* See it being made ("From thread to tag"): hidden for now at the client's request (new changes 2.docx), kept for later.
+      <FactoryLine /> */}
+
+      {/* What the name AIDMA stands for */}
+      <AidmaMeaning />
 
       {/* Design it yourself: a short invitation to the designer page */}
       <DesignTeaser />

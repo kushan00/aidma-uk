@@ -22,13 +22,13 @@ export const company = {
   ],
 }
 
-/** The five marketing principles behind the name AIDMA. */
+/** The five marketing principles behind the name AIDMA, and what each means for a label, tag or box. */
 export const aidma = [
-  { letter: 'A', word: 'Attention' },
-  { letter: 'I', word: 'Interest' },
-  { letter: 'D', word: 'Desire' },
-  { letter: 'M', word: 'Memory' },
-  { letter: 'A', word: 'Action' },
+  { letter: 'A', word: 'Attention', meaning: 'A label, tag or box that is noticed first, on the rail and on the shelf.' },
+  { letter: 'I', word: 'Interest', meaning: 'Materials and finishes that invite a closer look and a touch.' },
+  { letter: 'D', word: 'Desire', meaning: 'Details that make a product feel worth owning.' },
+  { letter: 'M', word: 'Memory', meaning: 'A brand identity customers remember long after the purchase.' },
+  { letter: 'A', word: 'Action', meaning: 'The confidence that turns a second look into a purchase.' },
 ]
 
 /** `mega` names the dropdown (see data/menus.ts) that opens from this item. */

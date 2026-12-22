@@ -1,9 +1,7 @@
 import { Clock, Lightbulb, Mail, MapPin, Phone, ShieldCheck, Sprout } from 'lucide-react'
 import { useEffect, useState } from 'react'
-import bdLtd from '../assets/images/companies/aidma-bangladesh-ltd.jpg'
-import pkLtd from '../assets/images/companies/aidma-pakistan-ltd.jpg'
-import ukLtd from '../assets/images/companies/aidma-uk-ltd.jpg'
 import jacket from '../assets/images/label-jacket.jpg'
+import { FactoryMap } from '../components/about/FactoryMap'
 import { ButtonLink } from '../components/ui/Button'
 import { CtaBand } from '../components/ui/CtaBand'
 import { Ledger } from '../components/ui/Ledger'
@@ -22,22 +20,6 @@ const expertise = [
   { title: 'Product development', text: 'Material selection, sampling, technical specifications and cost optimisation.' },
   { title: 'Innovation & technology', text: 'RFID, variable data printing and Digital Product Passport support.' },
 ]
-
-/** From Georgia's email (client, 2026-12): the group's three companies. Images are AIDMA's own artwork. */
-const companies = [
-  { name: 'Aidma UK Ltd', role: 'UK Headquarters & Global Brand Management', image: ukLtd, alt: 'Aidma UK Ltd headquarters building with the Union flag', upcoming: false },
-  { name: 'Aidma Bangladesh Ltd', role: 'Upcoming Manufacturing Facility: garment labelling and packaging production', image: bdLtd, alt: 'Aidma Bangladesh Ltd manufacturing facility with the flag of Bangladesh', upcoming: true },
-  { name: 'Aidma Pakistan Ltd', role: 'Upcoming Manufacturing Facility: garment labelling and packaging production', image: pkLtd, alt: 'Aidma Pakistan Ltd manufacturing facility with the flag of Pakistan', upcoming: true },
-]
-
-/** What each AIDMA principle means for a label, tag or box. */
-const meanings: Record<string, string> = {
-  Attention: 'A label, tag or box that is noticed first, on the rail and on the shelf.',
-  Interest: 'Materials and finishes that invite a closer look and a touch.',
-  Desire: 'Details that make a product feel worth owning.',
-  Memory: 'A brand identity customers remember long after the purchase.',
-  Action: 'The confidence that turns a second look into a purchase.',
-}
 
 /**
  * "Five principles, one name": five panels that open one at a time (by themselves, or when pointed at).
@@ -92,7 +74,7 @@ function AidmaPrinciples() {
                     <span className="text-[13px] uppercase tracking-[0.2em] text-navy">{a.word}</span>
                   </span>
                   <span className={`max-w-[340px] font-serif text-[22px] leading-snug text-body transition-all duration-700 ease-silk lg:h-[96px] lg:min-w-[300px] ${on ? 'opacity-100 lg:translate-y-0' : 'lg:translate-y-3 lg:opacity-0'}`}>
-                    {meanings[a.word]}
+                    {a.meaning}
                   </span>
                 </span>
                 {/* How long until the next principle opens */}
@@ -121,7 +103,12 @@ export default function About() {
             One global partner. <em>Endless possibilities.</em>
           </>
         }
-        intro="AIDMA is a UK-based global manufacturer specialising in garment labelling, packaging, trims and intelligent product identification solutions for the fashion and apparel industry."
+        intro={
+          <div className="flex flex-col gap-4">
+            <p>AIDMA is a UK-based global manufacturer specialising in garment labelling, packaging, trims and intelligent product identification solutions for the global fashion and apparel industry.</p>
+            <p>With over 25 years of industry experience, we combine manufacturing expertise, innovation and a global production network to deliver quality solutions that bring brands to life.</p>
+          </div>
+        }
         trail={[{ label: 'About Us' }]}
         picture={{ src: photo('cover-hero-coat-shirt'), alt: 'Coat and shirt with AIDMA labels and hang tags beside branded boxes', position: '50% 55%' }}
       />
@@ -140,17 +127,20 @@ export default function About() {
           </h2>
           <div className="lead flex flex-col gap-5" data-reveal>
             <p>
-              With over 25 years of industry experience, our own manufacturing facilities and strategic manufacturing partners, we deliver innovative, commercially competitive solutions
-              without compromising quality.
+              With over 25 years of expertise in the garment labelling and packaging industry, AIDMA combines its own manufacturing capabilities with a network of strategic manufacturing
+              partners to deliver innovative, commercially competitive solutions without compromising on quality.
             </p>
-            <p>From concept and product development to bulk production and delivery, we help brands bring their identity to life.</p>
+            <p>
+              From concept development and product innovation to bulk manufacturing and global delivery, we work closely with brands to create solutions that reflect their identity and
+              meet evolving industry demands.
+            </p>
           </div>
           <dl className="mt-4 grid grid-cols-2 gap-px border border-gold-soft bg-gold-soft" data-reveal-group>
             {[
-              ['Headquarters', 'Watford, United Kingdom'],
-              ['Experience', 'Over 25 years'],
-              ['International offices', 'Sri Lanka, Spain, Australia'],
-              ['Manufacturing', `${networkStats.manufacturing} countries`],
+              ['UK headquarters', 'United Kingdom'],
+              ['Industry experience', '25+ years'],
+              ['International presence', 'Sri Lanka, Spain & Australia'],
+              ['Manufacturing network', `${networkStats.manufacturing} countries`],
             ].map(([k, v]) => (
               <div key={k} className="bg-cream p-5">
                 <dt className="text-[11px] uppercase tracking-[0.18em] text-muted">{k}</dt>
@@ -161,32 +151,36 @@ export default function About() {
         </div>
       </section>
 
-      {/* Our companies (from AIDMA's own artwork) */}
+      {/* Our global network: the map of every factory, office and the headquarters */}
       <section className="bg-sand">
         <div className="wrap section flex flex-col gap-12">
-          <SectionHead
-            eyebrow="Our companies"
-            title={
-              <>
-                One group, <em>three companies.</em>
-              </>
-            }
-            intro="Brand management from our UK headquarters, with our own manufacturing facilities opening in Bangladesh and Pakistan."
-          />
-          <ul className="grid gap-6 md:grid-cols-3" data-reveal-group>
-            {companies.map((c) => (
-              <li key={c.name} className="group flex flex-col border border-gold-soft bg-cream">
-                <div className="overflow-hidden">
-                  <img src={c.image} alt={c.alt} loading="lazy" className="aspect-[454/460] w-full object-cover transition-transform duration-[1200ms] ease-silk group-hover:scale-[1.03]" />
-                </div>
-                <div className="flex flex-1 flex-col gap-2 p-6">
-                  <p className={`text-[11px] uppercase tracking-[0.18em] ${c.upcoming ? 'text-crimson' : 'text-gold'}`}>{c.upcoming ? 'Upcoming' : 'Headquarters'}</p>
-                  <h3 className="font-serif text-[28px] leading-tight text-navy">{c.name}</h3>
-                  <p className="text-body">{c.role}</p>
-                </div>
-              </li>
-            ))}
-          </ul>
+          <div className="grid gap-10 lg:grid-cols-[minmax(0,1fr)_minmax(0,1.15fr)] lg:gap-16">
+            <SectionHead
+              eyebrow="Our global network"
+              title={
+                <>
+                  Connecting <em>global production</em>
+                </>
+              }
+            />
+            <div className="lead flex flex-col gap-5" data-reveal>
+              <p>
+                AIDMA brings together global manufacturing capabilities, international expertise and strategic partnerships to deliver innovative solutions for the fashion and apparel
+                industry.
+              </p>
+              <p>
+                With our UK headquarters, manufacturing facilities in Bangladesh and Pakistan, and an extensive network of manufacturing partners across {networkStats.manufacturing}{' '}
+                countries, we connect production capabilities across international markets.
+              </p>
+              <p>
+                Through collaboration, innovation and a commitment to quality, we support leading fashion brands and retailers with garment labelling, packaging, trims and intelligent
+                product identification solutions.
+              </p>
+            </div>
+          </div>
+          <div data-reveal>
+            <FactoryMap />
+          </div>
         </div>
       </section>
 

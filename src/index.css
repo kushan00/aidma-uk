@@ -760,6 +760,19 @@ html.lenis body {
 }
 
 /* ---------- Network map ---------- */
+/* About map: time left on the current pin (FactoryMap STEP, 10 s) */
+.map-step-timer {
+  transform-origin: left center;
+  animation: map-step 10s linear forwards;
+}
+@keyframes map-step {
+  from {
+    transform: scaleX(0);
+  }
+  to {
+    transform: scaleX(1);
+  }
+}
 .map-frame {
   background:
     radial-gradient(ellipse 60% 70% at 72% 45%, rgb(201 151 58 / 0.1), transparent 70%),

@@ -11,7 +11,10 @@ const files = import.meta.glob('../assets/images/aidma/*', { eager: true, import
 /** URL of an AIDMA photo in assets/images/aidma, by file name (with or without .webp); undefined for anything else. */
 export const photo = (name?: string | null) => (name ? (files[`../assets/images/aidma/${name}`] ?? files[`../assets/images/aidma/${name}.webp`]) : undefined)
 
-export type DocImage = { src: string; alt?: string; cap?: string }
+/** `position` is the CSS object-position used when the photo is cropped to its frame, e.g. '50% 60%'. */
+export type DocImage = { src: string; alt?: string; cap?: string; position?: string }
+/** A short definition shown in a card beside the intro text (e.g. "What is a Digital Product Passport?"). */
+export type DocAside = { eyebrow?: string; title: string; paras?: string[]; carriers?: string[]; holds?: string[] }
 export type DocCard = { title: string; text?: string; to?: string }
 export type DocLink = { label: string; text?: string; to: string; image?: string }
 export type DocBlock = {
@@ -33,7 +36,7 @@ export type PageDoc = {
   tagline?: string
   hero?: string
   slides?: DocImage[]
-  intro: { paras?: string[]; bullets?: string[]; image?: DocImage; links?: DocLink[]; cards?: DocCard[] }
+  intro: { paras?: string[]; bullets?: string[]; image?: DocImage; links?: DocLink[]; cards?: DocCard[]; aside?: DocAside }
   blocks?: DocBlock[]
   faqs?: { q: string; a: string }[]
   closing?: string

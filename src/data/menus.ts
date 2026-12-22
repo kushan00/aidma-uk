@@ -122,6 +122,12 @@ export const productsMenu: Menu = {
           picture: { src: photo('packaging-taupe-gift-set'), alt: 'AIDMA shopping bag and gift box', position: '50% 60%' },
         },
         {
+          label: 'Polybags & Protective Packaging',
+          to: '/products/polybags-and-protective-packaging',
+          text: 'Polybags and protective covers that keep garments clean from factory to customer.',
+          picture: { src: photo('polybags-coloured'), alt: 'Navy, sand and brown AIDMA mailer polybags' },
+        },
+        {
           label: 'Complete Your Product',
           to: '/products/trims-and-accessories',
           text: 'Drawcords, tapes, seals and the finishing trims.',
