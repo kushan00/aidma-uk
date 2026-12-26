@@ -760,17 +760,16 @@ html.lenis body {
 }
 
 /* ---------- Network map ---------- */
-/* About map: time left on the current pin (FactoryMap STEP, 10 s) */
-.map-step-timer {
-  transform-origin: left center;
-  animation: map-step 10s linear forwards;
-}
-@keyframes map-step {
+/* About map photo card: the backdrop fades in, the photo settles from a slight zoom */
+@keyframes fade-in {
   from {
-    transform: scaleX(0);
+    opacity: 0;
   }
-  to {
-    transform: scaleX(1);
+}
+@keyframes photo-settle {
+  from {
+    transform: scale(1.08);
+    opacity: 0.4;
   }
 }
 .map-frame {

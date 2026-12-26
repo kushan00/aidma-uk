@@ -49,11 +49,12 @@ const sitePins = []
 for (const loc of locations) {
   for (const s of loc.sites ?? []) {
     const pin = detail.getPin({ lat: s.lat, lng: s.lng })
-    if (pin) sitePins.push({ id: s.id, x: pin.x, y: pin.y })
+    // `nudge` (map units) spreads out pins that share one spot, keeping their real directions from each other.
+    if (pin) sitePins.push({ id: s.id, x: pin.x + (s.nudge?.[0] ?? 0), y: pin.y + (s.nudge?.[1] ?? 0) })
     else console.warn(`No pin for site ${s.id}`)
   }
 }
-const MIN = 3.2
+const MIN = 4.6
 for (let pass = 0; pass < 40; pass++) {
   for (const a of sitePins) {
     for (const b of sitePins) {

@@ -1,45 +1,82 @@
-import { ChevronLeft, ChevronRight, X } from 'lucide-react'
-import { useEffect, useRef, useState } from 'react'
+import { AE, AU, BD, CN, EG, ES, GB, ID, IN, KH, LK, MM, PK, TR } from 'country-flag-icons/react/3x2'
+import { ArrowUpRight, ChevronLeft, ChevronRight, MapPin, MousePointerClick, X } from 'lucide-react'
+import { useEffect, useRef, useState, type ComponentType } from 'react'
+import { createPortal } from 'react-dom'
+import { photo } from '../../data/pages'
 import locationsData from '../../data/locations.json'
 import map from '../../data/world-map-sites.json'
+import { useScrollLock } from '../../motion/SmoothScroll'
 import { Media } from '../ui/Media'
 import { MapLegend } from '../ui/WorldMap'
 
-type Site = { id: string; place: string; address?: string }
+type Site = { id: string; place: string; lat: number; lng: number; photo?: string; maps?: string }
 type Location = { id: string; name: string; role: string; label: string; sites: Site[] }
 
 const locations = locationsData.locations as Location[]
 const pins = map.sites as unknown as Record<string, [number, number]>
 
-/** Countries in the order of AIDMA's About page brief: factories, then international offices, then the UK headquarters. */
+/** Country flags (3:2), by location id. */
+const flags: Record<string, ComponentType<{ className?: string; title?: string }>> = { uk: GB, lk: LK, es: ES, au: AU, bd: BD, pk: PK, in: IN, cn: CN, kh: KH, mm: MM, eg: EG, id: ID, tr: TR, ae: AE }
+
+/** Countries in the order of AIDMA's brief: factories, then international offices, then the UK headquarters. */
 const ORDER = ['cn', 'bd', 'in', 'pk', 'kh', 'mm', 'eg', 'id', 'tr', 'ae', 'es', 'lk', 'au', 'uk']
-const STEP = 10_000 // ms on each pin while the map tours by itself
+const STEP = 10_000 // ms each pin stays highlighted while the map moves by itself
+
+/**
+ * Where each country's name sits beside its pin, chosen so names never cover a pin:
+ * l / r = left or right of the pin head, t = above it, b = below the point. `at` picks the site the name belongs to.
+ */
+const LABELS: Record<string, { side: 'l' | 'r' | 't' | 'b'; at?: string }> = {
+  uk: { side: 'l' },
+  es: { side: 'l' },
+  tr: { side: 'r' },
+  eg: { side: 'l' },
+  ae: { side: 'b' },
+  pk: { side: 't' },
+  in: { side: 'l' },
+  lk: { side: 'b' },
+  bd: { side: 't', at: 'bd-savar' },
+  mm: { side: 'r' },
+  kh: { side: 'r' },
+  cn: { side: 'r', at: 'cn-fengxian' },
+  id: { side: 'r' },
+  au: { side: 'r' },
+}
 
 const stops = ORDER.flatMap((id) => {
   const loc = locations.find((l) => l.id === id)
   return loc ? loc.sites.filter((s) => pins[s.id]).map((site) => ({ loc, site })) : []
 })
 type Stop = (typeof stops)[number]
+/** The sites that open a photo card: factories and the headquarters (offices and partner-only countries do not). */
+const cards = stops.filter((s) => s.site.photo !== undefined)
 
 const colour = (role: string) => (role === 'hq' ? 'var(--color-crimson)' : role === 'office' ? 'var(--color-navy)' : 'var(--color-gold)')
 const roleName = (role: string) => (role === 'hq' ? 'Global headquarters' : role === 'office' ? 'International office' : 'Manufacturing location')
-const groups = [
-  { title: 'Manufacturing', role: 'manufacturing' },
-  { title: 'International offices', role: 'office' },
-  { title: 'Headquarters', role: 'hq' },
-]
+const pct = (id: string) => {
+  const [x, y] = pins[id]
+  return { x: (x / map.width) * 100, y: (y / map.height) * 100 }
+}
+const degrees = (v: number, pos: string, neg: string) => `${Math.abs(v).toFixed(2)}° ${v >= 0 ? pos : neg}`
+
+const LABEL_TRANSFORM = {
+  l: 'translate(calc(-100% - 15px), calc(-50% - 17px))',
+  r: 'translate(15px, calc(-50% - 17px))',
+  t: 'translate(-50%, calc(-100% - 34px))',
+  b: 'translate(-50%, 7px)',
+}
 
 /**
- * About page: the whole world with AIDMA's countries coloured (headquarters crimson, offices navy, manufacturing gold)
- * and a pin on every factory, office and headquarters. Pointing at or clicking a pin opens its card with three photos;
- * left alone, the map moves to the next pin every ten seconds. Below the map, every site is listed by country.
+ * About page: the whole world with AIDMA's countries coloured (headquarters crimson, offices navy, manufacturing gold),
+ * a flag pin on every site and each country's name. Nothing opens by itself: the map gently highlights one pin after
+ * another, and clicking a factory or headquarters pin opens a large photo card of that site.
  */
 export function FactoryMap() {
   const ref = useRef<HTMLDivElement>(null)
-  const [active, setActive] = useState(0)
-  const [open, setOpen] = useState(true)
+  const [glow, setGlow] = useState(0) // index in stops of the highlighted pin
   const [touring, setTouring] = useState(true)
   const [seen, setSeen] = useState(false)
+  const [card, setCard] = useState<number | null>(null) // index in cards of the open photo card
   const [calm] = useState(() => typeof window !== 'undefined' && window.matchMedia('(prefers-reduced-motion: reduce)').matches)
 
   useEffect(() => {
@@ -47,215 +84,258 @@ export function FactoryMap() {
     if (!el) return
     const io = new IntersectionObserver(([e]) => setSeen(e.isIntersecting), { threshold: 0.3 })
     io.observe(el)
-    return () => io.disconnect()
+    // Narrow screens: start the sideways-scrolling map on South Asia (map x ≈ 185 of 252), also after a resize
+    const centre = () => {
+      if (el.scrollWidth > el.clientWidth && el.scrollLeft === 0) el.scrollLeft = (185 / map.width) * el.scrollWidth - el.clientWidth / 2
+    }
+    const ro = new ResizeObserver(centre)
+    ro.observe(el)
+    return () => {
+      io.disconnect()
+      ro.disconnect()
+    }
   }, [])
 
-  const running = touring && seen && !calm
   useEffect(() => {
-    if (!running) return
-    const t = window.setTimeout(() => {
-      setActive((n) => (n + 1) % stops.length)
-      setOpen(true)
-    }, STEP)
+    if (!touring || !seen || calm || card !== null) return
+    const t = window.setTimeout(() => setGlow((n) => (n + 1) % stops.length), STEP)
     return () => window.clearTimeout(t)
-  }, [running, active])
+  }, [touring, seen, calm, card, glow])
 
-  const choose = (i: number) => {
+  const point = (i: number) => {
     setTouring(false)
-    setActive(i)
-    setOpen(true)
+    setGlow(i)
   }
-  const step = (d: number) => choose((active + d + stops.length) % stops.length)
-  const close = () => {
-    setOpen(false)
-    setTouring(false)
+  const open = (s: Stop) => {
+    const i = cards.indexOf(s)
+    if (i >= 0) setCard(i)
   }
-
-  const stop = stops[active]
-  const [x, y] = pins[stop.site.id]
-  const px = (x / map.width) * 100
-  const py = (y / map.height) * 100
 
   return (
-    <div className="flex flex-col gap-10">
-      <div className="flex flex-col gap-4" onMouseLeave={() => setTouring(true)}>
-        <div className="flex flex-wrap items-center justify-between gap-4">
-          <MapLegend />
-          <p className="text-[13px] text-muted">Point at or tap a pin to see the site</p>
-        </div>
+    <div className="flex flex-col gap-4">
+      <div className="flex flex-wrap items-center justify-between gap-4">
+        <MapLegend />
+        <p className="inline-flex items-center gap-2.5 rounded-full border border-crimson/35 bg-white/80 py-2 pr-4 pl-2.5 text-[13px] font-medium text-navy shadow-[0_8px_20px_-14px_rgb(185_12_16/0.6)]">
+          <span className="relative grid size-7 place-items-center rounded-full bg-crimson text-white">
+            <span aria-hidden="true" className="absolute inset-0 rounded-full bg-crimson/40 motion-safe:animate-ping" />
+            <MousePointerClick size={15} strokeWidth={1.75} className="relative" aria-hidden="true" />
+          </span>
+          Point at or tap a pin to see the site
+        </p>
+      </div>
 
-        <div ref={ref} className="map-frame relative overflow-hidden border border-gold-soft">
-          {/* Phones: only the band from the UK to Australia (map x 112–240 of 252), so the pins have room */}
-          <div className="relative transition-transform duration-[1600ms] ease-silk max-md:ml-[-87.5%] max-md:w-[197%]" style={{ transform: `scale(${calm ? 1 : 1.08})`, transformOrigin: `${px}% ${py}%` }}>
-            <svg viewBox={`0 0 ${map.width} ${map.height}`} className="block h-auto w-full" role="img" aria-label="World map with AIDMA's headquarters, international offices and manufacturing countries highlighted">
-              <g fill="none" strokeLinecap="round">
-                <path d={map.paths.base} stroke="#C9B996" strokeWidth={0.5} opacity={0.8} />
-                <path d={map.paths.manufacturing} stroke="var(--color-gold)" strokeWidth={0.62} />
-                <path d={map.paths.office} stroke="var(--color-navy)" strokeWidth={0.62} opacity={0.85} />
-                <path d={map.paths.hq} stroke="var(--color-crimson)" strokeWidth={0.62} />
-              </g>
-            </svg>
+      {/* Below desktop width the map keeps a readable size and scrolls sideways (it opens on South Asia) */}
+      <div ref={ref} className="map-frame relative overflow-hidden border border-gold-soft max-lg:overflow-x-auto max-lg:overscroll-x-contain" onMouseLeave={() => setTouring(true)}>
+        <div className="relative max-lg:w-[1100px]">
+          <svg viewBox={`0 0 ${map.width} ${map.height}`} className="block h-auto w-full" role="img" aria-label="World map with AIDMA's headquarters, international offices and manufacturing countries highlighted">
+            <MapDots />
+          </svg>
 
-            {/* Pins */}
-            {stops.map((s, i) => {
-              const [sx, sy] = pins[s.site.id]
-              const on = i === active
-              return (
-                <button
-                  key={s.site.id}
-                  type="button"
-                  aria-label={`${s.loc.name}: ${s.site.address ?? s.site.place}`}
-                  aria-pressed={on}
-                  onMouseEnter={() => choose(i)}
-                  onFocus={() => choose(i)}
-                  onClick={() => choose(i)}
-                  className={`group/pin absolute h-[30px] w-6 -translate-x-1/2 -translate-y-full rounded-sm outline-none focus-visible:ring-2 focus-visible:ring-navy ${on ? 'z-20' : 'z-10'}`}
-                  style={{ left: `${(sx / map.width) * 100}%`, top: `${(sy / map.height) * 100}%` }}
-                >
-                  {/* The pin's tip is the bottom centre of the button, on the site itself */}
-                  {on && <span aria-hidden="true" className="absolute top-full left-1/2 size-7 -translate-x-1/2 -translate-y-1/2 rounded-full opacity-40 motion-safe:animate-ping" style={{ background: colour(s.loc.role) }} />}
+          {/* Country names */}
+          {ORDER.map((id) => {
+            const loc = locations.find((l) => l.id === id)
+            const label = LABELS[id]
+            const anchor = label?.at ?? loc?.sites[0]?.id
+            if (!loc || !label || !anchor || !pins[anchor]) return null
+            const { x, y } = pct(anchor)
+            const on = stops[glow]?.loc.id === id
+            return (
+              <span
+                key={id}
+                aria-hidden="true"
+                className={`pointer-events-none absolute z-10 whitespace-nowrap text-[10.5px] font-medium uppercase tracking-[0.14em] transition-colors duration-500 [text-shadow:0_0_3px_#fbf9f5,0_0_3px_#fbf9f5,0_0_8px_#fbf9f5] ${on ? 'text-crimson' : 'text-navy'}`}
+                style={{ left: `${x}%`, top: `${y}%`, transform: LABEL_TRANSFORM[label.side] }}
+              >
+                {loc.name}
+              </span>
+            )
+          })}
+
+          {/* Flag pins */}
+          {stops.map((s, i) => {
+            const { x, y } = pct(s.site.id)
+            const on = i === glow
+            const Flag = flags[s.loc.id]
+            const opens = s.site.photo !== undefined
+            const name = s.site.place === s.loc.name ? s.loc.name : `${s.site.place}, ${s.loc.name}`
+            return (
+              <button
+                key={s.site.id}
+                type="button"
+                aria-label={opens ? `${name}: open the photo` : `${name} (${roleName(s.loc.role).toLowerCase()})`}
+                onMouseEnter={() => point(i)}
+                onFocus={() => point(i)}
+                onClick={() => {
+                  point(i)
+                  open(s)
+                }}
+                className={`group/pin absolute h-[34px] w-[26px] origin-bottom -translate-x-1/2 -translate-y-full rounded-sm outline-none focus-visible:ring-2 focus-visible:ring-navy ${on ? 'z-30' : 'z-20'} ${opens ? 'cursor-pointer' : 'cursor-default'}`}
+                style={{ left: `${x}%`, top: `${y}%` }}
+              >
+                {on && !calm && <span aria-hidden="true" className="pointer-events-none absolute top-full left-1/2 size-8 -translate-x-1/2 -translate-y-1/2 rounded-full opacity-35 motion-safe:animate-ping" style={{ background: colour(s.loc.role) }} />}
+                <span aria-hidden="true" className={`absolute inset-0 origin-bottom transition-transform duration-500 ease-silk ${on ? 'lg:scale-[1.25]' : 'group-hover/pin:lg:scale-[1.15]'}`}>
+                  {/* Teardrop pin in the role colour, with the country flag in its head */}
                   <span
-                    aria-hidden="true"
-                    className={`absolute inset-0 origin-bottom transition-transform duration-500 ease-silk ${on ? 'scale-[1.45]' : 'group-hover/pin:scale-125'}`}
-                  >
-                    <span
-                      className="absolute top-3 left-1/2 -ml-[7.5px] block size-[15px] -rotate-45 rounded-[50%_50%_50%_0] border-2 border-white shadow-[0_4px_8px_-2px_rgb(7_14_69/0.45)]"
-                      style={{ background: colour(s.loc.role) }}
-                    >
-                      <span className="absolute inset-[2.5px] rounded-full bg-white/90" />
-                    </span>
+                    className="absolute top-[7px] left-1/2 -ml-[11px] block size-[22px] -rotate-45 rounded-[50%_50%_50%_0] shadow-[0_5px_10px_-3px_rgb(7_14_69/0.5)]"
+                    style={{ background: colour(s.loc.role) }}
+                  />
+                  <span className="absolute top-[10px] left-1/2 -ml-2 block size-4 overflow-hidden rounded-full ring-2 ring-white">
+                    {Flag && <Flag className="absolute top-0 left-1/2 h-full w-auto max-w-none -translate-x-1/2" />}
                   </span>
-                </button>
-              )
-            })}
-          </div>
-
-          {/* The open pin's card, beside its pin (wide screens) */}
-          {open && (
-            <div
-              key={stop.site.id}
-              className="absolute z-30 hidden w-[340px] animate-rise border border-gold-soft bg-white/95 p-5 shadow-[0_30px_50px_-28px_rgb(11_22_96/0.55)] backdrop-blur lg:block"
-              style={{
-                ...(px < 58 ? { left: `calc(${px}% + 28px)` } : { right: `calc(${100 - px}% + 28px)` }),
-                ...(py < 50 ? { top: `max(12px, calc(${py}% - 70px))` } : { bottom: `max(12px, calc(${100 - py}% - 30px))` }),
-              }}
-            >
-              <StopCard stop={stop} index={active} onClose={close} onStep={step} running={running} />
-            </div>
-          )}
+                </span>
+              </button>
+            )
+          })}
         </div>
-
-        {/* Narrower screens: the card sits under the map */}
-        {open && (
-          <div className="border border-gold-soft bg-white/70 p-5 lg:hidden">
-            <StopCard stop={stop} index={active} onClose={close} onStep={step} running={running} />
-          </div>
-        )}
       </div>
 
-      {/* Every site, by country */}
-      <div className="grid gap-x-12 gap-y-8 lg:grid-cols-[minmax(0,2fr)_minmax(0,1fr)]">
-        {[groups.slice(0, 1), groups.slice(1)].map((col, c) => (
-          <div key={c} className="flex flex-col gap-8">
-            {col.map((g) => {
-              const countries = ORDER.map((id) => locations.find((l) => l.id === id)).filter((l): l is Location => !!l && l.role === g.role)
-              return (
-                <div key={g.role}>
-                  <p className="mb-2 flex items-center gap-2 text-[11px] uppercase tracking-[0.2em] text-muted">
-                    <span aria-hidden="true" className="size-2 rounded-full" style={{ background: colour(g.role) }} />
-                    {g.title}
-                  </p>
-                  <ul className={`grid border-t border-gold-soft ${g.role === 'manufacturing' ? 'md:grid-cols-2 md:gap-x-10' : ''}`}>
-                    {countries.map((l) => {
-                      const named = l.sites.filter((s) => s.place !== l.name)
-                      const first = stops.findIndex((st) => st.loc.id === l.id)
-                      const here = stops[active].loc.id === l.id
-                      return (
-                        <li key={l.id} className="flex items-baseline gap-4 border-b border-gold-soft/70 py-2.5">
-                          <button
-                            type="button"
-                            onClick={() => choose(first)}
-                            onMouseEnter={() => choose(first)}
-                            className={`w-[136px] shrink-0 text-left font-serif text-[19px] leading-tight transition-colors duration-300 ${here ? 'text-crimson' : 'text-navy hover:text-crimson'}`}
-                          >
-                            {l.name}
-                          </button>
-                          {named.length > 0 && (
-                            <span className="flex flex-wrap gap-x-4 gap-y-1">
-                              {named.map((s) => {
-                                const i = stops.findIndex((st) => st.site.id === s.id)
-                                return (
-                                  <button
-                                    key={s.id}
-                                    type="button"
-                                    onClick={() => choose(i)}
-                                    onMouseEnter={() => choose(i)}
-                                    className={`text-left text-[14px] transition-colors duration-300 ${i === active ? 'text-crimson' : 'text-body hover:text-crimson'}`}
-                                  >
-                                    {s.place}
-                                  </button>
-                                )
-                              })}
-                            </span>
-                          )}
-                        </li>
-                      )
-                    })}
-                  </ul>
-                </div>
-              )
-            })}
-          </div>
-        ))}
-      </div>
+      <p className="text-[13px] text-muted lg:hidden">Swipe the map sideways to see every location.</p>
+
+      {card !== null && <PhotoCard index={card} onIndex={setCard} onClose={() => setCard(null)} />}
     </div>
   )
 }
 
-function StopCard({ stop, index, onClose, onStep, running }: { stop: Stop; index: number; onClose: () => void; onStep: (d: number) => void; running: boolean }) {
-  const { loc, site } = stop
-  const detail = site.address ?? (site.place === loc.name ? undefined : site.place)
+/** The dotted world: plain dots, and each AIDMA country in its colour. */
+function MapDots() {
   return (
-    <div className="relative flex flex-col gap-4">
-      <div className="flex items-start justify-between gap-4">
-        <div className="min-w-0">
-          <p className="flex items-center gap-2 text-[11px] uppercase tracking-[0.18em] text-gold">
-            <span aria-hidden="true" className="size-1.5 rounded-full" style={{ background: colour(loc.role) }} />
-            {roleName(loc.role)}
-          </p>
-          <p className="mt-1.5 font-serif text-[26px] leading-tight text-navy">{loc.name}</p>
-          {detail && <p className="mt-1 text-[14px] leading-snug text-body">{detail}</p>}
+    <g fill="none" strokeLinecap="round">
+      <path d={map.paths.base} stroke="#C9B996" strokeWidth={0.5} opacity={0.8} />
+      <path d={map.paths.manufacturing} stroke="var(--color-gold)" strokeWidth={0.62} />
+      <path d={map.paths.office} stroke="var(--color-navy)" strokeWidth={0.62} opacity={0.85} />
+      <path d={map.paths.hq} stroke="var(--color-crimson)" strokeWidth={0.62} />
+    </g>
+  )
+}
+
+/** The card's photo. Wide photos fill the frame; tall ones (such as a cropped sign) are shown whole over a soft, blurred copy of themselves. */
+function CardPhoto({ src, alt }: { src: string; alt: string }) {
+  const [tall, setTall] = useState(false)
+  return (
+    <>
+      {tall && <img src={src} alt="" aria-hidden="true" className="absolute inset-0 h-full w-full scale-110 object-cover opacity-70 blur-2xl" />}
+      <img
+        src={src}
+        alt={alt}
+        onLoad={(e) => setTall(e.currentTarget.naturalHeight * 1.1 > e.currentTarget.naturalWidth)}
+        className={`absolute inset-0 h-full w-full animate-[photo-settle_1.6s_var(--ease-silk)_both] ${tall ? 'object-contain drop-shadow-[0_20px_30px_rgb(7_14_69/0.35)]' : 'object-cover'}`}
+      />
+    </>
+  )
+}
+
+/** A large card for one site: its photo, a postage-stamp flag, the place and a close-up of the map. */
+function PhotoCard({ index, onIndex, onClose }: { index: number; onIndex: (i: number) => void; onClose: () => void }) {
+  const { loc, site } = cards[index]
+  const Flag = flags[loc.id]
+  const src = photo(site.photo)
+  const closeRef = useRef<HTMLButtonElement>(null)
+  const go = (d: number) => onIndex((index + d + cards.length) % cards.length)
+  useScrollLock(true)
+
+  useEffect(() => {
+    closeRef.current?.focus()
+    const key = (e: KeyboardEvent) => {
+      if (e.key === 'Escape') onClose()
+      if (e.key === 'ArrowRight') onIndex((index + 1) % cards.length)
+      if (e.key === 'ArrowLeft') onIndex((index - 1 + cards.length) % cards.length)
+    }
+    window.addEventListener('keydown', key)
+    return () => window.removeEventListener('keydown', key)
+  }, [index, onIndex, onClose])
+
+  // Close-up of the map around the site (44 × 26 map units)
+  const [px, py] = pins[site.id]
+  const vx = Math.min(Math.max(px - 22, 0), map.width - 44)
+  const vy = Math.min(Math.max(py - 13, 0), map.height - 26)
+
+  return createPortal(
+    <div className="fixed inset-0 z-[200] grid place-items-center overflow-y-auto p-4 md:p-8" role="dialog" aria-modal="true" aria-label={`${site.place}, ${loc.name}`} data-lenis-prevent>
+      <button type="button" aria-label="Close" tabIndex={-1} onClick={onClose} className="fixed inset-0 animate-[fade-in_0.4s_ease_both] cursor-default bg-navy-deep/60 backdrop-blur-[3px]" />
+
+      <div key={site.id} className="relative grid w-full max-w-[1040px] animate-rise overflow-hidden bg-cream shadow-[0_50px_90px_-40px_rgb(7_14_69/0.8)] lg:grid-cols-[minmax(0,1.5fr)_minmax(0,1fr)]">
+        {/* Photo */}
+        <div className="relative aspect-[4/3] overflow-hidden bg-oat lg:aspect-auto lg:min-h-[500px]">
+          {src ? (
+            <CardPhoto key={site.id} src={src} alt={`${loc.name === site.place ? loc.name : `${site.place}, ${loc.name}`}: AIDMA ${loc.role === 'hq' ? 'headquarters' : 'manufacturing site'}`} />
+          ) : (
+            <Media picture={{ alt: `${site.place} site photo`, tone: 'oat' }} className="absolute inset-0 h-full w-full" />
+          )}
+          <span aria-hidden="true" className="absolute inset-x-0 bottom-0 h-1/3 bg-gradient-to-t from-navy-deep/55 to-transparent" />
+          <span className="absolute bottom-5 left-6 font-serif text-[15px] text-cream">
+            <span className="text-[22px]">{String(index + 1).padStart(2, '0')}</span> / {String(cards.length).padStart(2, '0')}
+          </span>
+
+          {/* The flag as a postage stamp */}
+          {Flag && (
+            <span aria-hidden="true" className="absolute top-5 right-5 rotate-[5deg] bg-white p-[6px] shadow-[0_10px_24px_-10px_rgb(7_14_69/0.6)]">
+              <span className="block border border-dashed border-gold p-1.5">
+                <Flag className="block h-[36px] w-[54px]" />
+                <span className="mt-1 block text-center text-[8px] uppercase tracking-[0.2em] text-muted">{loc.name}</span>
+              </span>
+            </span>
+          )}
         </div>
-        <button type="button" onClick={onClose} aria-label="Close" className="grid size-8 shrink-0 place-items-center rounded-full border border-gold-soft text-navy transition-colors hover:border-navy hover:bg-navy hover:text-cream">
-          <X size={15} strokeWidth={1.5} />
-        </button>
+
+        {/* Details */}
+        <div className="flex flex-col gap-6 p-7 md:p-10">
+          <div className="flex items-start justify-between gap-4">
+            <p className="flex items-center gap-2 text-[11px] uppercase tracking-[0.2em] text-gold">
+              <span aria-hidden="true" className="size-1.5 rounded-full" style={{ background: colour(loc.role) }} />
+              {roleName(loc.role)}
+            </p>
+            <button ref={closeRef} type="button" onClick={onClose} aria-label="Close" className="grid size-10 shrink-0 place-items-center rounded-full border border-gold-soft text-navy transition-colors hover:border-navy hover:bg-navy hover:text-cream">
+              <X size={17} strokeWidth={1.5} />
+            </button>
+          </div>
+
+          <div>
+            <h3 className="font-serif text-[clamp(38px,4vw,52px)] font-light leading-[1.02] text-navy">{site.place}</h3>
+            {site.place !== loc.name && (
+              <p className="mt-3 flex items-center gap-2.5 font-serif text-[22px] text-body">
+                {Flag && <Flag className="h-[14px] w-[21px] shadow-[0_0_0_1px_rgb(0_0_0/0.08)]" />}
+                {loc.name}
+              </p>
+            )}
+            <p className="mt-4 border-t border-gold-soft pt-4 text-[12px] uppercase tracking-[0.2em] text-muted">
+              {degrees(site.lat, 'N', 'S')} · {degrees(site.lng, 'E', 'W')}
+            </p>
+          </div>
+
+          {/* Where it is: the close-up opens the site in Google Maps */}
+          <a
+            href={`https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(site.maps ?? `${site.lat},${site.lng}`)}`}
+            target="_blank"
+            rel="noreferrer"
+            aria-label={`View ${site.place} on Google Maps (opens in a new tab)`}
+            className="group/maps relative block overflow-hidden border border-gold-soft map-frame transition-colors hover:border-navy"
+          >
+            <svg viewBox={`${vx} ${vy} 44 26`} className="block h-auto w-full transition-transform duration-700 ease-silk group-hover/maps:scale-[1.04]" aria-hidden="true">
+              <MapDots />
+              <circle cx={px} cy={py} r={2.6} fill={colour(loc.role)} opacity={0.18} />
+              <circle cx={px} cy={py} r={1.1} fill={colour(loc.role)} stroke="#fff" strokeWidth={0.35} />
+            </svg>
+            <span className="absolute right-3 bottom-3 inline-flex items-center gap-1.5 rounded-full bg-navy py-2 pr-3 pl-3.5 text-[11px] uppercase tracking-[0.16em] text-cream shadow-[0_8px_18px_-8px_rgb(7_14_69/0.7)] transition-colors group-hover/maps:bg-crimson">
+              <MapPin size={13} strokeWidth={1.75} aria-hidden="true" />
+              View on Google Maps
+              <ArrowUpRight size={13} strokeWidth={1.75} aria-hidden="true" className="transition-transform group-hover/maps:translate-x-0.5 group-hover/maps:-translate-y-0.5" />
+            </span>
+          </a>
+
+          <div className="mt-auto flex items-center justify-between gap-4">
+            <span className="text-[12px] uppercase tracking-[0.18em] text-muted">Our sites</span>
+            <span className="flex gap-2">
+              <button type="button" onClick={() => go(-1)} aria-label="Previous site" className="grid size-11 place-items-center rounded-full border border-gold-soft text-navy transition-colors hover:border-navy hover:bg-navy hover:text-cream">
+                <ChevronLeft size={18} strokeWidth={1.5} />
+              </button>
+              <button type="button" onClick={() => go(1)} aria-label="Next site" className="grid size-11 place-items-center rounded-full bg-navy text-cream transition-colors hover:bg-crimson">
+                <ChevronRight size={18} strokeWidth={1.5} />
+              </button>
+            </span>
+          </div>
+        </div>
       </div>
-
-      {/* Photos of the site: placeholders until AIDMA sends them */}
-      <ul className="grid grid-cols-3 gap-2">
-        {[1, 2, 3].map((n) => (
-          <li key={n}>
-            <Media picture={{ alt: `${site.place}, photo ${n}`, tone: n === 2 ? 'sand' : 'oat' }} compact className="aspect-[4/5]" />
-          </li>
-        ))}
-      </ul>
-
-      <div className="flex items-center justify-between gap-3 text-[12px] text-muted">
-        <span>
-          <span className="font-serif text-[15px] text-navy">{String(index + 1).padStart(2, '0')}</span> / {String(stops.length).padStart(2, '0')}
-        </span>
-        <span className="flex gap-1.5">
-          <button type="button" onClick={() => onStep(-1)} aria-label="Previous location" className="grid size-8 place-items-center rounded-full border border-gold-soft text-navy transition-colors hover:border-navy">
-            <ChevronLeft size={15} strokeWidth={1.5} />
-          </button>
-          <button type="button" onClick={() => onStep(1)} aria-label="Next location" className="grid size-8 place-items-center rounded-full border border-gold-soft text-navy transition-colors hover:border-navy">
-            <ChevronRight size={15} strokeWidth={1.5} />
-          </button>
-        </span>
-      </div>
-
-      {/* Time until the next pin */}
-      {running && <span key={site.id} aria-hidden="true" className="map-step-timer absolute -right-5 -bottom-5 -left-5 h-[2px] bg-gold" />}
-    </div>
+    </div>,
+    document.body,
   )
 }
