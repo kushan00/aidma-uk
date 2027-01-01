@@ -57,7 +57,6 @@ const pct = (id: string) => {
   const [x, y] = pins[id]
   return { x: (x / map.width) * 100, y: (y / map.height) * 100 }
 }
-const degrees = (v: number, pos: string, neg: string) => `${Math.abs(v).toFixed(2)}° ${v >= 0 ? pos : neg}`
 
 const LABEL_TRANSFORM = {
   l: 'translate(calc(-100% - 15px), calc(-50% - 17px))',
@@ -95,6 +94,15 @@ export function FactoryMap() {
       ro.disconnect()
     }
   }, [])
+
+  // Once the map is in view, fetch the site photos so a card opens at its full size straight away
+  useEffect(() => {
+    if (!seen) return
+    for (const c of cards) {
+      const src = photo(c.site.photo)
+      if (src) new Image().src = src
+    }
+  }, [seen])
 
   useEffect(() => {
     if (!touring || !seen || calm || card !== null) return
@@ -208,27 +216,15 @@ function MapDots() {
   )
 }
 
-/** The card's photo. Wide photos fill the frame; tall ones (such as a cropped sign) are shown whole over a soft, blurred copy of themselves. */
-function CardPhoto({ src, alt }: { src: string; alt: string }) {
-  const [tall, setTall] = useState(false)
-  return (
-    <>
-      {tall && <img src={src} alt="" aria-hidden="true" className="absolute inset-0 h-full w-full scale-110 object-cover opacity-70 blur-2xl" />}
-      <img
-        src={src}
-        alt={alt}
-        onLoad={(e) => setTall(e.currentTarget.naturalHeight * 1.1 > e.currentTarget.naturalWidth)}
-        className={`absolute inset-0 h-full w-full animate-[photo-settle_1.6s_var(--ease-silk)_both] ${tall ? 'object-contain drop-shadow-[0_20px_30px_rgb(7_14_69/0.35)]' : 'object-cover'}`}
-      />
-    </>
-  )
-}
-
-/** A large card for one site: its photo, a postage-stamp flag, the place and a close-up of the map. */
+/**
+ * A site's photo card (client, 2027-01-01): only the photo, shown whole, with the flag as a postage stamp and the
+ * location in small type, which opens the site in Google Maps. Close and the arrows sit outside the photo.
+ */
 function PhotoCard({ index, onIndex, onClose }: { index: number; onIndex: (i: number) => void; onClose: () => void }) {
   const { loc, site } = cards[index]
   const Flag = flags[loc.id]
   const src = photo(site.photo)
+  const name = site.place === loc.name ? loc.name : `${site.place}, ${loc.name}`
   const closeRef = useRef<HTMLButtonElement>(null)
   const go = (d: number) => onIndex((index + d + cards.length) % cards.length)
   useScrollLock(true)
@@ -244,96 +240,64 @@ function PhotoCard({ index, onIndex, onClose }: { index: number; onIndex: (i: nu
     return () => window.removeEventListener('keydown', key)
   }, [index, onIndex, onClose])
 
-  // Close-up of the map around the site (44 × 26 map units)
-  const [px, py] = pins[site.id]
-  const vx = Math.min(Math.max(px - 22, 0), map.width - 44)
-  const vy = Math.min(Math.max(py - 13, 0), map.height - 26)
+  const round = 'grid size-11 shrink-0 place-items-center rounded-full border border-cream/35 text-cream transition-colors hover:border-cream hover:bg-cream hover:text-navy'
 
   return createPortal(
-    <div className="fixed inset-0 z-[200] grid place-items-center overflow-y-auto p-4 md:p-8" role="dialog" aria-modal="true" aria-label={`${site.place}, ${loc.name}`} data-lenis-prevent>
-      <button type="button" aria-label="Close" tabIndex={-1} onClick={onClose} className="fixed inset-0 animate-[fade-in_0.4s_ease_both] cursor-default bg-navy-deep/60 backdrop-blur-[3px]" />
+    <div className="fixed inset-0 z-[200] flex flex-col items-center justify-center gap-4 overflow-y-auto p-4 md:p-8" role="dialog" aria-modal="true" aria-label={name} data-lenis-prevent>
+      <button type="button" aria-label="Close" tabIndex={-1} onClick={onClose} className="fixed inset-0 animate-[fade-in_0.4s_ease_both] cursor-default bg-navy-deep/75 backdrop-blur-[3px]" />
 
-      <div key={site.id} className="relative grid w-full max-w-[1040px] animate-rise overflow-hidden bg-cream shadow-[0_50px_90px_-40px_rgb(7_14_69/0.8)] lg:grid-cols-[minmax(0,1.5fr)_minmax(0,1fr)]">
-        {/* Photo */}
-        <div className="relative aspect-[4/3] overflow-hidden bg-oat lg:aspect-auto lg:min-h-[500px]">
-          {src ? (
-            <CardPhoto key={site.id} src={src} alt={`${loc.name === site.place ? loc.name : `${site.place}, ${loc.name}`}: AIDMA ${loc.role === 'hq' ? 'headquarters' : 'manufacturing site'}`} />
-          ) : (
-            <Media picture={{ alt: `${site.place} site photo`, tone: 'oat' }} className="absolute inset-0 h-full w-full" />
-          )}
-          <span aria-hidden="true" className="absolute inset-x-0 bottom-0 h-1/3 bg-gradient-to-t from-navy-deep/55 to-transparent" />
-          <span className="absolute bottom-5 left-6 font-serif text-[15px] text-cream">
-            <span className="text-[22px]">{String(index + 1).padStart(2, '0')}</span> / {String(cards.length).padStart(2, '0')}
-          </span>
+      <div className="relative flex w-full max-w-[1120px] justify-end">
+        <button ref={closeRef} type="button" onClick={onClose} aria-label="Close" className={round}>
+          <X size={18} strokeWidth={1.5} />
+        </button>
+      </div>
 
-          {/* The flag as a postage stamp */}
-          {Flag && (
-            <span aria-hidden="true" className="absolute top-5 right-5 rotate-[5deg] bg-white p-[6px] shadow-[0_10px_24px_-10px_rgb(7_14_69/0.6)]">
-              <span className="block border border-dashed border-gold p-1.5">
-                <Flag className="block h-[36px] w-[54px]" />
-                <span className="mt-1 block text-center text-[8px] uppercase tracking-[0.2em] text-muted">{loc.name}</span>
-              </span>
+      <figure key={site.id} className="relative animate-rise overflow-hidden bg-navy-deep shadow-[0_50px_90px_-40px_rgb(0_0_0/0.8)]">
+        {src ? (
+          <img
+            src={src}
+            alt={`${name}: AIDMA ${loc.role === 'hq' ? 'headquarters' : 'manufacturing site'}`}
+            className="block h-auto max-h-[calc(100svh-190px)] w-auto max-w-[min(1120px,calc(100vw-32px))] animate-[photo-settle_1.6s_var(--ease-silk)_both]"
+          />
+        ) : (
+          <Media picture={{ alt: `${site.place} site photo`, tone: 'oat' }} className="aspect-[16/9] w-[min(1120px,calc(100vw-32px))]" />
+        )}
+
+        {/* The flag as a postage stamp */}
+        {Flag && (
+          <span aria-hidden="true" className="absolute top-4 right-4 rotate-[5deg] bg-white p-[5px] shadow-[0_10px_24px_-10px_rgb(7_14_69/0.6)] md:top-6 md:right-6">
+            <span className="block border border-dashed border-gold p-1 md:p-1.5">
+              <Flag className="block h-[26px] w-[39px] md:h-[34px] md:w-[51px]" />
             </span>
-          )}
-        </div>
+          </span>
+        )}
 
-        {/* Details */}
-        <div className="flex flex-col gap-6 p-7 md:p-10">
-          <div className="flex items-start justify-between gap-4">
-            <p className="flex items-center gap-2 text-[11px] uppercase tracking-[0.2em] text-gold">
-              <span aria-hidden="true" className="size-1.5 rounded-full" style={{ background: colour(loc.role) }} />
-              {roleName(loc.role)}
-            </p>
-            <button ref={closeRef} type="button" onClick={onClose} aria-label="Close" className="grid size-10 shrink-0 place-items-center rounded-full border border-gold-soft text-navy transition-colors hover:border-navy hover:bg-navy hover:text-cream">
-              <X size={17} strokeWidth={1.5} />
-            </button>
-          </div>
-
-          <div>
-            <h3 className="font-serif text-[clamp(38px,4vw,52px)] font-light leading-[1.02] text-navy">{site.place}</h3>
-            {site.place !== loc.name && (
-              <p className="mt-3 flex items-center gap-2.5 font-serif text-[22px] text-body">
-                {Flag && <Flag className="h-[14px] w-[21px] shadow-[0_0_0_1px_rgb(0_0_0/0.08)]" />}
-                {loc.name}
-              </p>
-            )}
-            <p className="mt-4 border-t border-gold-soft pt-4 text-[12px] uppercase tracking-[0.2em] text-muted">
-              {degrees(site.lat, 'N', 'S')} · {degrees(site.lng, 'E', 'W')}
-            </p>
-          </div>
-
-          {/* Where it is: the close-up opens the site in Google Maps */}
+        {/* The location, small: opens the site in Google Maps */}
+        <figcaption className="absolute inset-x-0 bottom-0 bg-gradient-to-t from-navy-deep/70 to-transparent px-4 pt-12 pb-3.5 md:px-6 md:pb-5">
           <a
             href={`https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(site.maps ?? `${site.lat},${site.lng}`)}`}
             target="_blank"
             rel="noreferrer"
-            aria-label={`View ${site.place} on Google Maps (opens in a new tab)`}
-            className="group/maps relative block overflow-hidden border border-gold-soft map-frame transition-colors hover:border-navy"
+            aria-label={`${name}: view on Google Maps (opens in a new tab)`}
+            className="group/maps inline-flex items-center gap-1.5 text-[11px] uppercase tracking-[0.18em] text-cream [text-shadow:0_1px_6px_rgb(7_14_69/0.6)] hover:text-gold-soft"
           >
-            <svg viewBox={`${vx} ${vy} 44 26`} className="block h-auto w-full transition-transform duration-700 ease-silk group-hover/maps:scale-[1.04]" aria-hidden="true">
-              <MapDots />
-              <circle cx={px} cy={py} r={2.6} fill={colour(loc.role)} opacity={0.18} />
-              <circle cx={px} cy={py} r={1.1} fill={colour(loc.role)} stroke="#fff" strokeWidth={0.35} />
-            </svg>
-            <span className="absolute right-3 bottom-3 inline-flex items-center gap-1.5 rounded-full bg-navy py-2 pr-3 pl-3.5 text-[11px] uppercase tracking-[0.16em] text-cream shadow-[0_8px_18px_-8px_rgb(7_14_69/0.7)] transition-colors group-hover/maps:bg-crimson">
-              <MapPin size={13} strokeWidth={1.75} aria-hidden="true" />
-              View on Google Maps
-              <ArrowUpRight size={13} strokeWidth={1.75} aria-hidden="true" className="transition-transform group-hover/maps:translate-x-0.5 group-hover/maps:-translate-y-0.5" />
-            </span>
+            <MapPin size={13} strokeWidth={1.75} aria-hidden="true" />
+            {name}
+            <ArrowUpRight size={12} strokeWidth={1.75} aria-hidden="true" className="opacity-70 transition-transform group-hover/maps:translate-x-0.5 group-hover/maps:-translate-y-0.5" />
           </a>
+        </figcaption>
+      </figure>
 
-          <div className="mt-auto flex items-center justify-between gap-4">
-            <span className="text-[12px] uppercase tracking-[0.18em] text-muted">Our sites</span>
-            <span className="flex gap-2">
-              <button type="button" onClick={() => go(-1)} aria-label="Previous site" className="grid size-11 place-items-center rounded-full border border-gold-soft text-navy transition-colors hover:border-navy hover:bg-navy hover:text-cream">
-                <ChevronLeft size={18} strokeWidth={1.5} />
-              </button>
-              <button type="button" onClick={() => go(1)} aria-label="Next site" className="grid size-11 place-items-center rounded-full bg-navy text-cream transition-colors hover:bg-crimson">
-                <ChevronRight size={18} strokeWidth={1.5} />
-              </button>
-            </span>
-          </div>
-        </div>
+      <div className="relative flex items-center gap-5 text-cream">
+        <button type="button" onClick={() => go(-1)} aria-label="Previous site" className={round}>
+          <ChevronLeft size={18} strokeWidth={1.5} />
+        </button>
+        <span className="min-w-[70px] text-center font-serif text-[15px]" aria-live="polite">
+          <span className="text-[20px]">{String(index + 1).padStart(2, '0')}</span> / {String(cards.length).padStart(2, '0')}
+        </span>
+        <button type="button" onClick={() => go(1)} aria-label="Next site" className={round}>
+          <ChevronRight size={18} strokeWidth={1.5} />
+        </button>
       </div>
     </div>,
     document.body,
